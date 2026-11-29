@@ -3528,6 +3528,26 @@ html[data-season="new-year"] .new-year-text-only{z-index:3!important;width:78%;m
  html[data-season="new-year"] .new-year-side-decor svg{animation:none!important}
 }
 
+
+/* Wide segmented LCD clock inspired by the supplied reference photo. */
+html[data-season="new-year"] .season-centerpiece{
+ width:clamp(260px,78vw,420px)!important;height:112px!important;
+ left:50%!important;right:auto!important;bottom:0!important;
+ transform:translateX(-50%)!important;z-index:4!important;
+}
+html[data-season="new-year"] .season-centerpiece svg{
+ width:100%!important;height:100%!important;max-height:112px!important;
+ overflow:visible!important;filter:drop-shadow(0 6px 10px rgba(0,18,42,.3))!important;
+}
+html[data-season="new-year"] .season-centerpiece{animation:none!important}
+html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
+@media(max-width:600px){
+ html[data-season="new-year"] .season-centerpiece{
+  width:clamp(280px,94vw,390px)!important;height:105px!important;bottom:1px!important;
+ }
+ html[data-season="new-year"] .season-centerpiece svg{max-height:105px!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3711,7 +3731,7 @@ html[data-season="new-year"] .new-year-text-only{z-index:3!important;width:78%;m
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=newyear-hanging-decor-1").then(() => {
+ import("././app.js?v=newyear-lcd-clock-1").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
