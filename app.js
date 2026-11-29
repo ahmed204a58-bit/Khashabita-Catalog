@@ -500,7 +500,7 @@ function buildSeasonCenterpieceSVG(seasonKey) {
 }
 
 function buildSeasonSocialScene(seasonKey) {
-  let leftArt = "", rightArt = "", extra = "";
+  let leftArt = "", rightArt = "", extra = buildSeasonCenterpieceSVG(seasonKey);
 
   if (seasonKey === "christmas") {
     leftArt = buildSantaSocialSVG();
@@ -509,7 +509,7 @@ function buildSeasonSocialScene(seasonKey) {
   } else if (seasonKey === "new-year") {
     leftArt = buildSnowmanSocialSVG();
     rightArt = buildChristmasTreeSocialSVG();
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "ramadan") {
     leftArt = buildRamadanPuppetSVG("boy") + `<span class="scene-mini mosque-mini">${buildRamadanMosqueSocialSVG()}</span>`;
     rightArt = buildRamadanPuppetSVG("girl") + `<span class="scene-mini cannon-mini">${buildRamadanCannonSVG()}</span>`;
@@ -517,19 +517,19 @@ function buildSeasonSocialScene(seasonKey) {
   } else if (seasonKey === "eid-fitr") {
     leftArt = buildRamadanMosqueSocialSVG();
     rightArt = buildRamadanPuppetSVG("girl");
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "eid-adha") {
     leftArt = buildRamadanMosqueSocialSVG();
     rightArt = '<span class="season-social-sheep">🐑</span>';
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "valentines") {
     leftArt = '<span class="season-social-bouquet">💐</span>';
     rightArt = '<span class="season-social-heart">💝</span>';
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "mothers-day") {
     leftArt = '<span class="season-social-bouquet">💐</span>';
     rightArt = '<span class="season-social-gift">🎁</span>';
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   }
 
   return `<div class="season-social-side season-social-left">${leftArt}</div>
