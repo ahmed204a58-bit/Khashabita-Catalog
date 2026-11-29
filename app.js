@@ -691,7 +691,8 @@ function build3DPresentSocialSVG() {
 }
 
 function buildSeasonBannerArtworkSVG(seasonKey) {
- if (seasonKey === "christmas" || seasonKey === "new-year") return `<div class="season-banner-art" aria-hidden="true">${buildWinterBannerArtworkSVG()}</div>`;
+ if (seasonKey === "new-year") return `<div class="season-banner-art season-newyear-scene" aria-hidden="true"><span class="newyear-santa">🎅</span><span class="newyear-reindeer">🦌</span><span class="newyear-sleigh">🛷</span><span class="newyear-gifts">🎁</span><span class="newyear-candy">🍬</span><span class="newyear-snow newyear-snow-a">❄</span><span class="newyear-snow newyear-snow-b">✦</span><span class="newyear-snow newyear-snow-c">❄</span></div>`;
+ if (seasonKey === "christmas") return `<div class="season-banner-art" aria-hidden="true">${buildWinterBannerArtworkSVG()}</div>`;
  const art = {
   ramadan: `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
    <defs>
