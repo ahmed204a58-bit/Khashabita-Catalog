@@ -1038,6 +1038,32 @@ function applySeasonTheme(mode, isPreview = false) {
     const bannerArtwork = seasonKey ? buildSeasonBannerArtworkSVG(seasonKey) : "";
     banner.innerHTML = season ? (seasonKey === "new-year" ? `
       <span class="season-banner-atmosphere" aria-hidden="true"></span>
+      <div class="new-year-side-decor new-year-side-decor-left" aria-hidden="true">
+        <svg viewBox="0 0 120 150">
+          <path d="M28 0 C24 28 45 32 38 58" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
+          <path d="M83 0 C88 24 67 34 78 60" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
+          <path d="M38 58 L38 78" stroke="#f4d77a" stroke-width="3"/>
+          <path d="M78 60 L78 78" stroke="#f4d77a" stroke-width="3"/>
+          <path d="M38 52 L44 65 L58 67 L48 77 L50 91 L38 84 L26 91 L28 77 L18 67 L32 65Z" fill="#fff0a8" stroke="#fff" stroke-width="2"/>
+          <circle cx="78" cy="98" r="17" fill="#d92f52" stroke="#ffe7b0" stroke-width="3"/>
+          <path d="M70 80h16v7H70z" fill="#f5d77e"/>
+          <path d="M78 115v11" stroke="#f5d77e" stroke-width="3"/>
+          <path d="M78 126l-7 10m7-10 7 10" stroke="#f5d77e" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="new-year-side-decor new-year-side-decor-right" aria-hidden="true">
+        <svg viewBox="0 0 120 150">
+          <path d="M32 0 C36 24 17 35 27 58" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
+          <path d="M88 0 C82 26 103 36 91 58" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
+          <path d="M27 58 L27 78" stroke="#f4d77a" stroke-width="3"/>
+          <path d="M91 58 L91 78" stroke="#f4d77a" stroke-width="3"/>
+          <path d="M27 52 L33 65 L47 67 L37 77 L39 91 L27 84 L15 91 L17 77 L7 67 L21 65Z" fill="#bcecff" stroke="#fff" stroke-width="2"/>
+          <circle cx="91" cy="98" r="17" fill="#1ba77e" stroke="#ffe7b0" stroke-width="3"/>
+          <path d="M83 80h16v7H83z" fill="#f5d77e"/>
+          <path d="M91 115v11" stroke="#f5d77e" stroke-width="3"/>
+          <path d="M91 126l-7 10m7-10 7 10" stroke="#f5d77e" stroke-width="2"/>
+        </svg>
+      </div>
       <div class="new-year-text-only">
         <span class="new-year-greeting">كل عام وأنتم بخير</span>
         <strong>رأس السنة <em>2027</em></strong>
