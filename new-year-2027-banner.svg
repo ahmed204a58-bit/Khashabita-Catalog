@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#06143e"/><stop offset=".55" stop-color="#0879bd"/><stop offset="1" stop-color="#bdeeff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#a7efff" stop-opacity=".85"/><stop offset="1" stop-color="#49a9ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9d9f4"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff777d"/><stop offset=".5" stop-color="#df1739"/><stop offset="1" stop-color="#7e0928"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff4a6"/><stop offset=".4" stop-color="#e8a52b"/><stop offset="1" stop-color="#8d4a0b"/></linearGradient>
+ <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9d7e9"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shine"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="tree"><path d="M0 0L-70 105H-34L-96 192H-42L-122 285H122L42 192H96L34 105H70Z" fill="#07544f" stroke="#b5f4e6" stroke-width="5"/><path d="M0 0L-70 105H-34L-96 192H-42L-122 285H122L42 192H96L34 105H70Z" fill="none" stroke="#0a302f" stroke-width="7"/><path d="M0 285v45" stroke="#754322" stroke-width="22"/><g fill="#ffdc76"><circle cx="-44" cy="127" r="9"/><circle cx="38" cy="181" r="10"/><circle cx="-62" cy="230" r="8"/><circle cx="72" cy="250" r="9"/></g></g>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="800" cy="360" r="520" fill="url(#glow)" opacity=".7"/>
+<g fill="#fff" opacity=".95">
+ <circle cx="90" cy="85" r="3"/><circle cx="210" cy="150" r="4"/><circle cx="390" cy="80" r="3"/><circle cx="540" cy="185" r="3"/><circle cx="680" cy="75" r="4"/><circle cx="890" cy="115" r="3"/><circle cx="1050" cy="58" r="4"/><circle cx="1210" cy="145" r="3"/><circle cx="1450" cy="82" r="4"/><circle cx="1510" cy="240" r="3"/><circle cx="980" cy="255" r="3"/><circle cx="350" cy="310" r="3"/><circle cx="720" cy="275" r="3"/><circle cx="1310" cy="320" r="3"/>
+</g>
+<g stroke="#d9f8ff" stroke-width="5" opacity=".8" fill="none"><path d="M130 220v50m-25-25h50m-42-17 34 34m-34 0 34-34"/><path d="M1450 170v58m-29-29h58m-42-21 42 42m-42 0 42-42"/><path d="M800 95v45m-22-22h44"/></g>
+<g opacity=".85"><use href="#tree" transform="translate(95 430) scale(1.15)"/><use href="#tree" transform="translate(1480 390) scale(1.35)"/><use href="#tree" transform="translate(1320 485) scale(.72)"/><use href="#tree" transform="translate(285 500) scale(.65)"/></g>
+<!-- cozy workshop on the far left -->
+<g transform="translate(0 0)">
+ <path d="M0 500L0 320 160 205 345 330V600H0Z" fill="#6a351e" stroke="#f5d6a0" stroke-width="10"/>
+ <path d="M-30 330L160 185 380 335 345 350 160 240 0 370Z" fill="#f5faff" stroke="#b9e8ff" stroke-width="9"/>
+ <path d="M75 395h85v115H75zM200 385h90v90h-90z" fill="#ffce70" stroke="#542d1e" stroke-width="13"/>
+ <path d="M0 300q160-90 350 15" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+ <g fill="#ffdf82" filter="url(#shine)"><circle cx="48" cy="360" r="8"/><circle cx="105" cy="290" r="7"/><circle cx="230" cy="295" r="8"/><circle cx="320" cy="350" r="7"/></g>
+</g>
+<!-- distant village -->
+<g fill="#75432e" stroke="#e4f5ff" stroke-width="7"><path d="M570 590v-95l90-70 95 70v95z"/><path d="M760 610v-110l95-68 92 68v110z"/><path d="M1010 600v-90l78-58 80 58v90z"/></g>
+<g fill="#ffdb8a"><rect x="625" y="520" width="34" height="55"/><rect x="810" y="535" width="38" height="48"/><rect x="1045" y="530" width="30" height="45"/></g>
+<!-- snow banks -->
+<path d="M0 680Q180 600 360 680T720 680T1080 670T1600 640V900H0Z" fill="url(#snow)"/>
+<path d="M0 780Q260 710 470 780T900 770T1300 745T1600 780V900H0Z" fill="#eaf8ff"/>
+<ellipse cx="790" cy="810" rx="620" ry="50" fill="#3c91c6" opacity=".2" filter="url(#shadow)"/>
+<!-- Santa, 3D cartoon -->
+<g transform="translate(175 430)">
+ <ellipse cx="0" cy="280" rx="150" ry="30" fill="#17466b" opacity=".25"/>
+ <path d="M-115 125Q-150 235-108 305Q0 370 108 305Q145 220 110 125Z" fill="url(#red)" stroke="#8d1530" stroke-width="10"/>
+ <path d="M-118 150Q0 205 118 150" fill="none" stroke="url(#fur)" stroke-width="34" stroke-linecap="round"/>
+ <path d="M-78 295Q0 325 78 295" fill="none" stroke="url(#fur)" stroke-width="25"/>
+ <path d="M-100 150Q-170 175-155 255Q-140 285-110 260L-78 190" fill="url(#red)" stroke="#8d1530" stroke-width="13"/>
+ <path d="M100 150Q165 155 170 230L145 250Q112 220 95 200" fill="url(#red)" stroke="#8d1530" stroke-width="13"/>
+ <circle cx="-154" cy="250" r="29" fill="#f1b68d" stroke="#fff" stroke-width="12"/><circle cx="155" cy="228" r="28" fill="#f1b68d" stroke="#fff" stroke-width="12"/>
+ <path d="M-65 85Q-85 15-40-10Q35-45 78 18Q98 70 62 130Q0 168-60 125Z" fill="#f2c29d"/>
+ <path d="M-84 45Q-95-30-25-60Q55-80 88-15L70 20Q20-5-5 22Q-40 5-84 45Z" fill="url(#red)" stroke="#9d1730" stroke-width="9"/>
+ <path d="M-85 15Q0-5 82 18" stroke="url(#fur)" stroke-width="24" fill="none" stroke-linecap="round"/>
+ <circle cx="78" cy="-37" r="22" fill="#fff"/>
+ <ellipse cx="-25" cy="70" rx="12" ry="17" fill="#fff"/><ellipse cx="35" cy="70" rx="12" ry="17" fill="#fff"/><circle cx="-22" cy="73" r="6" fill="#14243e"/><circle cx="38" cy="73" r="6" fill="#14243e"/>
+ <ellipse cx="5" cy="102" rx="23" ry="17" fill="#d96a55"/><path d="M-48 112Q0 190 55 112Q40 178 0 180Q-35 170-48 112Z" fill="#fff" stroke="#d5e8f3" stroke-width="5"/>
+ <path d="M-75 170Q0 200 75 170" fill="none" stroke="#fff" stroke-width="15"/>
+ <rect x="-18" y="195" width="35" height="88" rx="7" fill="#f3c44f"/><circle cx="0" cy="225" r="7" fill="#fff2b3"/>
+</g>
+<!-- reindeer -->
+<g transform="translate(1190 520)">
+ <ellipse cx="0" cy="225" rx="170" ry="28" fill="#16466b" opacity=".25"/>
+ <path d="M-110 60Q-170 25-185-10Q-155 5-128 0Q-160-40-150-68Q-115-20-80-12" fill="none" stroke="#9b5c25" stroke-width="20" stroke-linecap="round"/>
+ <path d="M-90 60Q-160 0-160-45M-135 20L-195 8M-150-20L-185-50" stroke="#d49a4d" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <path d="M-105 95Q-30 25 65 70L120 135 70 215Q-25 250-120 195Z" fill="#a95f2d" stroke="#713a1e" stroke-width="10"/>
+ <path d="M-75 190L-85 310M-10 205L-15 315M70 195L90 305M105 170L145 290" stroke="#70401f" stroke-width="23" stroke-linecap="round"/>
+ <path d="M-90 105Q-30 155 55 110" stroke="#f3d6a2" stroke-width="28" fill="none"/>
+ <path d="M45 70Q75-10 145-15Q210 0 195 80Q175 130 115 125L70 110Z" fill="#b76c34" stroke="#713a1e" stroke-width="9"/>
+ <path d="M82 10Q50-45 62-100Q92-50 95-10M142 0Q170-60 225-70Q190-20 163 20" fill="none" stroke="#d7a45b" stroke-width="18" stroke-linecap="round"/>
+ <path d="M92 25Q80-40 38-70M170 0Q225-20 242-42" stroke="#d7a45b" stroke-width="11" fill="none"/>
+ <ellipse cx="178" cy="82" rx="28" ry="20" fill="#f6c2a5"/><ellipse cx="190" cy="80" rx="12" ry="10" fill="#a32232"/>
+ <circle cx="128" cy="45" r="13" fill="#fff"/><circle cx="132" cy="48" r="7" fill="#14233c"/>
+ <path d="M82 120Q120 155 170 125" fill="none" stroke="#f5e4d3" stroke-width="16" stroke-linecap="round"/>
+ <path d="M-75 83Q-10 115 55 80" fill="none" stroke="#d9a32f" stroke-width="17"/><circle cx="-20" cy="108" r="12" fill="#ffe38b"/>
+</g>
+<!-- ornate sleigh -->
+<g transform="translate(1360 650)">
+ <path d="M-150 80Q-80 160 60 135Q160 110 170 30" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round"/>
+ <path d="M-120 5Q-65-80 65-60L145 0 110 95Q10 125-115 75Z" fill="url(#red)" stroke="url(#gold)" stroke-width="15"/>
+ <path d="M-90 12Q-10 42 90 8M-65-45Q10-15 90-40" stroke="#ffd96d" stroke-width="9" fill="none"/>
+ <path d="M-65-60L-90-125Q-30-175 45-120L95-50" fill="#b01835" stroke="url(#gold)" stroke-width="12"/>
+ <g fill="#fff" stroke="#c6e7ff" stroke-width="3"><path d="M-12-112l12-28 12 28 28 12-28 12-12 28-12-28-28-12z"/><path d="M65 34l8-18 8 18 18 8-18 8-8 18-8-18-18-8z"/></g>
+ <path d="M-110 98Q-50 170 80 148" fill="none" stroke="#f8cf60" stroke-width="9"/>
+</g>
+<!-- gift boxes -->
+<g transform="translate(560 740)"><rect x="-75" y="-70" width="125" height="95" rx="8" fill="#d91d4b" stroke="#fff" stroke-width="5"/><path d="M-14-70v95M-75-32h125" stroke="#ffe58a" stroke-width="17"/><path d="M-15-70Q-100-125-75-150Q-40-165-14-70Q20-170 55-145Q80-110-14-70Z" fill="#ffda76"/></g>
+<g transform="translate(680 770)"><rect x="-50" y="-70" width="115" height="90" rx="8" fill="#0876c9" stroke="#fff" stroke-width="5"/><path d="M7-70v90M-50-35h115" stroke="#ffe58a" stroke-width="15"/><path d="M5-70Q-70-125-50-145Q-15-160 5-70Q35-160 70-140Q95-105 5-70Z" fill="#fff"/></g>
+<!-- snowflakes -->
+<g fill="#fff" opacity=".8"><circle cx="400" cy="650" r="5"/><circle cx="850" cy="740" r="6"/><circle cx="1030" cy="650" r="4"/><circle cx="1510" cy="720" r="6"/><circle cx="250" cy="790" r="5"/><circle cx="930" cy="520" r="4"/></g>
+</svg>
