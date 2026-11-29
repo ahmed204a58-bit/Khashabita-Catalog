@@ -1020,7 +1020,12 @@ function applySeasonTheme(mode, isPreview = false) {
     banner.classList.toggle("hidden", !season);
     const winterSeason = seasonKey === "christmas" || seasonKey === "new-year";
     const bannerArtwork = seasonKey ? buildSeasonBannerArtworkSVG(seasonKey) : "";
-    banner.innerHTML = season ? `
+    banner.innerHTML = season ? (seasonKey === "new-year" ? `
+      <div class="season-banner-full-image">
+        <img src="./new-year-2027-banner.jpg" alt="كل عام وأنتم بخير — رأس السنة 2027" fetchpriority="high">
+      </div>
+      <span class="season-banner-snow" aria-hidden="true"></span>
+    ` : `
       ${bannerArtwork}
       <div class="season-banner-inner">
         <span class="season-banner-symbol" aria-hidden="true">${season.symbol}</span>
@@ -1032,7 +1037,7 @@ function applySeasonTheme(mode, isPreview = false) {
         </div>
         <span class="season-banner-tag">${season.name}</span>
       </div>
-    ` : "";
+    `) : "";
   }
 
   const status = $("seasonAdminStatus");
