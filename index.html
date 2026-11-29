@@ -1014,6 +1014,14 @@ html[data-theme="dark"] .admin-section-button.active{background:linear-gradient(
  .season-admin-heading>div:first-child{flex:1 1 100%}
 }
 /* Full-scene seasonal decoration layer */
+.season-vine{
+ position:absolute;top:8px;width:min(38vw,290px);height:150px;opacity:.74;
+ filter:drop-shadow(0 4px 8px #3ba8a055)
+}
+.season-vine svg{width:100%;height:100%;overflow:visible}
+.season-vine-left{left:-14px;transform:rotate(-2deg)}
+.season-vine-right{right:-14px;transform:scaleX(-1) rotate(-2deg)}
+
 .season-effects{
  position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden;
  contain:layout paint;isolation:isolate
@@ -1039,7 +1047,7 @@ html[data-theme="dark"] .admin-section-button.active{background:linear-gradient(
  filter:drop-shadow(0 2px 4px #8bdfff88)
 }
 .season-light-garland>i{
- position:absolute;left:calc(var(--light-index)*6.25%);top:calc(28px + (var(--light-index) % 2)*10px);
+ position:absolute;left:calc(var(--light-index)*6.25%);top:var(--light-top);
  width:9px;height:13px;border-radius:50% 50% 45% 45%;
  background:#e7fbff;box-shadow:0 0 7px 3px #b9ecff,0 0 17px 6px #66c9ff8c;
  animation:season-light-glow 2.2s ease-in-out var(--light-delay) infinite alternate
@@ -1447,7 +1455,7 @@ html[data-season="mothers-day"] .season-banner{background:
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons4"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons5"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
