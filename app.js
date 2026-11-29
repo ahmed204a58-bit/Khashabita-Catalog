@@ -291,7 +291,98 @@ function buildRamadanMosqueSocialSVG() { return "<svg viewBox=\"0 0 160 126\" ro
 
 function buildRamadanCannonSVG() { return "<svg viewBox=\"0 0 160 104\" role=\"presentation\" aria-hidden=\"true\">\n<defs><linearGradient id=\"cannon-barrel-kh\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#74c6e1\"/><stop offset=\".45\" stop-color=\"#316d91\"/><stop offset=\"1\" stop-color=\"#163b5c\"/></linearGradient></defs>\n<path d=\"M30 42q35-20 89-28l12 25q-48 4-94 31Z\" fill=\"url(#cannon-barrel-kh)\" stroke=\"#183b56\" stroke-width=\"3\"/>\n<path d=\"M118 14l18-5 9 31-17 3Z\" fill=\"#b9e9f5\" stroke=\"#234b68\" stroke-width=\"3\"/>\n<path d=\"M37 42l14 23-18 15-16-11 9-19Z\" fill=\"#76523a\" stroke=\"#52372c\" stroke-width=\"3\"/>\n<path d=\"M50 66h62l-8 15H58Z\" fill=\"#9b663d\" stroke=\"#593c2b\" stroke-width=\"3\"/>\n<circle cx=\"47\" cy=\"81\" r=\"18\" fill=\"#2b4356\" stroke=\"#f5d394\" stroke-width=\"4\"/><circle cx=\"47\" cy=\"81\" r=\"6\" fill=\"#d8b47a\"/>\n<circle cx=\"112\" cy=\"72\" r=\"14\" fill=\"#2b4356\" stroke=\"#f5d394\" stroke-width=\"4\"/><circle cx=\"112\" cy=\"72\" r=\"5\" fill=\"#d8b47a\"/>\n<path d=\"M143 8q12-11 15 1-10-1-8 10\" fill=\"none\" stroke=\"#fff4be\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<g fill=\"#ffe08a\"><path d=\"M147 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z\"/><circle cx=\"132\" cy=\"2\" r=\"2.5\"/></g>\n</svg>"; }
 
-function buildRamadanCenterSceneSVG() { return "<div class=\"ramadan-center-scene\" aria-hidden=\"true\"><svg viewBox=\"0 0 240 154\" role=\"presentation\">\n<defs>\n <linearGradient id=\"rc-teal-metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#a7fff0\"/><stop offset=\".28\" stop-color=\"#23b8ad\"/><stop offset=\".68\" stop-color=\"#087a88\"/><stop offset=\"1\" stop-color=\"#06465f\"/></linearGradient>\n <linearGradient id=\"rc-blue-metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#8fe3f0\"/><stop offset=\".45\" stop-color=\"#287d9e\"/><stop offset=\"1\" stop-color=\"#123d68\"/></linearGradient>\n <linearGradient id=\"rc-glass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#fff5b8\"/><stop offset=\".35\" stop-color=\"#ffc95c\"/><stop offset=\".72\" stop-color=\"#f39837\"/><stop offset=\"1\" stop-color=\"#a94f28\"/></linearGradient>\n <radialGradient id=\"rc-glow\"><stop stop-color=\"#fff8c9\" stop-opacity=\".78\"/><stop offset=\".5\" stop-color=\"#ffe38b\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#ffe38b\" stop-opacity=\"0\"/></radialGradient>\n <filter id=\"rc-soft-glow\" x=\"-80%\" y=\"-80%\" width=\"260%\" height=\"260%\"><feGaussianBlur stdDeviation=\"5\" result=\"blur\"/><feMerge><feMergeNode in=\"blur\"/><feMergeNode in=\"SourceGraphic\"/></feMerge></filter>\n <filter id=\"rc-drop-shadow\" x=\"-40%\" y=\"-25%\" width=\"180%\" height=\"170%\"><feGaussianBlur stdDeviation=\"2.6\"/></filter>\n</defs>\n<ellipse cx=\"120\" cy=\"146\" rx=\"103\" ry=\"6\" fill=\"#267e83\" opacity=\".15\"/>\n<path d=\"M13 139q22-13 42-3 19-17 39-4 28-14 49 0 22-13 43 0 19-8 42 7v5H13Z\" fill=\"#8dd7c9\" opacity=\".28\"/>\n<!-- Egyptian Ramadan street with domes and minarets -->\n<g opacity=\".88\" stroke=\"#f4fffb\" stroke-width=\"1.7\" stroke-linejoin=\"round\">\n <path d=\"M8 132V88h17v44m-23 0V101h30v31Z\" fill=\"#2e9b9b\"/>\n <path d=\"M8 91q8-24 17-1v9H8Z\" fill=\"#63c9bc\"/>\n <path d=\"M10 89V71h4v-7h6v7h4v18\" fill=\"#147b86\"/>\n <path d=\"M31 132v-30q16-20 32 0v30Z\" fill=\"#168d91\"/>\n <path d=\"M34 103q13-26 26 0Z\" fill=\"#65c9b7\"/>\n <path d=\"M38 132v-15q9-13 18 0v15Z\" fill=\"#075c77\"/>\n <path d=\"M176 132V96h17v36m-23 0v-28h29v28Z\" fill=\"#278d96\"/>\n <path d=\"M177 98q8-23 16 0Z\" fill=\"#74d8c5\"/>\n <path d=\"M182 97V75h4v-7h6v7h4v22\" fill=\"#147b86\"/>\n <path d=\"M198 132v-25q14-18 28 0v25Z\" fill=\"#168d91\"/>\n <path d=\"M201 108q11-22 22 0Z\" fill=\"#65c9b7\"/>\n</g>\n<g fill=\"#f6d982\" opacity=\".9\"><circle cx=\"17\" cy=\"112\" r=\"2\"/><circle cx=\"51\" cy=\"113\" r=\"2\"/><circle cx=\"187\" cy=\"111\" r=\"2\"/><circle cx=\"214\" cy=\"115\" r=\"2\"/></g>\n<path d=\"M111 24a13 13 0 1 0 18 17 15 15 0 1 1-18-17Z\" fill=\"#fff0b1\" stroke=\"#fffbe2\" stroke-width=\"1.2\"/>\n<path d=\"M75 27l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z\" fill=\"#fff8d3\"/>\n<path d=\"M163 35l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z\" fill=\"#fff8d3\"/>\n<circle cx=\"94\" cy=\"51\" r=\"2\" fill=\"#fff\"/><circle cx=\"148\" cy=\"20\" r=\"2\" fill=\"#fff\"/>\n<circle cx=\"120\" cy=\"88\" r=\"53\" fill=\"url(#rc-glow)\" filter=\"url(#rc-soft-glow)\"/>\n<!-- chain and crown -->\n<path d=\"M120 5v12\" stroke=\"#147786\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M114 8q6-7 12 0\" fill=\"none\" stroke=\"#f7d78d\" stroke-width=\"2\"/>\n<path d=\"M107 19h26l-4 9h-18Z\" fill=\"url(#rc-blue-metal)\" stroke=\"#f4fff7\" stroke-width=\"1.8\"/>\n<path d=\"M111 19l4-9h10l4 9Z\" fill=\"url(#rc-teal-metal)\" stroke=\"#e8fffa\" stroke-width=\"1.7\"/>\n<path d=\"M116 10l4-5 4 5\" fill=\"none\" stroke=\"#f7dd9a\" stroke-width=\"2\"/>\n<circle cx=\"120\" cy=\"14\" r=\"2\" fill=\"#fff0bb\"/>\n<!-- ornate lantern cap -->\n<path d=\"M105 28h30l8 13-7 10h-32l-7-10Z\" fill=\"url(#rc-teal-metal)\" stroke=\"#eafff8\" stroke-width=\"2\"/>\n<path d=\"M108 31h24l5 9h-34Z\" fill=\"#d5fff4\" opacity=\".25\"/>\n<path d=\"M104 40h32l7 9-5 10h-36l-5-10Z\" fill=\"url(#rc-blue-metal)\" stroke=\"#eafff8\" stroke-width=\"2\"/>\n<path d=\"M105 48h30l3 5h-36Z\" fill=\"#f1fff6\" opacity=\".2\"/>\n<!-- glowing glass body -->\n<path d=\"M102 55h36l10 14-5 45-11 13h-24l-11-13-5-45Z\" fill=\"url(#rc-teal-metal)\" stroke=\"#eafff8\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n<path d=\"M108 61h24l7 11-4 35-7 9h-16l-7-9-4-35Z\" fill=\"url(#rc-glass)\" stroke=\"#fff0bc\" stroke-width=\"2\"/>\n<path d=\"M111 65h7v46h-7Z\" fill=\"#fff6d4\" opacity=\".42\"/><path d=\"M125 64h5v47h-5Z\" fill=\"#b35c28\" opacity=\".2\"/>\n<path d=\"M120 61v55m-17-45h34m-34 28h34\" stroke=\"#fff6d1\" stroke-width=\"1.8\" opacity=\".75\"/>\n<path d=\"M100 72h40M101 101h38\" stroke=\"#fff7d7\" stroke-width=\"2.2\" opacity=\".9\"/>\n<!-- arabesque star -->\n<path d=\"M120 76l5 8 9 3-9 4-5 9-5-9-9-4 9-3Z\" fill=\"#fff6d0\" opacity=\".92\"/>\n<circle cx=\"120\" cy=\"88\" r=\"3.3\" fill=\"#fff\"/><path d=\"M108 108q12-12 24 0\" fill=\"none\" stroke=\"#fff8d7\" stroke-width=\"2\" opacity=\".85\"/>\n<path d=\"M103 67l-5 7m39-7 5 7M104 110l-5 5m42-5 5 5\" stroke=\"#eafff8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<!-- lantern base -->\n<path d=\"M102 119h36l-6 11h-24Z\" fill=\"url(#rc-blue-metal)\" stroke=\"#f1fff9\" stroke-width=\"2\"/>\n<path d=\"M109 130h22l-4 8h-14Z\" fill=\"url(#rc-teal-metal)\" stroke=\"#effff8\" stroke-width=\"2\"/>\n<path d=\"M100 139h40l-5 5h-30Z\" fill=\"#0d6576\" stroke=\"#f4fff7\" stroke-width=\"2\"/>\n<path d=\"M105 142h30\" stroke=\"#f8df9a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<!-- side facets -->\n<path d=\"M97 51l-9 18 5 45 9 5-5-15-4-34Z\" fill=\"url(#rc-blue-metal)\" stroke=\"#eafff8\" stroke-width=\"1.5\"/>\n<path d=\"M143 51l9 18-5 45-9 5 5-15 4-34Z\" fill=\"url(#rc-blue-metal)\" stroke=\"#eafff8\" stroke-width=\"1.5\"/>\n<path d=\"M93 77l-5 5 3 14 5-2m51-17 5 5-3 14-5-2\" fill=\"none\" stroke=\"#f8e2a4\" stroke-width=\"2\"/>\n<!-- hanging ornaments and sparkles -->\n<path d=\"M78 70v15m-5-9h10m68-10v16m-5-8h10\" stroke=\"#208e94\" stroke-width=\"1.8\"/>\n<path d=\"M78 85q-7 8 0 13 7-5 0-13Zm68-1q-7 8 0 13 7-5 0-13Z\" fill=\"#f3c873\" stroke=\"#fff3cf\" stroke-width=\"1.2\"/>\n<g fill=\"#fff\"><path d=\"M63 49l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z\"/><path d=\"M178 57l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z\"/><path d=\"M157 111l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z\"/><circle cx=\"85\" cy=\"111\" r=\"2.1\"/><circle cx=\"155\" cy=\"45\" r=\"2.2\"/></g>\n<g fill=\"#f8dda0\"><circle cx=\"70\" cy=\"91\" r=\"2\"/><circle cx=\"170\" cy=\"87\" r=\"2\"/><circle cx=\"92\" cy=\"30\" r=\"1.8\"/></g>\n</svg></div>"; }
+function buildRamadanCenterSceneSVG() {
+ return `<div class="ramadan-center-scene" aria-hidden="true">
+ <svg viewBox="0 0 240 154" role="presentation">
+ <defs>
+  <linearGradient id="rc-teal-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9fff1"/><stop offset=".3" stop-color="#29bdb0"/><stop offset=".72" stop-color="#087987"/><stop offset="1" stop-color="#06455d"/></linearGradient>
+  <linearGradient id="rc-blue-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4edf2"/><stop offset=".48" stop-color="#3289a5"/><stop offset="1" stop-color="#153d67"/></linearGradient>
+  <linearGradient id="rc-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9ce"/><stop offset=".38" stop-color="#ffd56d"/><stop offset=".76" stop-color="#ef9c3c"/><stop offset="1" stop-color="#ae592b"/></linearGradient>
+  <radialGradient id="rc-glow"><stop stop-color="#fff8c9" stop-opacity=".84"/><stop offset=".52" stop-color="#ffe38b" stop-opacity=".24"/><stop offset="1" stop-color="#ffe38b" stop-opacity="0"/></radialGradient>
+  <filter id="rc-soft-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+
+ <ellipse cx="120" cy="146" rx="104" ry="6" fill="#267e83" opacity=".15"/>
+ <path d="M12 140q21-14 43-4 18-16 39-3 27-14 50 0 20-13 42 0 20-9 43 7v4H12Z" fill="#8dd7c9" opacity=".3"/>
+
+ <!-- A quiet Egyptian skyline: domes, slender minarets and crescents -->
+ <g stroke="#f1fffa" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M8 132V101h59v31Z" fill="#278f91"/>
+  <path d="M13 102q24-28 49 0Z" fill="#63c9bc"/>
+  <path d="M27 132V112q10-15 20 0v20Z" fill="#07596f"/>
+  <path d="M20 132V57q0-12 7-19 7 7 7 19v75Z" fill="url(#rc-teal-metal)"/>
+  <path d="M18 82q9 5 18 0v5q-9 5-18 0Z" fill="#0d6879"/>
+  <path d="M23 38q4-12 4-18 2 7 5 18Z" fill="#f2d58e"/>
+  <path d="M24 16a5 5 0 1 0 7 7 6 6 0 1 1-7-7Z" fill="#fff0b1" stroke="none"/>
+  <path d="M173 132V105h59v27Z" fill="#278f91"/>
+  <path d="M179 106q23-28 47 0Z" fill="#63c9bc"/>
+  <path d="M192 132v-20q10-15 20 0v20Z" fill="#07596f"/>
+  <path d="M204 132V57q0-12 7-19 7 7 7 19v75Z" fill="url(#rc-teal-metal)"/>
+  <path d="M202 82q9 5 18 0v5q-9 5-18 0Z" fill="#0d6879"/>
+  <path d="M207 38q4-12 4-18 2 7 5 18Z" fill="#f2d58e"/>
+  <path d="M208 16a5 5 0 1 0 7 7 6 6 0 1 1-7-7Z" fill="#fff0b1" stroke="none"/>
+ </g>
+ <g fill="#f7dc9a" opacity=".92"><circle cx="14" cy="116" r="2"/><circle cx="57" cy="116" r="2"/><circle cx="182" cy="116" r="2"/><circle cx="226" cy="116" r="2"/></g>
+ <path d="M107 23a12 12 0 1 0 17 16 14 14 0 1 1-17-16Z" fill="#fff0b1" stroke="#fffbe2" stroke-width="1.2"/>
+ <path d="M76 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff8d3"/>
+ <path d="M164 33l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff8d3"/>
+ <circle cx="93" cy="49" r="2" fill="#fff"/><circle cx="148" cy="18" r="2" fill="#fff"/>
+
+ <!-- soft warm halo -->
+ <circle cx="120" cy="88" r="52" fill="url(#rc-glow)" filter="url(#rc-soft-glow)"/>
+
+ <!-- hanging top ornament -->
+ <path d="M120 4v13" stroke="#147786" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M114 8q6-7 12 0" fill="none" stroke="#f7d78d" stroke-width="2"/>
+ <path d="M108 18h24l-4 9h-16Z" fill="url(#rc-blue-metal)" stroke="#f4fff7" stroke-width="1.8"/>
+ <path d="M112 18l4-8h8l4 8Z" fill="url(#rc-teal-metal)" stroke="#e8fffa" stroke-width="1.7"/>
+ <path d="M116 10l4-5 4 5" fill="none" stroke="#f7dd9a" stroke-width="2"/>
+ <circle cx="120" cy="14" r="2" fill="#fff0bb"/>
+
+ <!-- lantern crown and shoulders -->
+ <path d="M105 28h30l8 13-7 10h-32l-7-10Z" fill="url(#rc-teal-metal)" stroke="#eafff8" stroke-width="2"/>
+ <path d="M108 31h24l5 9h-34Z" fill="#d5fff4" opacity=".25"/>
+ <path d="M104 40h32l7 9-5 10h-36l-5-10Z" fill="url(#rc-blue-metal)" stroke="#eafff8" stroke-width="2"/>
+ <path d="M105 48h30l3 5h-36Z" fill="#f1fff6" opacity=".2"/>
+
+ <!-- lantern glass: clear vertical panels with Islamic arabesque, no cross bars -->
+ <path d="M102 55h36l10 14-5 45-11 13h-24l-11-13-5-45Z" fill="url(#rc-teal-metal)" stroke="#eafff8" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M108 61h24l7 11-4 35-7 9h-16l-7-9-4-35Z" fill="url(#rc-glass)" stroke="#fff0bc" stroke-width="2"/>
+ <path d="M111 65h5v44h-5Z" fill="#fff6d4" opacity=".3"/>
+ <path d="M126 65h4v44h-4Z" fill="#b35c28" opacity=".16"/>
+
+ <!-- eight-pointed star rosette and curved arabesque details -->
+ <path d="M120 69l5 9 10 5-10 5-5 10-5-10-10-5 10-5Z" fill="#fff5c9" stroke="#d68a3b" stroke-width="1.2"/>
+ <path d="M120 74l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#e5a64b" stroke="#fff4cb" stroke-width="1"/>
+ <circle cx="120" cy="83" r="2.5" fill="#fff"/>
+ <path d="M111 106q9-8 18 0m-18-31q9-8 18 0" fill="none" stroke="#fff7d9" stroke-width="1.7" stroke-linecap="round"/>
+ <path d="M108 64q-7 8-2 16m26-16q7 8 2 16m-26 17q-4 7 2 13m22-13q4 7-2 13" fill="none" stroke="#fff2c4" stroke-width="1.6" opacity=".9"/>
+ <path d="M104 82l-3 4 3 4m32-8 3 4-3 4" fill="none" stroke="#f8edc6" stroke-width="1.5"/>
+
+ <!-- ornate lower skirt and base -->
+ <path d="M102 119h36l-6 11h-24Z" fill="url(#rc-blue-metal)" stroke="#f1fff9" stroke-width="2"/>
+ <path d="M109 130h22l-4 8h-14Z" fill="url(#rc-teal-metal)" stroke="#effff8" stroke-width="2"/>
+ <path d="M100 139h40l-5 5h-30Z" fill="#0d6576" stroke="#f4fff7" stroke-width="2"/>
+ <path d="M105 142h30" stroke="#f8df9a" stroke-width="2.5" stroke-linecap="round"/>
+
+ <!-- tapered side facets -->
+ <path d="M97 51l-9 18 5 45 9 5-5-15-4-34Z" fill="url(#rc-blue-metal)" stroke="#eafff8" stroke-width="1.5"/>
+ <path d="M143 51l9 18-5 45-9 5 5-15 4-34Z" fill="url(#rc-blue-metal)" stroke="#eafff8" stroke-width="1.5"/>
+ <path d="M93 77l-5 5 3 14m59-19 5 5-3 14" fill="none" stroke="#f8e2a4" stroke-width="2" stroke-linecap="round"/>
+
+ <!-- hanging diamond charms and star glints -->
+ <path d="M78 69v14m68-14v14" stroke="#208e94" stroke-width="1.8"/>
+ <path d="M78 83l5 6-5 7-5-7Zm68 0 5 6-5 7-5-7Z" fill="#f3c873" stroke="#fff3cf" stroke-width="1.2"/>
+ <g fill="#fff">
+  <path d="M63 49l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <path d="M178 57l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <path d="M157 111l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <circle cx="85" cy="111" r="2.1"/><circle cx="155" cy="45" r="2.2"/>
+ </g>
+ <g fill="#f8dda0"><circle cx="70" cy="91" r="2"/><circle cx="170" cy="87" r="2"/><circle cx="92" cy="30" r="1.8"/></g>
+ </svg>
+ </div>`;
+}
 
 function buildSeasonSocialScene(seasonKey) {
   let leftArt = "", rightArt = "", extra = "";
