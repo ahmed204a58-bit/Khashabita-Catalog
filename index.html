@@ -3858,6 +3858,25 @@ html[data-season] .season-banner::after{
   }
 }
 
+
+/* Unified navy/blue desktop greeting style across ALL seasonal occasions.
+   Mobile layout and seasonal decorations remain unchanged. */
+@media (min-width: 601px) {
+  html[data-season]:not([data-season="none"]) .season-banner {
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(25, 145, 235, .42), transparent 58%),
+      linear-gradient(112deg, #061b45 0%, #073b83 42%, #0879c9 72%, #06275d 100%) !important;
+    border: 1px solid rgba(177, 225, 255, .8) !important;
+    box-shadow: 0 12px 30px rgba(3, 24, 65, .32), inset 0 1px 0 rgba(255,255,255,.3) !important;
+  }
+  html[data-season]:not([data-season="none"]) .season-greeting-eyebrow,
+  html[data-season]:not([data-season="none"]) .season-greeting-content strong,
+  html[data-season]:not([data-season="none"]) .season-greeting-subtitle {
+    color: #fff !important;
+    text-shadow: 0 2px 9px rgba(0, 10, 35, .85) !important;
+  }
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
