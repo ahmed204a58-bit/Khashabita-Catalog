@@ -1081,13 +1081,43 @@ function buildWinterBannerArtworkSVG() {
  </svg>`;
 }
 
+function buildSeasonGreetingSideSVG(seasonKey, side) {
+  const flip = side === "right" ? ' transform="translate(120 0) scale(-1 1)"' : "";
+  let ornament = "";
+  if (seasonKey === "christmas" || seasonKey === "new-year") {
+    ornament = `<path d="M28 0 C24 24 43 34 38 57" fill="none" stroke="#dff5ff" stroke-width="2.5"/>
+      <path d="M38 55v13" stroke="#f5d77e" stroke-width="3"/>
+      <path d="M38 68 44 82 59 84 48 95 51 110 38 102 25 110 28 95 17 84 32 82Z" fill="#fff0a8" stroke="#fff" stroke-width="2"/>
+      <path d="M80 0 C83 24 67 36 78 57" fill="none" stroke="#dff5ff" stroke-width="2.5"/>
+      <path d="M78 55v16" stroke="#f5d77e" stroke-width="3"/>
+      <circle cx="78" cy="91" r="16" fill="#d92f52" stroke="#ffe7b0" stroke-width="3"/>
+      <path d="M70 74h16v7H70z" fill="#f5d77e"/>`;
+  } else if (seasonKey === "ramadan" || seasonKey === "eid-fitr" || seasonKey === "eid-adha") {
+    ornament = `<path d="M32 0v35M84 0v25" stroke="#f3d58a" stroke-width="2.5"/>
+      <path d="M32 35h22l-3 9H35Z" fill="#e9bb55" stroke="#fff0bd" stroke-width="1.5"/>
+      <path d="M25 44h36l-4 47-14 15-14-15Z" fill="#e7b64c" stroke="#fff0bd" stroke-width="2"/>
+      <path d="M43 49v49M27 67h32" stroke="#fff0bd" stroke-width="2" opacity=".8"/>
+      <path d="M84 25a18 18 0 1 0 24 25 21 21 0 1 1-24-25Z" fill="#ffe8a0" stroke="#fff5d4" stroke-width="2"/>
+      <path d="M84 59l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#fff1b5"/>`;
+  } else if (seasonKey === "valentines") {
+    ornament = `<path d="M28 0v34M84 0v34" stroke="#ffd5e5" stroke-width="2.5"/>
+      <path d="M56 46c-24-22-42 7 0 38 42-31 24-60 0-38Z" fill="#f34f88" stroke="#ffe1ed" stroke-width="3"/>
+      <path d="M28 35c-16-15-29 5 0 26 29-21 16-41 0-26Z" fill="#ff9cbd" stroke="#fff0f5" stroke-width="2"/>`;
+  } else {
+    ornament = `<path d="M28 0v38M84 0v38" stroke="#f8d7e9" stroke-width="2.5"/>
+      <path d="M56 65c-3-15-20-16-20-3 0 12 20 24 20 24s20-12 20-24c0-13-17-12-20 3Z" fill="#e98ab8" stroke="#fff0fa" stroke-width="2"/>
+      <g transform="translate(28 58)" fill="#f7b7d7" stroke="#fff0fa" stroke-width="1.5"><ellipse cy="-9" rx="5" ry="10"/><ellipse cy="9" rx="5" ry="10"/><ellipse cx="-9" rx="10" ry="5"/><ellipse cx="9" rx="10" ry="5"/><circle r="4" fill="#ffe49a"/></g>`;
+  }
+  return `<svg viewBox="0 0 120 125" role="presentation" aria-hidden="true"><g${flip}>${ornament}</g></svg>`;
+}
+
 function applySeasonTheme(mode, isPreview = false) {
   const resolvedMode = mode === "auto" ? getAutomaticSeason() : mode;
   const seasonKey = resolvedMode && SEASON_OPTIONS[resolvedMode] ? resolvedMode : null;
   const season = seasonKey ? SEASON_OPTIONS[seasonKey] : null;
   document.documentElement.dataset.season = seasonKey || "none";
   renderSeasonDecorations(seasonKey);
-  // Permanent RGB clock runs independently of seasonal themes.
+  // The same greeting-banner layout is shared by every seasonal theme.
   document.documentElement.style.setProperty("--season-primary", season?.colors[0] || "#082e70");
   document.documentElement.style.setProperty("--season-secondary", season?.colors[1] || "#0879dc");
   document.documentElement.style.setProperty("--season-soft", season?.colors[2] || "#eaf4ff");
@@ -1095,56 +1125,17 @@ function applySeasonTheme(mode, isPreview = false) {
   const banner = $("seasonBanner");
   if (banner) {
     banner.classList.toggle("hidden", !season);
-    const winterSeason = seasonKey === "christmas" || seasonKey === "new-year";
-    const bannerArtwork = seasonKey ? buildSeasonBannerArtworkSVG(seasonKey) : "";
-    banner.innerHTML = season ? (seasonKey === "new-year" ? `
+    banner.innerHTML = season ? `
       <span class="season-banner-atmosphere" aria-hidden="true"></span>
-      <div class="new-year-side-decor new-year-side-decor-left" aria-hidden="true">
-        <svg viewBox="0 0 120 150">
-          <path d="M28 0 C24 28 45 32 38 58" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
-          <path d="M83 0 C88 24 67 34 78 60" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
-          <path d="M38 58 L38 78" stroke="#f4d77a" stroke-width="3"/>
-          <path d="M78 60 L78 78" stroke="#f4d77a" stroke-width="3"/>
-          <path d="M38 52 L44 65 L58 67 L48 77 L50 91 L38 84 L26 91 L28 77 L18 67 L32 65Z" fill="#fff0a8" stroke="#fff" stroke-width="2"/>
-          <circle cx="78" cy="98" r="17" fill="#d92f52" stroke="#ffe7b0" stroke-width="3"/>
-          <path d="M70 80h16v7H70z" fill="#f5d77e"/>
-          <path d="M78 115v11" stroke="#f5d77e" stroke-width="3"/>
-          <path d="M78 126l-7 10m7-10 7 10" stroke="#f5d77e" stroke-width="2"/>
-        </svg>
+      <div class="season-greeting-side season-greeting-side-left" aria-hidden="true">${buildSeasonGreetingSideSVG(seasonKey, "left")}</div>
+      <div class="season-greeting-side season-greeting-side-right" aria-hidden="true">${buildSeasonGreetingSideSVG(seasonKey, "right")}</div>
+      <div class="season-greeting-content">
+        <span class="season-greeting-eyebrow">${season.eyebrow || "خشابيتا بتحتفل معاكم"}</span>
+        <strong>${season.title}</strong>
+        <span class="season-greeting-subtitle">${season.subtitle}</span>
+        <span class="season-greeting-glow-line" aria-hidden="true"></span>
       </div>
-      <div class="new-year-side-decor new-year-side-decor-right" aria-hidden="true">
-        <svg viewBox="0 0 120 150">
-          <path d="M32 0 C36 24 17 35 27 58" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
-          <path d="M88 0 C82 26 103 36 91 58" fill="none" stroke="#d9f2ff" stroke-width="2.5"/>
-          <path d="M27 58 L27 78" stroke="#f4d77a" stroke-width="3"/>
-          <path d="M91 58 L91 78" stroke="#f4d77a" stroke-width="3"/>
-          <path d="M27 52 L33 65 L47 67 L37 77 L39 91 L27 84 L15 91 L17 77 L7 67 L21 65Z" fill="#bcecff" stroke="#fff" stroke-width="2"/>
-          <circle cx="91" cy="98" r="17" fill="#1ba77e" stroke="#ffe7b0" stroke-width="3"/>
-          <path d="M83 80h16v7H83z" fill="#f5d77e"/>
-          <path d="M91 115v11" stroke="#f5d77e" stroke-width="3"/>
-          <path d="M91 126l-7 10m7-10 7 10" stroke="#f5d77e" stroke-width="2"/>
-        </svg>
-      </div>
-      <div class="new-year-text-only">
-        <span class="new-year-greeting">كل عام وأنتم بخير</span>
-        <strong>رأس السنة <em>2027</em></strong>
-        <span class="new-year-message">بمناسبة سنة جديدة مليانة نجاح وإبداع وفرحة</span>
-        <span class="new-year-glow-line" aria-hidden="true"></span>
-      </div>
-    ` : `
-      <span class="season-banner-atmosphere" aria-hidden="true"></span>
-      ${bannerArtwork}
-      <div class="season-banner-inner">
-        <span class="season-banner-symbol" aria-hidden="true">${season.symbol}</span>
-        <div class="season-banner-copy">
-          <span class="season-banner-eyebrow">${season.eyebrow || "خشابيتا بتحتفل معاكم"}</span>
-          <strong>${season.title}</strong>
-          <span class="season-banner-subtitle">${season.subtitle}</span>
-          <span class="season-banner-rule" aria-hidden="true"></span>
-        </div>
-        <span class="season-banner-tag">${season.name}</span>
-      </div>
-    `) : "";
+    ` : "";
   }
 
   const status = $("seasonAdminStatus");
