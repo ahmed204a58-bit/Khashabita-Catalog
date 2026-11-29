@@ -1021,15 +1021,12 @@ function applySeasonTheme(mode, isPreview = false) {
     const winterSeason = seasonKey === "christmas" || seasonKey === "new-year";
     const bannerArtwork = seasonKey ? buildSeasonBannerArtworkSVG(seasonKey) : "";
     banner.innerHTML = season ? (seasonKey === "new-year" ? `
-      <div class="season-banner-full-image">
-        <img src="./new-year-2027-banner.svg" alt="مشهد شتوي ثلاثي الأبعاد لرأس السنة" fetchpriority="high">
+      <div class="new-year-text-only">
+        <span class="new-year-greeting">كل عام وأنتم بخير</span>
+        <strong>رأس السنة <em>2027</em></strong>
+        <span class="new-year-message">بمناسبة سنة جديدة مليانة نجاح وإبداع وفرحة</span>
+        <span class="new-year-glow-line" aria-hidden="true"></span>
       </div>
-      <div class="season-banner-copy season-banner-overlay-copy">
-        <span class="season-banner-eyebrow">كل عام وأنتم بخير</span>
-        <strong>رأس السنة 2027</strong>
-        <span class="season-banner-subtitle">بمناسبة سنة جديدة مليانة نجاح وإبداع وفرحة</span>
-      </div>
-      <span class="season-banner-snow" aria-hidden="true"></span>
     ` : `
       ${bannerArtwork}
       <div class="season-banner-inner">
