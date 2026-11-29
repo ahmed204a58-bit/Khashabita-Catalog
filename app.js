@@ -217,79 +217,70 @@ function buildSnowmanSocialSVG() {
 }
 
 function buildSantaSocialSVG() {
-  return `<svg viewBox="0 0 180 190" role="presentation" aria-hidden="true">
-    <defs>
-      <linearGradient id="xmas-santa-coat" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#ff7775"/><stop offset=".48" stop-color="#e32d49"/><stop offset="1" stop-color="#991d39"/>
-      </linearGradient>
-      <linearGradient id="xmas-santa-skin" x1=".2" y1="0" x2=".8" y2="1">
-        <stop stop-color="#ffe8ca"/><stop offset="1" stop-color="#e9a078"/>
-      </linearGradient>
-      <linearGradient id="xmas-santa-fur" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#fff"/><stop offset="1" stop-color="#d7eaf2"/>
-      </linearGradient>
-      <filter id="xmas-santa-shadow" x="-30%" y="-20%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="3"/>
-      </filter>
-    </defs>
-    <ellipse cx="91" cy="181" rx="63" ry="8" fill="#143e62" opacity=".22" filter="url(#xmas-santa-shadow)"/>
-    <path d="M27 181Q27 121 89 113Q148 119 154 181Z" fill="url(#xmas-santa-coat)" stroke="#9f1d39" stroke-width="3"/>
-    <path d="M54 122L89 158l34-36" fill="none" stroke="url(#xmas-santa-fur)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M75 145h28l-3 25H78Z" fill="#f2c34f" stroke="#fff0b3" stroke-width="3"/>
-    <rect x="81" y="150" width="16" height="15" rx="2" fill="#4b5260"/>
-    <path d="M29 165Q90 177 151 164" fill="none" stroke="#392d34" stroke-width="15"/>
-    <path d="M78 156h24v15H78Z" fill="#f6c84e" stroke="#fff2be" stroke-width="2"/>
-    <path d="M44 173l-13 10m111-10 13 10" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-    <path d="M50 42Q48 12 91 10Q132 10 132 47L126 85Q119 116 90 119Q59 116 53 84Z" fill="url(#xmas-santa-skin)" stroke="#bc7b5a" stroke-width="2"/>
-    <path d="M47 48Q37 14 73 7Q110 -6 137 25L132 54Q113 38 93 41Q69 38 47 56Z" fill="url(#xmas-santa-coat)" stroke="#a91e3b" stroke-width="3"/>
-    <path d="M45 46Q91 64 139 44Q151 56 137 71Q94 88 49 69Q35 61 45 46Z" fill="url(#xmas-santa-fur)" stroke="#c7dfea" stroke-width="2"/>
-    <circle cx="137" cy="23" r="13" fill="url(#xmas-santa-fur)" stroke="#d9eaf2" stroke-width="2"/>
-    <path d="M55 75Q62 56 78 70Q91 79 105 68Q122 56 132 76Q133 111 91 126Q53 114 55 75Z" fill="url(#xmas-santa-fur)" stroke="#ccdfeb" stroke-width="2"/>
-    <path d="M62 80Q77 70 89 82Q103 70 123 79" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-    <path d="M67 57q10-8 20 0m17 0q10-8 20 0" fill="none" stroke="#794a32" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="78" cy="66" rx="8" ry="10" fill="#fff"/><ellipse cx="111" cy="66" rx="8" ry="10" fill="#fff"/>
-    <ellipse cx="80" cy="68" rx="4" ry="6" fill="#283e54"/><ellipse cx="113" cy="68" rx="4" ry="6" fill="#283e54"/>
-    <circle cx="81" cy="65" r="2.2" fill="#fff"/><circle cx="114" cy="65" r="2.2" fill="#fff"/>
-    <ellipse cx="95" cy="82" rx="12" ry="9" fill="#e87865"/>
-    <circle cx="61" cy="85" r="8" fill="#ef9a91" opacity=".48"/><circle cx="128" cy="85" r="8" fill="#ef9a91" opacity=".48"/>
-    <path d="M84 98q11 12 23 0" fill="none" stroke="#b04f4b" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M34 128Q8 119 9 145Q12 162 38 157L50 139" fill="url(#xmas-santa-coat)" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
-    <path d="M11 145Q12 132 28 135Q43 138 42 153Q30 166 16 156Z" fill="#fff" stroke="#d7eaf2" stroke-width="2"/>
-    <path d="M145 128Q170 119 171 144Q172 162 148 157L135 139" fill="url(#xmas-santa-coat)" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
-    <path d="M139 151Q140 136 156 134Q170 135 169 150Q160 165 145 158Z" fill="#fff" stroke="#d7eaf2" stroke-width="2"/>
-  </svg>`;
+ return `<svg viewBox="0 0 190 214" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="santa-coat-kh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8585"/><stop offset=".48" stop-color="#e42d4d"/><stop offset="1" stop-color="#8c1736"/></linearGradient>
+  <linearGradient id="santa-skin-kh" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#ffe9d2"/><stop offset=".6" stop-color="#f2b692"/><stop offset="1" stop-color="#cf8066"/></linearGradient>
+  <linearGradient id="santa-fur-kh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe6f0"/></linearGradient>
+  <linearGradient id="santa-boots-kh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#52657b"/><stop offset="1" stop-color="#172b42"/></linearGradient>
+  <filter id="santa-shadow-kh" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>
+ <ellipse cx="94" cy="203" rx="69" ry="8" fill="#164669" opacity=".22" filter="url(#santa-shadow-kh)"/>
+ <path d="M66 171l-2 24-20 5q-8 3-4 9 3 5 31 3 16-1 17-8l-2-31Zm43 0 3 24 20 5q8 3 4 9-3 5-31 3-16-1-17-8l2-31Z" fill="url(#santa-boots-kh)" stroke="#182d43" stroke-width="2.5"/>
+ <path d="M42 201q17 5 38-1m38 1q18 5 28 0" fill="none" stroke="#c5e0ec" stroke-width="3" stroke-linecap="round"/>
+ <path d="M48 180q-9-34 6-59 13-21 41-22 31 1 45 23 14 25 4 58-47 18-96 0Z" fill="url(#santa-coat-kh)" stroke="#9f1d3b" stroke-width="3"/>
+ <path d="M70 108q25 29 51 0" fill="none" stroke="url(#santa-fur-kh)" stroke-width="13" stroke-linecap="round"/>
+ <path d="M93 130v43" stroke="#f9d87b" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#ffe7a8" stroke="#a76a3d" stroke-width="1.4"><circle cx="94" cy="145" r="4"/><circle cx="94" cy="161" r="4"/></g>
+ <path d="M51 174q43 14 94 0" fill="none" stroke="#f5fcff" stroke-width="10" stroke-linecap="round"/>
+ <path d="M59 119Q42 112 30 91l12-10q18 20 32 23Z" fill="url(#santa-coat-kh)" stroke="#9f1d3b" stroke-width="3"/>
+ <path d="M30 94q-9-1-11-10l-3-12q-1-7 5-8 5 0 7 8l2-16q1-7 7-6 6 1 5 8l1-11q1-6 7-5 6 2 4 9l-1 15q7-7 11-2 4 5-2 11L48 91q-8 8-18 3Z" fill="url(#santa-skin-kh)" stroke="#bd795e" stroke-width="2"/>
+ <path d="M31 92q8 6 16-1" fill="none" stroke="#f7fdff" stroke-width="8" stroke-linecap="round"/>
+ <path d="M128 120q18 8 23 27l-13 11q-16-12-22-25Z" fill="url(#santa-coat-kh)" stroke="#9f1d3b" stroke-width="3"/>
+ <g transform="translate(137 146)"><path d="M0 9h32v30H0Z" fill="#2485c4" stroke="#f2fcff" stroke-width="2"/><path d="M13 9h7v30h-7Z" fill="#f6fcff"/><path d="M0 20h32v6H0Z" fill="#f6fcff"/><path d="M16 10Q-1 3 5-5q8-5 13 12Q26-9 33-2q4 8-17 12Z" fill="#ef5a79" stroke="#fff" stroke-width="1.5"/></g>
+ <ellipse cx="49" cy="76" rx="11" ry="14" fill="url(#santa-skin-kh)" stroke="#c78364" stroke-width="2"/><ellipse cx="141" cy="76" rx="11" ry="14" fill="url(#santa-skin-kh)" stroke="#c78364" stroke-width="2"/>
+ <path d="M55 61q1-34 40-35 39 1 43 34l-4 35q-6 31-39 32-33-2-38-32Z" fill="url(#santa-skin-kh)" stroke="#c17a5d" stroke-width="2.5"/>
+ <path d="M67 63q8-8 18-1m18 0q11-8 20 1" fill="none" stroke="#724838" stroke-width="4.5" stroke-linecap="round"/>
+ <ellipse cx="79" cy="73" rx="9" ry="11" fill="#fff"/><ellipse cx="112" cy="73" rx="9" ry="11" fill="#fff"/>
+ <ellipse cx="81" cy="74" rx="4.7" ry="6" fill="#26394d"/><ellipse cx="110" cy="74" rx="4.7" ry="6" fill="#26394d"/>
+ <circle cx="82" cy="71" r="2.2" fill="#fff"/><circle cx="111" cy="71" r="2.2" fill="#fff"/>
+ <ellipse cx="96" cy="88" rx="12" ry="9.5" fill="#e88476" stroke="#c97968" stroke-width="1.5"/>
+ <ellipse cx="61" cy="91" rx="8" ry="5" fill="#ef9187" opacity=".55"/><ellipse cx="130" cy="91" rx="8" ry="5" fill="#ef9187" opacity=".55"/>
+ <path d="M96 97q-16-18-30-7-10 8-1 17 10 10 29 0 4-3 2-10 3 7 9 10 19 10 28 0 8-9-2-17-15-11-31 7Z" fill="#fff" stroke="#d1e6ef" stroke-width="2"/>
+ <path d="M60 99q-9 8-2 20 6 14 21 12 7 12 18 9 12 3 19-9 15 2 20-13 4-12-5-19-7 17-22 15-10 14-20 3-11 10-21-3-13 3-18-15Z" fill="url(#santa-fur-kh)" stroke="#c5dce8" stroke-width="2"/>
+ <path d="M51 55Q36 17 74 7 111-4 135 20 146 32 139 53 112 39 82 43 62 45 51 55Z" fill="url(#santa-coat-kh)" stroke="#9f1d3b" stroke-width="3"/>
+ <path d="M53 49q41-20 87-4 8 8-1 17-45-12-87 5-8-8 1-18Z" fill="url(#santa-fur-kh)" stroke="#c8e0eb" stroke-width="2"/>
+ <path d="M67 20q23-16 48-3" fill="none" stroke="#ffb7b6" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="139" cy="24" r="13" fill="url(#santa-fur-kh)" stroke="#c6dce7" stroke-width="2"/>
+ <g fill="#fff"><path d="M25 133l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path d="M163 77l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="154" cy="47" r="2.5"/><circle cx="37" cy="119" r="2"/></g>
+ </svg>`;
 }
 
 function buildChristmasTreeSocialSVG() {
-  return `<svg viewBox="0 0 170 190" role="presentation" aria-hidden="true">
-    <defs>
-      <linearGradient id="xmas-tree-green" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#4be095"/><stop offset=".5" stop-color="#087f55"/><stop offset="1" stop-color="#03472f"/>
-      </linearGradient>
-      <linearGradient id="xmas-tree-gold" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#fff6bb"/><stop offset=".55" stop-color="#ffc346"/><stop offset="1" stop-color="#d77b16"/>
-      </linearGradient>
-      <filter id="xmas-tree-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <ellipse cx="83" cy="181" rx="62" ry="8" fill="#143e62" opacity=".2"/>
-    <path d="M82 11L91 1l8 17 18 4-13 13 4 18-17-9-17 9 4-18-13-13 18-4Z" fill="url(#xmas-tree-gold)" stroke="#fff2ad" stroke-width="2" filter="url(#xmas-tree-glow)"/>
-    <path d="M83 24Q75 42 53 65Q63 64 70 63Q52 83 33 108Q47 107 56 105Q39 129 17 151Q82 166 151 151Q128 129 111 105Q122 107 136 108Q116 83 98 63Q108 64 118 65Q96 42 83 24Z" fill="url(#xmas-tree-green)" stroke="#b5f5d6" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M80 33Q67 57 56 64Q70 59 80 56Q65 85 44 106Q67 98 80 96Q60 126 37 146Q79 157 131 147Q109 126 92 96Q106 100 122 106Q100 82 86 56Q98 61 108 64Q91 43 80 33Z" fill="#64e7a4" opacity=".24"/>
-    <path d="M76 151h17v30H76Z" fill="#80502f" stroke="#d5a06b" stroke-width="2"/>
-    <path d="M55 67Q81 84 111 69M40 107Q81 130 130 108M29 145Q80 164 140 145" fill="none" stroke="#ffe38f" stroke-width="3.5" stroke-linecap="round"/>
-    <g stroke="#fff2cf" stroke-width="1.4">
-      <circle cx="58" cy="82" r="7" fill="#f04d67"/><circle cx="103" cy="83" r="7" fill="#4bbfff"/>
-      <circle cx="76" cy="101" r="7" fill="#ffd454"/><circle cx="120" cy="119" r="7" fill="#ee5d96"/>
-      <circle cx="52" cy="126" r="7" fill="#a57aff"/><circle cx="86" cy="135" r="6" fill="#55d4f2"/>
-    </g>
-    <g fill="#fff9df" filter="url(#xmas-tree-glow)">
-      <circle cx="68" cy="60" r="3"/><circle cx="110" cy="96" r="3"/><circle cx="47" cy="140" r="3"/><circle cx="112" cy="143" r="3"/>
-    </g>
-    <path d="M8 167Q8 157 20 157h32l8 12-10 12H20Q8 181 8 167Z" fill="#e33955" stroke="#fff" stroke-width="2"/>
-    <path d="M22 158h19v23H22Z" fill="#f5cc55"/><path d="M31 158q-11-16-19-7 0 11 19 13 17-2 17-13-9-9-17 7Z" fill="#ff7d8f" stroke="#fff" stroke-width="2"/>
-    <path d="M113 167Q113 157 125 157h32l8 12-10 12h-28q-14 0-14-14Z" fill="#2874c7" stroke="#fff" stroke-width="2"/>
-    <path d="M128 158h18v23h-18Z" fill="#f5cb55"/>
-  </svg>`;
+ return `<svg viewBox="0 0 180 210" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="tree-green-kh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#77efb5"/><stop offset=".48" stop-color="#11a66e"/><stop offset="1" stop-color="#064b38"/></linearGradient>
+  <linearGradient id="tree-star-kh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d9f5ff"/><stop offset="1" stop-color="#87c5e5"/></linearGradient>
+  <filter id="tree-glow-kh" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <ellipse cx="90" cy="202" rx="76" ry="7" fill="#285a79" opacity=".2"/>
+ <path d="M78 157h25v40H78Z" fill="#805338" stroke="#d3a276" stroke-width="2"/><path d="M85 164v27m12-27v27" stroke="#bd8e60" stroke-width="2"/>
+ <path d="M90 19Q79 35 66 49 74 47 81 45 67 61 51 76 62 75 70 72 54 91 34 108 48 106 59 103 43 124 22 143 89 163 158 143 137 124 121 103 132 106 146 108 126 91 110 72 119 75 130 76 114 61 99 45 107 47 115 49 101 34 90 19Z" fill="url(#tree-green-kh)" stroke="#d7fff0" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M90 29Q77 56 63 71 75 65 86 61 67 93 47 106 67 99 81 91 59 127 39 139 87 153 140 139 118 121 99 91 112 99 132 106 112 82 94 61 104 65 117 71 101 51 90 29Z" fill="#9affc5" opacity=".22"/>
+ <path d="M73 52q16 13 34 0M56 83q34 22 69 0M38 116q51 29 104 0M25 145q64 28 131 0" fill="none" stroke="#b9ffda" stroke-width="3" stroke-linecap="round" opacity=".64"/>
+ <path d="M78 38q9-7 17 0 7 9 16 6m-67 42q12-9 22 0 17 11 34 3m-61 33q15-10 29 1 22 13 45 3m-83 22q19-9 37 2 31 12 65 0" fill="none" stroke="#f7fdff" stroke-width="6" stroke-linecap="round"/>
+ <path d="M50 86l-3 9m-4 33-5 9m86-48 4 8m10 40 6 8" stroke="#eafaff" stroke-width="3" stroke-linecap="round"/>
+ <path d="M90 2l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2Z" fill="url(#tree-star-kh)" stroke="#fff" stroke-width="2" filter="url(#tree-glow-kh)"/><circle cx="90" cy="23" r="4" fill="#fff"/>
+ <path d="M65 66q31 27 57 8M45 108q43 30 91 3M27 145q59 27 124 0" fill="none" stroke="#ef5772" stroke-width="5" stroke-linecap="round"/>
+ <path d="M65 66q31 27 57 8M45 108q43 30 91 3M27 145q59 27 124 0" fill="none" stroke="#ffb5c2" stroke-width="1.5" stroke-linecap="round"/>
+ <g stroke="#f7ffff" stroke-width="1.5">
+  <circle cx="73" cy="65" r="6.5" fill="#ff758d"/><circle cx="104" cy="54" r="6.5" fill="#74d9ff"/><circle cx="51" cy="96" r="7" fill="#ffd36d"/><circle cx="91" cy="91" r="7" fill="#b39bff"/><circle cx="126" cy="93" r="7" fill="#ff7eab"/><circle cx="67" cy="125" r="7" fill="#68d9ff"/><circle cx="108" cy="128" r="7" fill="#ffe18b"/><circle cx="43" cy="143" r="6" fill="#ff7d83"/><circle cx="138" cy="141" r="6" fill="#9c9dff"/>
+ </g>
+ <g fill="#fff"><circle cx="71" cy="62" r="2.2"/><circle cx="102" cy="51" r="2.2"/><circle cx="49" cy="93" r="2.2"/><circle cx="89" cy="88" r="2.2"/><circle cx="124" cy="90" r="2.2"/></g>
+ <g fill="#faffff" filter="url(#tree-glow-kh)"><circle cx="57" cy="57" r="2.2"/><circle cx="116" cy="73" r="2.2"/><circle cx="37" cy="125" r="2.2"/><circle cx="145" cy="117" r="2.2"/><circle cx="88" cy="143" r="2.3"/></g>
+ <g><path d="M7 173h54v26H7Z" fill="#e53555" stroke="#fff" stroke-width="2"/><path d="M29 173h9v26h-9Z" fill="#e9f8ff"/><path d="M7 181h54v5H7Z" fill="#f1fbff"/><path d="M33 174q-21-9-13-17 10-4 17 15 8-19 18-12 5 10-22 14Z" fill="#80e7cb" stroke="#fff" stroke-width="1.5"/><path d="M120 177h52v22h-52Z" fill="#287dc1" stroke="#fff" stroke-width="2"/><path d="M141 177h8v22h-8Z" fill="#fff2ca"/><path d="M120 184h52v5h-52Z" fill="#fff2ca"/><path d="M145 177q-18-10-10-16 9-4 14 14 7-17 16-10 5 8-20 12Z" fill="#ff9ab0" stroke="#fff" stroke-width="1.5"/></g>
+ <g fill="#fff"><path d="M16 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path d="M160 63l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="25" cy="105" r="2.2"/><circle cx="151" cy="97" r="2.4"/></g>
+ </svg>`;
 }
 
 function buildRamadanPuppetSVG(kind = "boy") {
