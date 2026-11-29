@@ -2855,7 +2855,29 @@ html[data-season="mothers-day"] .offers-action{
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons24"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module">
+ import("./app.js?v=seasons25").then(() => {
+  window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
+  window.__KHASHABITA_RUNTIME__.moduleImported = true;
+ }).catch(error => {
+  console.error("[Khashabita app module failed to load]",error);
+  const target = document.getElementById("products");
+  if (!target) return;
+  const box = document.createElement("div");
+  box.className = "empty catalog-runtime-error";
+  box.style.cssText = "padding:24px 16px;line-height:1.9;background:#fff4f4;border:1px solid #f3b9b9;border-radius:14px;color:#842029;margin:12px 0";
+  const title = document.createElement("strong");
+  title.textContent = "ملف تشغيل الكتالوج أو مكتبة Firebase لم يتم تحميلها";
+  const detail = document.createElement("small");
+  detail.style.cssText = "display:block;margin-top:8px;direction:ltr;overflow-wrap:anywhere;font-family:monospace";
+  detail.textContent = String(error?.message || error).slice(0,260);
+  const retry = document.createElement("button");
+  retry.type = "button"; retry.textContent = "إعادة المحاولة";
+  retry.style.cssText = "margin-top:12px;background:#082e70;color:#fff;border-radius:10px;padding:9px 16px";
+  retry.addEventListener("click",()=>location.reload());
+  box.append(title,detail,retry); target.replaceChildren(box);
+ });
+</script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
