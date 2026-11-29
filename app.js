@@ -913,7 +913,7 @@ function renderSeasonDecorations(seasonKey) {
 }
 
 function buildWinterBannerArtworkSVG() {
- return `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+ return `<svg viewBox="0 0 1200 270" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
  <defs>
   <linearGradient id="wb-mountain-v2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ed9ff"/><stop offset="1" stop-color="#1b5c9f"/></linearGradient>
   <linearGradient id="wb-house-v2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d18b"/><stop offset="1" stop-color="#9b5a35"/></linearGradient>
