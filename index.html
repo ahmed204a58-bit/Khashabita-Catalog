@@ -983,6 +983,36 @@ html[data-theme="dark"] .country-stat-track{background:#2a405a}
 html[data-theme="dark"] .country-stats-empty{background:#1b2f48;color:#bfd0e3}
 
 
+/* Admin sections navigation */
+.admin-section-nav{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px
+}
+.admin-section-button{
+ display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;
+ align-items:center;column-gap:11px;row-gap:3px;min-height:76px;padding:13px 15px;
+ border:1px solid #d2e2f4;border-radius:14px;background:linear-gradient(145deg,#fff,#f0f6ff);
+ color:#123b70;text-align:right;cursor:pointer;transition:background .18s,border-color .18s,transform .18s
+}
+.admin-section-button>span{
+ grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+ background:#e3f1ff;color:#0879dc;font-size:25px
+}
+.admin-section-button b{font-size:15px;align-self:end}
+.admin-section-button small{font-size:11px;font-weight:400;color:#71839a;align-self:start}
+.admin-section-button:hover{transform:translateY(-2px);border-color:#8cb8e6}
+.admin-section-button.active{border-color:#0879dc;background:linear-gradient(145deg,#eaf5ff,#dceeff);box-shadow:0 4px 13px #0879dc17}
+.admin-section-button.active>span{background:#082e70;color:#fff}
+.admin-section-close{padding:7px 10px;font-size:11px;white-space:nowrap}
+html[data-theme="dark"] .admin-section-button{background:linear-gradient(145deg,#172b42,#1d3550);border-color:#35516e;color:#e4effb}
+html[data-theme="dark"] .admin-section-button>span{background:#23496c;color:#a6d2ff}
+html[data-theme="dark"] .admin-section-button small{color:#a8bbd1}
+html[data-theme="dark"] .admin-section-button.active{background:linear-gradient(145deg,#1e4164,#244e76);border-color:#3d9ee6}
+@media(max-width:560px){
+ .admin-section-nav{grid-template-columns:1fr;gap:9px}
+ .admin-section-button{min-height:66px}
+ .season-admin-heading{flex-wrap:wrap}
+ .season-admin-heading>div:first-child{flex:1 1 100%}
+}
 /* Khashabita Seasons — automatic occasion identity */
 .season-banner{
  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
@@ -1119,13 +1149,23 @@ html[data-season="mothers-day"] .season-banner{background:
 <section id="catalog"><h2 class="section-title">⭐ أحدث المنتجات ⭐</h2><div class="toolbar"><input id="searchFallback" class="hidden" aria-hidden="true"><button type="button" id="homeButton" class="home-button">⌂ الرئيسية</button><select id="categoryFilter"><option value="">كل الأقسام</option><option>قمركبات</option></select><select id="availabilityFilter" aria-label="تصفية حسب التوفر"><option value="">كل حالات التوفر</option><option value="available">متاح الآن</option><option value="made-to-order">ينفذ حسب الطلب</option><option value="unavailable">غير متاح حاليًا</option></select></div><p id="productDisplayNote" class="muted product-display-note" aria-live="polite"></p><div id="products" class="grid"><div class="empty">جاري تحميل المنتجات...</div></div><div class="benefits"><span>🚚 شحن لجميع المحافظات</span><span>✓ جودة وتشطيب عالي</span><span>⚙️ تصميمات حصرية</span><span>💬 طلب مباشر على واتساب</span></div></section>
 <section id="admin" class="hidden"><div class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2>لوحة إدارة خشابيتا</h2><button id="logout" class="danger">تسجيل الخروج</button></div><p id="adminEmail" class="muted"></p><div class="notice">أنت مسجل كمدير. أي منتج تحفظه أو تعدّل سعره سيظهر في كتالوج العملاء بعد الحفظ.</div><button id="backCatalog" class="light" style="margin-top:12px">عرض الكتالوج</button></div>
 
-<div class="panel season-admin-panel">
+<div class="admin-section-nav" role="group" aria-label="أقسام لوحة الإدارة">
+  <button type="button" class="admin-section-button" data-admin-section="analyticsPanel" aria-controls="analyticsPanel" aria-expanded="false">
+    <span aria-hidden="true">▥</span><b>الإحصائيات</b><small>الزيارات والمشاهدات والطلبات</small>
+  </button>
+  <button type="button" class="admin-section-button" data-admin-section="seasonAdminPanel" aria-controls="seasonAdminPanel" aria-expanded="false">
+    <span aria-hidden="true">✦</span><b>مواسم خشابيتا</b><small>تغيير شكل الموقع حسب المناسبة</small>
+  </button>
+</div>
+
+<div class="panel season-admin-panel hidden" id="seasonAdminPanel">
   <div class="season-admin-heading">
     <div>
       <h3>مواسم خشابيتا</h3>
       <p class="muted">خلّي شكل الموقع يحتفل بالمناسبة تلقائيًا أو اختار المناسبة بنفسك. المناسبات الهجرية تقديرية وقد تختلف يومًا حسب الرؤية.</p>
     </div>
     <span class="season-admin-icon" aria-hidden="true">✦</span>
+    <button type="button" class="light admin-section-close" data-admin-close="seasonAdminPanel">إخفاء القسم</button>
   </div>
   <label class="season-admin-label" for="seasonMode">طريقة عرض المناسبة</label>
   <select id="seasonMode">
@@ -1145,10 +1185,13 @@ html[data-season="mothers-day"] .season-banner{background:
   </div>
 </div>
 
-<div class="panel" id="analyticsPanel">
+<div class="panel hidden" id="analyticsPanel">
   <div class="actions" style="justify-content:space-between;align-items:center">
     <h3 style="margin:0">إحصائيات خشابيتا</h3>
-    <button type="button" class="light" id="refreshStats">تحديث الإحصائيات</button>
+    <div class="actions" style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="light" id="refreshStats">تحديث الإحصائيات</button>
+      <button type="button" class="light admin-section-close" data-admin-close="analyticsPanel">إخفاء القسم</button>
+    </div>
   </div>
   <div class="stats-grid">
     <div class="stat-card"><span>إجمالي زيارات الموقع</span><strong id="statVisits">—</strong></div>
@@ -1208,7 +1251,7 @@ html[data-season="mothers-day"] .season-banner{background:
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons1"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons2"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
