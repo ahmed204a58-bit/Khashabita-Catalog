@@ -108,9 +108,26 @@ function buildSeasonSnow() {
 }
 
 function buildSeasonLights() {
-  return Array.from({ length: 17 }, (_, index) =>
-    `<i style="--light-index:${index};--light-delay:${(index % 7) * -0.35}s"></i>`
-  ).join("");
+  return Array.from({ length: 17 }, (_, index) => {
+    const top = index % 2 ? "40px" : "29px";
+    return `<i style="--light-index:${index};--light-top:${top};--light-delay:${(index % 7) * -0.35}s"></i>`;
+  }).join("");
+}
+
+function buildSeasonBranches() {
+  const branch = `<svg viewBox="0 0 300 150" aria-hidden="true">
+    <path d="M-12 16Q65 35 110 75T292 139M35 28Q46 54 67 65M68 47Q85 66 94 83M112 69Q130 90 142 108M160 93Q179 110 189 128M204 112Q221 126 235 139" fill="none" stroke="#d8f7f4" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#a9e2d9" fill-opacity=".8" stroke="#e7fffb" stroke-width="1.2">
+      <ellipse cx="43" cy="42" rx="8" ry="17" transform="rotate(-38 43 42)"/>
+      <ellipse cx="61" cy="54" rx="7" ry="15" transform="rotate(42 61 54)"/>
+      <ellipse cx="83" cy="65" rx="8" ry="16" transform="rotate(-38 83 65)"/>
+      <ellipse cx="105" cy="83" rx="7" ry="15" transform="rotate(42 105 83)"/>
+      <ellipse cx="132" cy="94" rx="8" ry="16" transform="rotate(-38 132 94)"/>
+      <ellipse cx="157" cy="112" rx="7" ry="15" transform="rotate(42 157 112)"/>
+      <ellipse cx="183" cy="121" rx="8" ry="16" transform="rotate(-38 183 121)"/>
+    </g>
+  </svg>`;
+  return `<div class="season-vine season-vine-left">${branch}</div><div class="season-vine season-vine-right">${branch}</div>`;
 }
 
 const SEASON_LANTERN_SVG = `<svg viewBox="0 0 76 132" role="presentation" focusable="false">
@@ -142,13 +159,13 @@ function buildSeasonOrnaments(seasonKey) {
     return `${snow}${lights}<div class="season-fireworks season-fireworks-left">✦</div><div class="season-fireworks season-fireworks-right">✧</div><div class="season-sparkles">✦　✧　✦　✧　✦</div>`;
   }
   if (seasonKey === "ramadan") {
-    return `${lights}${buildHangingLanterns("ramadan-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✦　✧　·　✦　·　✧　✦</div>`;
+    return `${lights}${buildSeasonBranches()}${buildHangingLanterns("ramadan-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✦　✧　·　✦　·　✧　✦</div>`;
   }
   if (seasonKey === "eid-fitr") {
-    return `${lights}${buildHangingLanterns("eid-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✧　✦　✧　✦　✧</div>`;
+    return `${lights}${buildSeasonBranches()}${buildHangingLanterns("eid-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✧　✦　✧　✦　✧</div>`;
   }
   if (seasonKey === "eid-adha") {
-    return `${lights}${buildHangingLanterns("eid-lanterns")}<div class="season-geometric-stars">✧　✦　◇　✦　✧</div><div class="season-side-ornament season-side-ornament-left">۞</div><div class="season-side-ornament season-side-ornament-right">۞</div>`;
+    return `${lights}${buildSeasonBranches()}${buildHangingLanterns("eid-lanterns")}<div class="season-geometric-stars">✧　✦　◇　✦　✧</div><div class="season-side-ornament season-side-ornament-left">۞</div><div class="season-side-ornament season-side-ornament-right">۞</div>`;
   }
   if (seasonKey === "valentines") {
     const hearts = Array.from({ length: 22 }, (_, index) =>
