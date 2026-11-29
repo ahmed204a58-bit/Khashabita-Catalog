@@ -513,7 +513,7 @@ async function callStatsRpc(functionName, payload = {}) {
 
 // Country-only analytics: the geolocation provider sees the visitor IP to
 // resolve the country; only country code/name and aggregate counts reach Supabase.
-const COUNTRY_CACHE_KEY = "khashabita-country-cache-v1";
+const COUNTRY_CACHE_KEY = "khashabita-country-cache-v2";
 const COUNTRY_VISIT_KEY_PREFIX = "khashabita-country-visit:";
 
 function localDayKey() {
@@ -544,7 +544,7 @@ async function resolveVisitorCountry() {
   try {
     localStorage.setItem(COUNTRY_CACHE_KEY, JSON.stringify({
       ...country,
-      expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000
+      expiresAt: Date.now() + 24 * 60 * 60 * 1000
     }));
   } catch (_) {}
   return country;
