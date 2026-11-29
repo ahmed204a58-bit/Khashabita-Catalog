@@ -503,7 +503,7 @@ function buildSeasonCenterpieceSVG(seasonKey) {
       </g>
       <text id="ny-clock-weekday" x="210" y="91" text-anchor="middle" fill="#f3f1e9" font-size="11" font-family="Arial,sans-serif" font-weight="800" letter-spacing="1.4">SUN</text>
       <text id="ny-clock-date" x="210" y="119" text-anchor="middle" fill="#f3f1e9" font-size="17" font-family="Arial,sans-serif" font-weight="900" letter-spacing="2">29 NOV 2026</text>
-    </svg>`,,
+    </svg>`,
     "eid-fitr": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
       <defs>
         <linearGradient id="ef-crescent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2ad"/><stop offset=".55" stop-color="#e9b84f"/><stop offset="1" stop-color="#b7792e"/></linearGradient>
