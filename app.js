@@ -836,7 +836,7 @@ document.addEventListener("click", event => {
 
 async function loadAdminStats() {
   const status = $("statsStatus");
-  if (!status || !isAdmin()) return;
+  if (!status || !isAdmin() || $("analyticsPanel")?.classList.contains("hidden")) return;
   status.textContent = "جاري تحديث الإحصائيات...";
   try {
     const stats = await callStatsRpc("get_khashabita_stats");
@@ -877,6 +877,43 @@ async function loadAdminStats() {
 }
 
 $("refreshStats")?.addEventListener("click", loadAdminStats);
+
+// ===== تنظيم أقسام لوحة الإدارة =====
+function closeAdminSections() {
+  ["analyticsPanel", "seasonAdminPanel"].forEach(id => $(id)?.classList.add("hidden"));
+  document.querySelectorAll("[data-admin-section]").forEach(button => {
+    button.setAttribute("aria-expanded", "false");
+    button.classList.remove("active");
+  });
+}
+
+document.querySelectorAll("[data-admin-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    if (!isAdmin()) return;
+    const targetId = button.dataset.adminSection;
+    const target = $(targetId);
+    if (!target) return;
+    const wasOpen = !target.classList.contains("hidden");
+    closeAdminSections();
+    if (wasOpen) return;
+
+    target.classList.remove("hidden");
+    button.setAttribute("aria-expanded", "true");
+    button.classList.add("active");
+    if (targetId === "analyticsPanel") loadAdminStats();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+document.querySelectorAll("[data-admin-close]").forEach(button => {
+  button.addEventListener("click", () => {
+    const targetId = button.dataset.adminClose;
+    $(targetId)?.classList.add("hidden");
+    const trigger = document.querySelector(`[data-admin-section="${targetId}"]`);
+    trigger?.setAttribute("aria-expanded", "false");
+    trigger?.classList.remove("active");
+  });
+});
 
 
 // ===== عداد زيارات خشابيتا =====
