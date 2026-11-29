@@ -3877,6 +3877,55 @@ html[data-season] .season-banner::after{
   }
 }
 
+
+/* Faux-3D depth treatment for every seasonal decoration and character.
+   Keeps the existing artwork, colors, animation and mobile sizing intact. */
+html[data-season]:not([data-season="none"]) #seasonBannerDecor svg,
+html[data-season]:not([data-season="none"]) #seasonSocialScene svg,
+html[data-season]:not([data-season="none"]) .season-greeting-side svg {
+  filter: drop-shadow(0 3px 1px rgba(2, 17, 43, .42))
+          drop-shadow(0 9px 7px rgba(2, 17, 43, .32))
+          drop-shadow(0 15px 14px rgba(2, 17, 43, .18));
+  transform-style: preserve-3d;
+}
+html[data-season]:not([data-season="none"]) #seasonSocialScene .season-social-side {
+  filter: drop-shadow(0 5px 2px rgba(2, 17, 43, .42))
+          drop-shadow(0 13px 10px rgba(2, 17, 43, .28));
+  transform-style: preserve-3d;
+}
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-lantern,
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-light-garland > i {
+  filter: drop-shadow(0 4px 2px rgba(2, 17, 43, .38))
+          drop-shadow(0 8px 7px rgba(2, 17, 43, .24));
+}
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-crescent,
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-star-field,
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-geometric-stars,
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-side-ornament,
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-heart-garland,
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-floral-vine,
+html[data-season]:not([data-season="none"]) #seasonBannerDecor .season-banner-ornaments {
+  text-shadow: 0 1px 0 rgba(255,255,255,.7),
+               0 3px 0 rgba(5,25,58,.42),
+               0 6px 5px rgba(2,17,43,.38),
+               0 12px 12px rgba(2,17,43,.22) !important;
+  filter: drop-shadow(0 3px 3px rgba(2,17,43,.28));
+  transform-style: preserve-3d;
+}
+html[data-season]:not([data-season="none"]) .season-fall-effects i {
+  text-shadow: 0 1px 0 rgba(255,255,255,.8),
+               0 2px 0 rgba(5,25,58,.35),
+               0 5px 6px rgba(2,17,43,.32) !important;
+  filter: drop-shadow(0 3px 3px rgba(2,17,43,.25));
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-season]:not([data-season="none"]) #seasonSocialScene svg,
+  html[data-season]:not([data-season="none"]) #seasonBannerDecor svg,
+  html[data-season]:not([data-season="none"]) .season-greeting-side svg {
+    transform:none !important;
+  }
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
