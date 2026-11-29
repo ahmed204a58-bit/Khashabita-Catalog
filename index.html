@@ -982,6 +982,67 @@ html[data-theme="dark"] .country-stat-label b{color:#a6d2ff}
 html[data-theme="dark"] .country-stat-track{background:#2a405a}
 html[data-theme="dark"] .country-stats-empty{background:#1b2f48;color:#bfd0e3}
 
+
+/* Khashabita Seasons — automatic occasion identity */
+.season-banner{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+ gap:14px;min-height:76px;margin:10px auto 12px;padding:12px 22px;max-width:1240px;
+ overflow:hidden;border:1px solid color-mix(in srgb,var(--season-soft) 72%,white);
+ border-radius:16px;background:
+  radial-gradient(circle at 8% 20%,#ffffff35 0 2px,transparent 3px),
+  radial-gradient(circle at 82% 70%,#ffffff28 0 2px,transparent 3px),
+  linear-gradient(110deg,var(--season-primary),var(--season-secondary));
+ color:#fff;box-shadow:0 8px 22px #082e701c;text-align:center;
+}
+.season-banner::before,.season-banner::after{
+ content:"";position:absolute;z-index:-1;width:150px;height:150px;border:1px solid #ffffff38;
+ border-radius:50%;pointer-events:none
+}
+.season-banner::before{inset-inline-start:-78px;top:-82px}
+.season-banner::after{inset-inline-end:-80px;bottom:-105px;width:190px;height:190px}
+.season-banner-symbol{font-size:34px;line-height:1;color:#fff;text-shadow:0 0 16px #ffffff88}
+.season-banner-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.season-banner-copy strong{font-size:19px;font-weight:900;letter-spacing:.1px}
+.season-banner-copy small{font-size:12px;color:#ffffffdf}
+.season-banner-tag{padding:6px 11px;border:1px solid #ffffff70;border-radius:30px;background:#ffffff18;font-size:11px;font-weight:800;white-space:nowrap}
+.season-admin-panel{border:1px solid #cddff2;background:linear-gradient(145deg,#fbfdff,#eff6ff)}
+.season-admin-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.season-admin-heading h3{margin:0 0 5px;color:#082e70}
+.season-admin-heading p{margin:0;font-size:12px}
+.season-admin-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 auto;border-radius:13px;background:#e0efff;color:#0879dc;font-size:25px}
+.season-admin-label{display:block;margin:16px 0 7px;font-size:13px;font-weight:800;color:#284b71}
+#seasonMode{width:100%;min-height:45px;padding:9px 12px;border:1px solid #c9d9eb;border-radius:11px;background:#fff;color:#183b64;font:inherit}
+#seasonAdminStatus{min-height:20px;margin:9px 0;font-size:12px}
+.season-admin-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.season-admin-actions small{font-size:11px;color:#75869b}
+#saveSeasonMode:disabled{opacity:.65;cursor:wait}
+html[data-season]:not([data-season="none"]) .hero{border-bottom:3px solid var(--season-secondary)}
+html[data-season]:not([data-season="none"]) .section-title{color:var(--season-primary)}
+html[data-season]:not([data-season="none"]) .section-title::after{background:linear-gradient(90deg,transparent,var(--season-secondary),transparent)}
+html[data-season]:not([data-season="none"]) .card{border-color:var(--season-soft)}
+html[data-season]:not([data-season="none"]) .cat.active{border-color:var(--season-secondary);background:var(--season-soft)}
+html[data-season]:not([data-season="none"]) .searchbar button,
+html[data-season]:not([data-season="none"]) .home-button{background:var(--season-primary)}
+html[data-season]:not([data-season="none"]) .visitor-counter strong{color:var(--season-secondary)}
+html[data-season="ramadan"] .season-banner{background:
+ radial-gradient(ellipse at 90% 20%,#ffffff22 0 4%,transparent 4.5%),
+ linear-gradient(110deg,#061b3c,#087b83)}
+html[data-season="valentines"] .season-banner{background:
+ radial-gradient(circle at 15% 50%,#ffffff20 0 5px,transparent 6px),
+ linear-gradient(110deg,#5c1534,#c02d67)}
+html[data-season="mothers-day"] .season-banner{background:
+ radial-gradient(circle at 90% 25%,#ffffff25 0 5px,transparent 6px),
+ linear-gradient(110deg,#65365e,#b36d9b)}
+@media(max-width:600px){
+ .season-banner{min-height:66px;gap:9px;margin:8px 10px;padding:10px 12px;border-radius:12px}
+ .season-banner-symbol{font-size:27px}
+ .season-banner-copy strong{font-size:15px}
+ .season-banner-copy small{font-size:10px}
+ .season-banner-tag{padding:5px 8px;font-size:9px}
+ .season-admin-actions{align-items:stretch;flex-direction:column}
+ .season-admin-actions .primary{width:100%}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -1005,6 +1066,9 @@ html[data-theme="dark"] .country-stats-empty{background:#1b2f48;color:#bfd0e3}
   <strong id="visitorCount">...</strong>
 </div>
 </div><!-- نهاية شريط أيقونات السوشيال والعداد -->
+
+<section id="seasonBanner" class="season-banner hidden" aria-live="polite" aria-label="مناسبة خشابيتا"></section>
+
 
 <div class="searchbar"><div class="inner"><input id="search" placeholder="ابحث عن منتجك هنا..."><button onclick="document.getElementById('search').focus()">بحث</button></div></div>
 <nav class="categories" id="categoryTiles">
@@ -1055,6 +1119,31 @@ html[data-theme="dark"] .country-stats-empty{background:#1b2f48;color:#bfd0e3}
 <section id="catalog"><h2 class="section-title">⭐ أحدث المنتجات ⭐</h2><div class="toolbar"><input id="searchFallback" class="hidden" aria-hidden="true"><button type="button" id="homeButton" class="home-button">⌂ الرئيسية</button><select id="categoryFilter"><option value="">كل الأقسام</option><option>قمركبات</option></select><select id="availabilityFilter" aria-label="تصفية حسب التوفر"><option value="">كل حالات التوفر</option><option value="available">متاح الآن</option><option value="made-to-order">ينفذ حسب الطلب</option><option value="unavailable">غير متاح حاليًا</option></select></div><p id="productDisplayNote" class="muted product-display-note" aria-live="polite"></p><div id="products" class="grid"><div class="empty">جاري تحميل المنتجات...</div></div><div class="benefits"><span>🚚 شحن لجميع المحافظات</span><span>✓ جودة وتشطيب عالي</span><span>⚙️ تصميمات حصرية</span><span>💬 طلب مباشر على واتساب</span></div></section>
 <section id="admin" class="hidden"><div class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2>لوحة إدارة خشابيتا</h2><button id="logout" class="danger">تسجيل الخروج</button></div><p id="adminEmail" class="muted"></p><div class="notice">أنت مسجل كمدير. أي منتج تحفظه أو تعدّل سعره سيظهر في كتالوج العملاء بعد الحفظ.</div><button id="backCatalog" class="light" style="margin-top:12px">عرض الكتالوج</button></div>
 
+<div class="panel season-admin-panel">
+  <div class="season-admin-heading">
+    <div>
+      <h3>مواسم خشابيتا</h3>
+      <p class="muted">خلّي شكل الموقع يحتفل بالمناسبة تلقائيًا أو اختار المناسبة بنفسك.</p>
+    </div>
+    <span class="season-admin-icon" aria-hidden="true">✦</span>
+  </div>
+  <label class="season-admin-label" for="seasonMode">طريقة عرض المناسبة</label>
+  <select id="seasonMode">
+    <option value="auto">تلقائي حسب تاريخ المناسبة</option>
+    <option value="none">إيقاف أجواء المناسبات</option>
+    <option value="new-year">رأس السنة</option>
+    <option value="ramadan">رمضان</option>
+    <option value="eid-fitr">عيد الفطر</option>
+    <option value="eid-adha">عيد الأضحى</option>
+    <option value="valentines">عيد الحب</option>
+    <option value="mothers-day">عيد الأم</option>
+  </select>
+  <p id="seasonAdminStatus" class="muted" role="status" aria-live="polite">جاري تحميل إعدادات المناسبات...</p>
+  <div class="season-admin-actions">
+    <button type="button" class="primary" id="saveSeasonMode">حفظ وتطبيق على الموقع</button>
+    <small>تغيير الاختيار يعرض معاينة على جهازك فقط، والحفظ يطبّقه على كل الزوار.</small>
+  </div>
+</div>
 
 <div class="panel" id="analyticsPanel">
   <div class="actions" style="justify-content:space-between;align-items:center">
@@ -1119,7 +1208,7 @@ html[data-theme="dark"] .country-stats-empty{background:#1b2f48;color:#bfd0e3}
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=daily-visits1"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons1"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
