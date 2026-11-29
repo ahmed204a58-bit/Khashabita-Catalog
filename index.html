@@ -1313,7 +1313,7 @@ html[data-season="mothers-day"] #categoryTiles .cat::after{content:"❀"}
  gap:14px;padding:18px 22px
 }
 .season-banner-symbol{
- display:grid;place-items:center;width:58px;height:58px;border-radius:18px;
+ position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;
  background:#ffffff20;border:1px solid #ffffff75;color:#fff;
  font-size:42px;line-height:1;text-shadow:0 0 18px #dff8ffb8;
  box-shadow:inset 0 1px 0 #ffffff55,0 7px 16px #001c3b30
@@ -1390,6 +1390,8 @@ html[data-season="christmas"] .season-banner::before{content:"❄ ✧";display:b
 html[data-season="christmas"] .season-banner::after{content:"✧ ❄";display:block;color:#dff7ff;border:0;background:none;font-size:23px;letter-spacing:8px;opacity:.65}
 
 /* Colorful seasonal characters around the social links */
+.social-strip{position:relative;}
+
 html[data-season]:not([data-season="none"]) .social-strip{
  position:relative;isolation:isolate;overflow:hidden;min-height:154px;
  padding:10px 12px 12px;align-content:center
@@ -1674,7 +1676,7 @@ html[data-season="mothers-day"] .social-strip{
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons10"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons11"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
