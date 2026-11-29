@@ -148,16 +148,15 @@ function buildHangingLanterns(className = "") {
   </div>`;
 }
 
-function buildSeasonOrnaments(seasonKey) {
-  const snow = `<div class="season-snowfall">${buildSeasonSnow()}</div>`;
+function buildSeasonBannerOrnaments(seasonKey) {
   const lights = `<div class="season-light-garland"><span class="season-light-wire"></span>${buildSeasonLights()}</div>`;
   const pine = `<div class="season-evergreen season-evergreen-left"><svg viewBox="0 0 300 150"><path d="M-10 120Q65 75 145 35T310 5M20 108l-9-28 26 15m-7-19-4-28 23 23m-1-11 8-28 10 31m8-14 17-28 1 34m16-19 23-21-9 37m-1-13 29-15-16 35m18-13 31-6-24 27" fill="none" stroke="#d9f3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="season-evergreen season-evergreen-right"><svg viewBox="0 0 300 150"><path d="M-10 120Q65 75 145 35T310 5M20 108l-9-28 26 15m-7-19-4-28 23 23m-1-11 8-28 10 31m8-14 17-28 1 34m16-19 23-21-9 37m-1-13 29-15-16 35m18-13 31-6-24 27" fill="none" stroke="#d9f3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
 
   if (seasonKey === "christmas") {
-    return `${pine}${lights}${snow}<div class="season-corner-label">❄ ✦ ❄</div>`;
+    return `${pine}${lights}<div class="season-banner-ornaments">❄ ✦ ❄ ✧ ❄</div>`;
   }
   if (seasonKey === "new-year") {
-    return `${snow}${lights}<div class="season-fireworks season-fireworks-left">✦</div><div class="season-fireworks season-fireworks-right">✧</div><div class="season-sparkles">✦　✧　✦　✧　✦</div>`;
+    return `${lights}<div class="season-fireworks season-fireworks-left">✦</div><div class="season-fireworks season-fireworks-right">✧</div><div class="season-sparkles">✦　✧　✦　✧　✦</div>`;
   }
   if (seasonKey === "ramadan") {
     return `${lights}${buildSeasonBranches()}${buildHangingLanterns("ramadan-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✦　✧　·　✦　·　✧　✦</div>`;
@@ -169,30 +168,57 @@ function buildSeasonOrnaments(seasonKey) {
     return `${lights}${buildSeasonBranches()}${buildHangingLanterns("eid-lanterns")}<div class="season-geometric-stars">✧　✦　◇　✦　✧</div><div class="season-side-ornament season-side-ornament-left">۞</div><div class="season-side-ornament season-side-ornament-right">۞</div>`;
   }
   if (seasonKey === "valentines") {
-    const hearts = Array.from({ length: 22 }, (_, index) =>
-      `<i style="--heart-x:${(index * 43) % 100}%;--heart-delay:-${(index * 3) % 19}s;--heart-duration:${13 + (index % 9)}s;--heart-size:${12 + (index % 14)}px">♥</i>`
-    ).join("");
-    return `<div class="season-floating-hearts">${hearts}</div><div class="season-heart-garland">♡　♥　♡　♥　♡</div>`;
+    return `<div class="season-heart-garland">♡　♥　♡　♥　♡　♥　♡</div><div class="season-floral-vine season-floral-left">♡　♥　♡　♥</div><div class="season-floral-vine season-floral-right">♥　♡　♥　♡</div>`;
   }
   if (seasonKey === "mothers-day") {
-    const flowers = Array.from({ length: 20 }, (_, index) =>
-      `<i style="--flower-x:${(index * 41) % 100}%;--flower-delay:-${(index * 2) % 16}s;--flower-duration:${14 + (index % 8)}s;--flower-size:${13 + (index % 13)}px">${index % 2 ? "✿" : "❀"}</i>`
-    ).join("");
-    return `<div class="season-floral-vine season-floral-left">❀　✿　❀　✿　❀</div><div class="season-floral-vine season-floral-right">✿　❀　✿　❀　✿</div><div class="season-floating-flowers">${flowers}</div>`;
+    return `<div class="season-floral-vine season-floral-left">❀　✿　❀　✿　❀</div><div class="season-floral-vine season-floral-right">✿　❀　✿　❀　✿</div>`;
   }
   return "";
 }
 
+function buildSeasonFallingSymbols(seasonKey) {
+  const symbolsBySeason = {
+    christmas: ["❄", "❅", "✧"],
+    "new-year": ["✦", "✧", "·", "✺"],
+    ramadan: ["✦", "✧", "☾", "·"],
+    "eid-fitr": ["✧", "✦", "◇", "·"],
+    "eid-adha": ["۞", "✧", "✦", "◇"],
+    valentines: ["♥", "♡", "❤"],
+    "mothers-day": ["❀", "✿", "❁", "✽"]
+  };
+  const symbols = symbolsBySeason[seasonKey] || ["✦"];
+  const count = seasonKey === "christmas" ? 58 : 34;
+  return Array.from({ length: count }, (_, index) => {
+    const left = (index * 37 + (index % 5) * 11) % 100;
+    const delay = -((index * 7) % 28);
+    const duration = 10 + (index % 13);
+    const size = 10 + (index % 15);
+    const drift = (index % 2 ? 1 : -1) * (12 + (index % 25));
+    const symbol = symbols[index % symbols.length];
+    return `<i style="--fall-left:${left}%;--fall-delay:${delay}s;--fall-duration:${duration}s;--fall-size:${size}px;--fall-drift:${drift}px">${symbol}</i>`;
+  }).join("");
+}
+
 function renderSeasonDecorations(seasonKey) {
-  const layer = $("seasonEffects");
-  if (!layer) return;
+  const bannerLayer = $("seasonBannerDecor");
+  const fallingLayer = $("seasonFallEffects");
+  if (!bannerLayer || !fallingLayer) return;
+
   if (!seasonKey) {
-    layer.className = "season-effects hidden";
-    layer.innerHTML = "";
+    bannerLayer.className = "season-banner-decor hidden";
+    fallingLayer.className = "season-fall-effects hidden";
+    bannerLayer.innerHTML = "";
+    fallingLayer.innerHTML = "";
     return;
   }
-  layer.className = `season-effects season-effects-${seasonKey}`;
-  layer.innerHTML = buildSeasonOrnaments(seasonKey);
+
+  // الزينة الثابتة تظل محصورة داخل النصف السفلي من صورة البنر.
+  bannerLayer.className = `season-banner-decor season-banner-decor-${seasonKey}`;
+  bannerLayer.innerHTML = buildSeasonBannerOrnaments(seasonKey);
+
+  // رموز الموسم المتساقطة تتحرك فوق واجهة الموقع بالكامل.
+  fallingLayer.className = `season-fall-effects season-fall-effects-${seasonKey}`;
+  fallingLayer.innerHTML = buildSeasonFallingSymbols(seasonKey);
 }
 
 function applySeasonTheme(mode, isPreview = false) {
