@@ -3689,6 +3689,99 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
   transform:translateX(-50%)!important;
  }
 }
+
+/* Unified animated greeting banner shared by every occasion. */
+html[data-season] .season-banner{
+ position:relative!important;isolation:isolate!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ width:calc(100% - 24px)!important;aspect-ratio:16/6.9!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ margin:12px auto 16px!important;padding:12px 14px!important;overflow:hidden!important;
+ border:1px solid color-mix(in srgb,var(--season-soft) 72%,white)!important;
+ border-radius:22px!important;
+ background:
+  radial-gradient(circle at 13% 24%,#ffffff50 0 2px,transparent 3px),
+  radial-gradient(circle at 83% 72%,#ffffff35 0 2px,transparent 3px),
+  radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--season-secondary) 82%,white) 0%,transparent 62%),
+  linear-gradient(135deg,var(--season-primary),var(--season-secondary) 54%,var(--season-primary))!important;
+ box-shadow:0 12px 30px color-mix(in srgb,var(--season-primary) 28%,transparent),inset 0 1px 0 #ffffff55!important;
+ text-align:center!important;
+}
+html[data-season] .season-banner::before{
+ content:"";position:absolute;inset:9px;border:1px solid #ffffff35;
+ border-radius:15px;pointer-events:none;z-index:0;
+}
+html[data-season] .season-banner::after{
+ content:"✦  ·  ✧  ·  ✦";position:absolute;bottom:8px;left:0;right:0;
+ color:var(--season-soft);font-size:clamp(10px,2vw,17px);letter-spacing:12px;
+ opacity:.65;text-shadow:0 0 12px currentColor;pointer-events:none;
+ animation:season-greeting-twinkle 3s ease-in-out infinite alternate;
+}
+.season-greeting-content{
+ position:relative;z-index:3;width:min(78%,760px);margin:auto;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:clamp(4px,.8vw,10px);text-align:center;
+ animation:season-greeting-arrive .85s cubic-bezier(.2,.8,.2,1) both;
+}
+.season-greeting-eyebrow{
+ color:var(--season-soft);font-size:clamp(12px,2.4vw,24px);
+ font-weight:900;text-shadow:0 2px 10px #001a3b88;
+ animation:season-greeting-float 3.5s ease-in-out infinite;
+}
+.season-greeting-content strong{
+ color:#fff;font-size:clamp(23px,5.2vw,54px);font-weight:1000;
+ line-height:1.18;text-shadow:0 2px 0 color-mix(in srgb,var(--season-primary) 70%,black),0 7px 18px #00152d88;
+ animation:season-greeting-glow 3s ease-in-out infinite alternate;
+}
+.season-greeting-subtitle{
+ color:#fff;font-size:clamp(10px,1.9vw,18px);font-weight:800;
+ line-height:1.6;text-shadow:0 2px 7px #00152d99;
+}
+.season-greeting-glow-line{
+ display:block;width:min(38%,230px);height:2px;margin-top:2px;border-radius:50%;
+ background:linear-gradient(90deg,transparent,var(--season-soft),#fff,var(--season-soft),transparent);
+ box-shadow:0 0 12px var(--season-soft);animation:season-greeting-line 3s ease-in-out infinite;
+}
+.season-greeting-side{
+ position:absolute;top:0;bottom:0;width:clamp(54px,12vw,112px);
+ z-index:2;display:flex;align-items:flex-start;justify-content:center;
+ pointer-events:none;filter:drop-shadow(0 4px 8px #00152d66);
+}
+.season-greeting-side svg{width:100%;height:100%;overflow:visible}
+.season-greeting-side-left{left:clamp(3px,1.6vw,18px)}
+.season-greeting-side-right{right:clamp(3px,1.6vw,18px)}
+.season-greeting-side-left svg{animation:season-greeting-sway-left 4.2s ease-in-out infinite;transform-origin:50% 0}
+.season-greeting-side-right svg{animation:season-greeting-sway-right 4.7s ease-in-out infinite;transform-origin:50% 0}
+.season-banner-atmosphere{
+ position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(circle at 50% 50%,#ffffff0b,transparent 65%);
+ animation:season-greeting-atmosphere 7s ease-in-out infinite alternate;
+}
+@keyframes season-greeting-arrive{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes season-greeting-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes season-greeting-glow{from{filter:drop-shadow(0 0 2px #ffffff30)}to{filter:drop-shadow(0 0 12px #ffffff80)}}
+@keyframes season-greeting-line{0%,100%{opacity:.45;transform:scaleX(.75)}50%{opacity:1;transform:scaleX(1)}}
+@keyframes season-greeting-twinkle{from{opacity:.35;letter-spacing:9px}to{opacity:.8;letter-spacing:14px}}
+@keyframes season-greeting-atmosphere{from{transform:translateX(-2%);opacity:.45}to{transform:translateX(2%);opacity:1}}
+@keyframes season-greeting-sway-left{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes season-greeting-sway-right{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+@media(max-width:600px){
+ html[data-season] .season-banner{aspect-ratio:16/7.1!important;margin:8px auto 12px!important;padding:8px 6px!important;border-radius:17px!important}
+ html[data-season] .season-banner::before{inset:6px;border-radius:12px}
+ .season-greeting-content{width:75%;gap:4px}
+ .season-greeting-eyebrow{font-size:clamp(11px,3vw,15px)}
+ .season-greeting-content strong{font-size:clamp(21px,5.8vw,29px)}
+ .season-greeting-subtitle{font-size:clamp(9px,2.45vw,12px);line-height:1.5}
+ .season-greeting-side{width:clamp(42px,14vw,64px);top:3px;bottom:3px}
+ .season-greeting-side-left{left:0}.season-greeting-side-right{right:0}
+ html[data-season] .season-banner::after{font-size:11px;letter-spacing:5px;bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .season-greeting-content,.season-greeting-eyebrow,.season-greeting-content strong,
+ .season-greeting-glow-line,.season-greeting-side svg,.season-banner-atmosphere,
+ html[data-season] .season-banner::after{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3876,7 +3969,7 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=permanent-clock-all-seasons-compact-6").then(() => {
+ import("././app.js?v=unified-season-greeting-banners-7").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
