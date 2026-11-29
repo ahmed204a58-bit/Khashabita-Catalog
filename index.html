@@ -3138,6 +3138,57 @@ html[data-season="christmas"] .season-banner-inner{
  }
 }
 
+
+/* Fresh New Year panorama: no frame, no card, greeting floats over open sky. */
+html[data-season="new-year"] .season-banner{
+  width:calc(100% - 24px)!important;aspect-ratio:16/9!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  border:0!important;border-radius:18px!important;overflow:hidden!important;
+  background:#06285c!important;box-shadow:0 12px 28px #073d6d44!important;
+}
+html[data-season="new-year"] .season-banner-full-image{position:absolute!important;inset:0!important;z-index:0!important}
+html[data-season="new-year"] .season-banner-full-image img{
+  width:100%!important;height:100%!important;display:block!important;
+  object-fit:cover!important;object-position:center!important;
+  animation:new-year-panorama 22s ease-in-out infinite alternate!important;
+}
+html[data-season="new-year"] .season-banner-overlay-copy{
+  position:absolute!important;z-index:3!important;left:50%!important;top:9%!important;
+  transform:translateX(-50%)!important;width:58%!important;max-width:760px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:clamp(3px,.6vw,10px)!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;text-align:center!important;
+}
+html[data-season="new-year"] .season-banner-overlay-copy .season-banner-eyebrow{
+  display:block!important;min-width:0!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:#fff!important;font-size:clamp(12px,2.2vw,27px)!important;
+  text-shadow:0 2px 5px #00152a,0 0 12px #00152a!important;
+}
+html[data-season="new-year"] .season-banner-overlay-copy .season-banner-eyebrow:before{display:none!important}
+html[data-season="new-year"] .season-banner-overlay-copy strong{
+  display:block!important;margin:0!important;padding:0!important;
+  color:#fff!important;font-size:clamp(24px,4.2vw,54px)!important;
+  line-height:1.12!important;font-weight:1000!important;
+  text-shadow:0 3px 5px #00152a,0 7px 18px #00152a!important;
+}
+html[data-season="new-year"] .season-banner-overlay-copy .season-banner-subtitle{
+  display:block!important;max-width:100%!important;margin:0!important;padding:0!important;
+  border:0!important;background:transparent!important;color:#fff!important;
+  font-size:clamp(10px,1.8vw,22px)!important;line-height:1.35!important;
+  text-shadow:0 2px 5px #00152a,0 0 12px #00152a!important;
+}
+@keyframes new-year-panorama{from{transform:scale(1)}to{transform:scale(1.055)}}
+@media(max-width:600px){
+ html[data-season="new-year"] .season-banner{width:calc(100% - 20px)!important;border-radius:15px!important}
+ html[data-season="new-year"] .season-banner-overlay-copy{top:8%!important;width:57%!important;gap:3px!important}
+ html[data-season="new-year"] .season-banner-overlay-copy .season-banner-eyebrow{font-size:clamp(10px,2.6vw,14px)!important}
+ html[data-season="new-year"] .season-banner-overlay-copy strong{font-size:clamp(18px,4.8vw,26px)!important}
+ html[data-season="new-year"] .season-banner-overlay-copy .season-banner-subtitle{font-size:clamp(8px,2vw,11px)!important}
+}
+@media(prefers-reduced-motion:reduce){html[data-season="new-year"] .season-banner-full-image img{animation:none!important}}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
