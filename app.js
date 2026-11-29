@@ -51,6 +51,7 @@ $("themeToggle")?.addEventListener("click", () => {
 // تُحفظ إعدادات الموسم في مستند خاص داخل products بدون createdAt؛ لذلك لا يظهر كمنتج في الكتالوج.
 const SEASON_SETTINGS_REF = doc(db, "products", "kh_season_settings_v1");
 const SEASON_OPTIONS = {
+  "christmas": { name: "الكريسماس", symbol: "❄", title: "أجواء شتوية سعيدة من خشابيتا", subtitle: "دفا التفاصيل.. ولمعة البدايات الجديدة", colors: ["#092b46", "#176b72", "#e3f6ff"] },
   "new-year": { name: "رأس السنة", symbol: "✦", title: "سنة جديدة.. أفكار جديدة من خشابيتا", subtitle: "كل سنة وأنتم طيبين — خلّوا بداياتكم مليانة إبداع", colors: ["#061c50", "#0c5b9b", "#dceeff"] },
   "valentines": { name: "عيد الحب", symbol: "♥", title: "خلي هديتك تحكي اللي جواك", subtitle: "اختار هدية مختلفة للي بتحبهم من خشابيتا", colors: ["#5c1534", "#c02d67", "#ffe0ed"] },
   "mothers-day": { name: "عيد الأم", symbol: "❀", title: "كل سنة وكل أم بخير", subtitle: "هدية من القلب.. بتفاصيل معمولة بحب", colors: ["#65365e", "#b36d9b", "#f8e4f1"] },
@@ -73,6 +74,7 @@ function getAutomaticSeason() {
   const month = gregorian.month, day = gregorian.day;
 
   // المناسبات ذات التاريخ الميلادي الثابت في مصر.
+  if (month === 12 && day >= 20 && day <= 26) return "christmas";
   if ((month === 12 && day >= 27) || (month === 1 && day <= 4)) return "new-year";
   if (month === 2 && day >= 12 && day <= 16) return "valentines";
   if (month === 3 && day >= 19 && day <= 23) return "mothers-day";
@@ -94,11 +96,93 @@ function getAutomaticSeason() {
   return null;
 }
 
+function buildSeasonSnow() {
+  return Array.from({ length: 42 }, (_, index) => {
+    const left = (index * 37) % 100;
+    const delay = -((index * 7) % 23);
+    const duration = 12 + (index % 12);
+    const size = 7 + (index % 11);
+    const drift = (index % 2 ? 1 : -1) * (8 + (index % 17));
+    return `<i style="--snow-left:${left}%;--snow-delay:${delay}s;--snow-duration:${duration}s;--snow-size:${size}px;--snow-drift:${drift}px">❄</i>`;
+  }).join("");
+}
+
+function buildSeasonLights() {
+  return Array.from({ length: 17 }, (_, index) =>
+    `<i style="--light-index:${index};--light-delay:${(index % 7) * -0.35}s"></i>`
+  ).join("");
+}
+
+const SEASON_LANTERN_SVG = `<svg viewBox="0 0 76 132" role="presentation" focusable="false">
+  <path d="M38 1v14M27 15h22l-3 9H30z" fill="#c9ecff" stroke="#f3fcff" stroke-width="2"/>
+  <path d="M29 24h18l8 17v39L38 103 21 80V41z" fill="#0b6880" fill-opacity=".9" stroke="#e2f7ff" stroke-width="2.5"/>
+  <path d="M30 34h16M24 47h28M23 75h30M29 88h18" stroke="#b9efff" stroke-width="2" fill="none"/>
+  <path d="M38 35v53M27 47l22 28M49 47 27 75" stroke="#dff8ff" stroke-width="1.6" fill="none"/>
+  <path d="M21 42h34M21 80h34M38 103v12m-7 0h14l-7 12z" fill="none" stroke="#e2f7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+function buildHangingLanterns(className = "") {
+  return `<div class="season-hanging-lanterns ${className}">
+    <div class="season-lantern" style="--lantern-x:12%;--lantern-size:78px;--lantern-delay:-1s">${SEASON_LANTERN_SVG}</div>
+    <div class="season-lantern" style="--lantern-x:34%;--lantern-size:58px;--lantern-delay:-2.8s">${SEASON_LANTERN_SVG}</div>
+    <div class="season-lantern season-lantern-center" style="--lantern-x:66%;--lantern-size:66px;--lantern-delay:-.7s">${SEASON_LANTERN_SVG}</div>
+    <div class="season-lantern" style="--lantern-x:88%;--lantern-size:82px;--lantern-delay:-3.4s">${SEASON_LANTERN_SVG}</div>
+  </div>`;
+}
+
+function buildSeasonOrnaments(seasonKey) {
+  const snow = `<div class="season-snowfall">${buildSeasonSnow()}</div>`;
+  const lights = `<div class="season-light-garland"><span class="season-light-wire"></span>${buildSeasonLights()}</div>`;
+  const pine = `<div class="season-evergreen season-evergreen-left"><svg viewBox="0 0 300 150"><path d="M-10 120Q65 75 145 35T310 5M20 108l-9-28 26 15m-7-19-4-28 23 23m-1-11 8-28 10 31m8-14 17-28 1 34m16-19 23-21-9 37m-1-13 29-15-16 35m18-13 31-6-24 27" fill="none" stroke="#d9f3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="season-evergreen season-evergreen-right"><svg viewBox="0 0 300 150"><path d="M-10 120Q65 75 145 35T310 5M20 108l-9-28 26 15m-7-19-4-28 23 23m-1-11 8-28 10 31m8-14 17-28 1 34m16-19 23-21-9 37m-1-13 29-15-16 35m18-13 31-6-24 27" fill="none" stroke="#d9f3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+
+  if (seasonKey === "christmas") {
+    return `${pine}${lights}${snow}<div class="season-corner-label">❄ ✦ ❄</div>`;
+  }
+  if (seasonKey === "new-year") {
+    return `${snow}${lights}<div class="season-fireworks season-fireworks-left">✦</div><div class="season-fireworks season-fireworks-right">✧</div><div class="season-sparkles">✦　✧　✦　✧　✦</div>`;
+  }
+  if (seasonKey === "ramadan") {
+    return `${lights}${buildHangingLanterns("ramadan-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✦　✧　·　✦　·　✧　✦</div>`;
+  }
+  if (seasonKey === "eid-fitr") {
+    return `${lights}${buildHangingLanterns("eid-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✧　✦　✧　✦　✧</div>`;
+  }
+  if (seasonKey === "eid-adha") {
+    return `${lights}${buildHangingLanterns("eid-lanterns")}<div class="season-geometric-stars">✧　✦　◇　✦　✧</div><div class="season-side-ornament season-side-ornament-left">۞</div><div class="season-side-ornament season-side-ornament-right">۞</div>`;
+  }
+  if (seasonKey === "valentines") {
+    const hearts = Array.from({ length: 22 }, (_, index) =>
+      `<i style="--heart-x:${(index * 43) % 100}%;--heart-delay:-${(index * 3) % 19}s;--heart-duration:${13 + (index % 9)}s;--heart-size:${12 + (index % 14)}px">♥</i>`
+    ).join("");
+    return `<div class="season-floating-hearts">${hearts}</div><div class="season-heart-garland">♡　♥　♡　♥　♡</div>`;
+  }
+  if (seasonKey === "mothers-day") {
+    const flowers = Array.from({ length: 20 }, (_, index) =>
+      `<i style="--flower-x:${(index * 41) % 100}%;--flower-delay:-${(index * 2) % 16}s;--flower-duration:${14 + (index % 8)}s;--flower-size:${13 + (index % 13)}px">${index % 2 ? "✿" : "❀"}</i>`
+    ).join("");
+    return `<div class="season-floral-vine season-floral-left">❀　✿　❀　✿　❀</div><div class="season-floral-vine season-floral-right">✿　❀　✿　❀　✿</div><div class="season-floating-flowers">${flowers}</div>`;
+  }
+  return "";
+}
+
+function renderSeasonDecorations(seasonKey) {
+  const layer = $("seasonEffects");
+  if (!layer) return;
+  if (!seasonKey) {
+    layer.className = "season-effects hidden";
+    layer.innerHTML = "";
+    return;
+  }
+  layer.className = `season-effects season-effects-${seasonKey}`;
+  layer.innerHTML = buildSeasonOrnaments(seasonKey);
+}
+
 function applySeasonTheme(mode, isPreview = false) {
   const resolvedMode = mode === "auto" ? getAutomaticSeason() : mode;
   const seasonKey = resolvedMode && SEASON_OPTIONS[resolvedMode] ? resolvedMode : null;
   const season = seasonKey ? SEASON_OPTIONS[seasonKey] : null;
   document.documentElement.dataset.season = seasonKey || "none";
+  renderSeasonDecorations(seasonKey);
   document.documentElement.style.setProperty("--season-primary", season?.colors[0] || "#082e70");
   document.documentElement.style.setProperty("--season-secondary", season?.colors[1] || "#0879dc");
   document.documentElement.style.setProperty("--season-soft", season?.colors[2] || "#eaf4ff");
