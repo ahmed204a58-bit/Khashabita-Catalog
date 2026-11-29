@@ -1384,8 +1384,8 @@ html[data-season="christmas"] .season-banner::after{
 }
 html[data-season="new-year"] .season-banner-symbol{color:#effaff}
 html[data-season="new-year"] .season-banner-symbol::after{content:"❅";font-size:19px;position:absolute;margin:45px 0 0 42px;color:#c7edff}
-html[data-season="new-year"] .season-banner::before{content:"❄ ❅";display:block;color:#dff7ff;border:0;background:none;font-size:24px;letter-spacing:9px;opacity:.6;transform:rotate(-15deg)}
-html[data-season="new-year"] .season-banner::after{content:"❅ ❄";display:block;color:#dff7ff;border:0;background:none;font-size:24px;letter-spacing:9px;opacity:.6;transform:rotate(14deg)}
+html[data-season="new-year"] .season-banner::before{content:"❄ ❅ ❄";display:block;color:#dff7ff;border:0;background:none;font-size:24px;letter-spacing:9px;opacity:.68;transform:rotate(-15deg)}
+html[data-season="new-year"] .season-banner::after{content:"❅ ❄ ❅";display:block;color:#dff7ff;border:0;background:none;font-size:24px;letter-spacing:9px;opacity:.68;transform:rotate(14deg)}
 html[data-season="christmas"] .season-banner::before{content:"❄ ✧";display:block;color:#dff7ff;border:0;background:none;font-size:23px;letter-spacing:8px;opacity:.65}
 html[data-season="christmas"] .season-banner::after{content:"✧ ❄";display:block;color:#dff7ff;border:0;background:none;font-size:23px;letter-spacing:8px;opacity:.65}
 
@@ -1438,6 +1438,10 @@ html[data-season="new-year"] .social-strip{
  background:radial-gradient(circle at 85% 72%,#d2f1ff99,transparent 34%),
  linear-gradient(180deg,#eaf5ff,#cfe7f7)
 }
+html[data-season="new-year"] .season-social-scene::before{
+ content:"❄　❅　❆　❅　❄";position:absolute;top:3px;left:50%;transform:translateX(-50%);
+ color:#3d8ebd;font-size:17px;letter-spacing:10px;opacity:.68
+}
 html[data-season="ramadan"] .social-strip{
  background:radial-gradient(circle at 15% 100%,#0cb2a333,transparent 35%),
  linear-gradient(180deg,#e4f6f4,#c7e9e4)
@@ -1465,6 +1469,7 @@ html[data-season="mothers-day"] .social-strip{
  position:relative;z-index:2
 }
 @media(max-width:600px){
+ .social-strip{position:relative}
  .season-banner{margin:12px 10px 15px;border-radius:19px}
  .season-banner-inner{min-height:112px;grid-template-columns:42px minmax(0,1fr);gap:9px;padding:14px 12px}
  .season-banner-symbol{width:40px;height:40px;border-radius:13px;font-size:29px}
@@ -1669,7 +1674,7 @@ html[data-season="mothers-day"] .social-strip{
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons9"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons10"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
