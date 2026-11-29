@@ -2850,6 +2850,80 @@ html[data-season="new-year"] .offers-copy{padding:4px 56px!important}
  }
 }
 
+
+/* === Restore animated seasonal artwork and visible offer product previews === */
+html[data-season]:not([data-season="none"]) .season-banner-art{
+  overflow:hidden!important;
+}
+html[data-season]:not([data-season="none"]) .season-banner-art svg{
+  transform-origin:center center;
+  animation:khashabita-season-art-drift 8s ease-in-out infinite alternate;
+}
+@keyframes khashabita-season-art-drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(0,-3px,0) scale(1.008)}
+  100%{transform:translate3d(0,2px,0) scale(1.012)}
+}
+/* Keep the seasonal greeting and its illustrated ornaments layered and readable. */
+.season-banner{position:relative;isolation:isolate}
+.season-banner-art{z-index:0;pointer-events:none}
+.season-banner-inner{position:relative;z-index:2}
+.season-banner-copy strong,
+.season-banner-subtitle{position:relative;z-index:3;text-shadow:0 2px 5px #001a3d99}
+
+/* Always show a horizontal preview of real products marked as offers. */
+.offers-banner:not(.is-expanded){
+  grid-template-columns:minmax(205px,.72fr) minmax(0,1.55fr)!important;
+  align-items:stretch!important;
+}
+.offers-banner:not(.is-expanded) .offers-products{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:3px 2px 9px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scroll-snap-type:x mandatory!important;
+}
+.offers-banner:not(.is-expanded) .offer-mini-card{
+  display:flex!important;
+  flex:0 0 190px!important;
+  width:190px!important;
+  min-width:190px!important;
+}
+.offers-banner:not(.is-expanded) .offers-empty{
+  min-height:190px!important;
+  width:100%!important;
+}
+@media(max-width:700px){
+  .offers-banner:not(.is-expanded){
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+    min-height:0!important;
+  }
+  .offers-banner:not(.is-expanded) .offers-copy{
+    width:100%!important;
+    padding:4px 8px!important;
+  }
+  .offers-banner:not(.is-expanded) .offers-products{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+  }
+  .offers-banner:not(.is-expanded) .offer-mini-card{
+    flex:0 0 min(68vw,190px)!important;
+    width:min(68vw,190px)!important;
+    min-width:min(68vw,190px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-season]:not([data-season="none"]) .season-banner-art svg{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -2914,7 +2988,7 @@ html[data-season="new-year"] .offers-copy{padding:4px 56px!important}
   <div class="offers-copy">
    <span class="offers-kicker">عروض خشابيتا</span>
    <h2>وفر واستمتع بعروض خشابيتا</h2>
-   <p>اكتشف عروض خشابيتا على منتجات مختارة واستمتع بأسعار مميزة. المنتجات المتاحة ضمن العروض هتظهر لك عند فتح منتجات العرض.</p>
+   
    <button type="button" class="offers-action" id="offersToggle" aria-expanded="false" aria-controls="offerProducts" onclick='const banner=this.closest(".offers-banner");const expanded=banner.classList.toggle("is-expanded");this.setAttribute("aria-expanded",String(expanded));this.textContent=expanded?"إخفاء منتجات العرض ↑":"تصفح منتجات العرض ↓";if(expanded)document.getElementById("offerProducts").scrollIntoView({behavior:"smooth",block:"nearest"});'>تصفح منتجات العرض ↓</button>
   </div>
   <div id="offerProducts" class="offers-products" aria-live="polite">
