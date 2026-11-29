@@ -514,6 +514,7 @@ async function callStatsRpc(functionName, payload = {}) {
 // Country-only analytics: the geolocation provider sees the visitor IP to
 // resolve the country; only country code/name and aggregate counts reach Supabase.
 const COUNTRY_CACHE_KEY = "khashabita-country-cache-v2";
+let activeDailyVisitRange = 7;
 const COUNTRY_VISIT_KEY_PREFIX = "khashabita-country-visit:";
 
 function localDayKey() {
@@ -608,6 +609,85 @@ function renderCountryStats(items) {
   }).join("");
 }
 
+function formatDailyVisitDate(value, compact = false) {
+  const date = new Date(String(value || "") + "T12:00:00");
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("ar-EG", compact
+    ? { day: "numeric" }
+    : { day: "numeric", month: "short" });
+}
+
+function renderDailyVisitStats(items) {
+  const target = $("dailyVisitsChart");
+  if (!target) return;
+
+  const rows = Array.isArray(items) ? items.map(item => ({
+    date: String(item.visit_date || ""),
+    visits: Math.max(0, Number(item.visits || 0))
+  })) : [];
+
+  if (!rows.length) {
+    target.innerHTML = '<div class="daily-visits-empty">لا توجد بيانات زيارات في الفترة دي لسه.</div>';
+    $("dailyVisitsTotal").textContent = "0";
+    $("dailyVisitsPeak").textContent = "—";
+    $("dailyVisitsAverage").textContent = "0";
+    return;
+  }
+
+  const maxVisits = Math.max(1, ...rows.map(item => item.visits));
+  const totalVisits = rows.reduce((sum, item) => sum + item.visits, 0);
+  const peak = rows.reduce((best, item) => item.visits > best.visits ? item : best, rows[0]);
+  const range = rows.length;
+  const compactLabels = range > 10;
+
+  $("dailyVisitsTotal").textContent = totalVisits.toLocaleString("ar-EG");
+  $("dailyVisitsPeak").textContent = peak.visits
+    ? `${formatDailyVisitDate(peak.date)} · ${peak.visits.toLocaleString("ar-EG")}`
+    : "—";
+  $("dailyVisitsAverage").textContent = (totalVisits / Math.max(1, range)).toLocaleString("ar-EG", {
+    maximumFractionDigits: 1
+  });
+
+  target.innerHTML = `<div class="daily-visits-bars" role="list" aria-label="عدد الزيارات يوميًا">${rows.map((item, index) => {
+    const height = item.visits ? Math.max(4, item.visits / maxVisits * 100) : 0;
+    const showLabel = !compactLabels || index % 5 === 0 || index === rows.length - 1;
+    const label = formatDailyVisitDate(item.date, compactLabels);
+    const fullDate = formatDailyVisitDate(item.date);
+    return `<div class="daily-visits-bar-item" role="listitem" title="${fullDate}: ${item.visits.toLocaleString("ar-EG")} زيارة">
+      <span class="daily-visits-bar-value">${item.visits ? item.visits.toLocaleString("ar-EG") : ""}</span>
+      <div class="daily-visits-bar-track"><i style="height:${height}%"></i></div>
+      <span class="daily-visits-bar-date">${showLabel ? safe(label) : "&nbsp;"}</span>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+async function loadDailyVisitStats() {
+  const target = $("dailyVisitsChart");
+  if (!target || !isAdmin()) return;
+  target.innerHTML = '<div class="daily-visits-empty">جاري تحميل حركة الزيارات...</div>';
+  try {
+    const rows = await callStatsRpc("get_daily_site_visits", { p_days: activeDailyVisitRange });
+    renderDailyVisitStats(rows);
+  } catch (err) {
+    console.warn("Daily visit analytics:", err);
+    target.innerHTML = '<div class="daily-visits-empty">شغّل ملف supabase/daily_visits_analytics.sql مرة واحدة لتفعيل الرسم البياني.</div>';
+  }
+}
+
+document.querySelectorAll("[data-daily-visits-range]").forEach(button => {
+  button.addEventListener("click", () => {
+    const days = Number(button.dataset.dailyVisitsRange);
+    if (![7, 30].includes(days) || days === activeDailyVisitRange) return;
+    activeDailyVisitRange = days;
+    document.querySelectorAll("[data-daily-visits-range]").forEach(item => {
+      const selected = Number(item.dataset.dailyVisitsRange) === days;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    loadDailyVisitStats();
+  });
+});
+
 function trackProductView(productId) {
   if (!productId) return;
   callStatsRpc("track_product_view", { p_product_id: String(productId) })
@@ -650,6 +730,7 @@ async function loadAdminStats() {
     };
     renderTop(views, "topViewedProducts", "لا توجد مشاهدات مسجلة للمنتجات حتى الآن.");
     renderTop(clicks, "topWhatsappProducts", "لا توجد ضغطات واتساب مسجلة حتى الآن.");
+    await loadDailyVisitStats();
     try {
       const countries = await callStatsRpc("get_country_visit_stats");
       renderCountryStats(countries);
@@ -672,6 +753,10 @@ $("refreshStats")?.addEventListener("click", loadAdminStats);
 async function updateVisitorCounter() {
   const counter = $("visitorCount");
   if (!counter) return;
+
+  callStatsRpc("increment_daily_site_visit").catch(err => {
+    console.warn("Daily visit tracking:", err);
+  });
 
   try {
     const { data, error } = await fetch("https://heswhtppyiboxbccgoag.supabase.co/rest/v1/rpc/increment_site_visits", {
