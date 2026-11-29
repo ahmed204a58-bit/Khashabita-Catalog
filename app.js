@@ -17,8 +17,37 @@ const ADMIN_EMAIL = "ahmed204a58@gmail.com";
 const CLOUDINARY_CLOUD_NAME = "hbbdio2h";
 const CLOUDINARY_UPLOAD_PRESET = "khashabita_products";
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+catalogRuntime.firebaseInitialized = true;
 const provider = new GoogleAuthProvider();
 const $ = id => document.getElementById(id);
+
+const catalogRuntime = window.__KHASHABITA_RUNTIME__ = {
+ started: true, firebaseInitialized: false, productsListenerStarted: false,
+ productsSnapshotReceived: false, productsCount: null, lastError: null
+};
+function showCatalogRuntimeError(stage, error, headline = "تعذر تحميل المنتجات") {
+ const detail = String(error?.code || error?.message || error || "سبب غير معروف").slice(0, 260);
+ catalogRuntime.lastError = { stage, detail, at: new Date().toISOString() };
+ console.error("[Khashabita catalogue]", stage, error);
+ const target = $("products");
+ if (!target) return;
+ const box = document.createElement("div");
+ box.className = "empty catalog-runtime-error";
+ box.style.cssText = "padding:24px 16px;line-height:1.9;background:#fff4f4;border:1px solid #f3b9b9;border-radius:14px;color:#842029;margin:12px 0";
+ const title = document.createElement("strong");
+ title.textContent = headline;
+ const message = document.createElement("small");
+ message.style.cssText = "display:block;margin-top:8px;direction:ltr;overflow-wrap:anywhere;font-family:monospace";
+ message.textContent = stage + ": " + detail;
+ const retry = document.createElement("button");
+ retry.type = "button";
+ retry.textContent = "إعادة المحاولة";
+ retry.style.cssText = "margin-top:12px;background:#082e70;color:#fff;border-radius:10px;padding:9px 16px";
+ retry.addEventListener("click", () => location.reload());
+ box.append(title, message, retry);
+ target.replaceChildren(box);
+}
+
 const THEME_STORAGE_KEY = "khashabita-theme";
 function applySiteTheme(theme, save = false) {
  const selected = theme === "dark" ? "dark" : "light";
@@ -1269,12 +1298,38 @@ function renderOffers(){
 
 function resetForm(){editingId=null;$("productForm").reset();$("availabilityStatus").value="available";$("isOffer").checked=false;$("offerPrice").value="";$("offerFields").classList.add("hidden");
                      $("category").value=$("categoryFilter").value;$("material").value="خشب MDF";$("formTitle").textContent="إضافة منتج جديد";$("imagePreviewWrap").classList.add("hidden");$("imagePreviews").innerHTML="";$("uploadStatus").textContent="";}
-startSeasonSettingsListener();
+try { startSeasonSettingsListener(); } catch(error) {
+ console.warn("Season settings listener could not start:",error);
+ catalogRuntime.seasonSettingsError = String(error?.code || error?.message || error);
+}
 
 function startListener(){
- if(unsubscribe)unsubscribe();
- const q=query(collection(db,"products"),orderBy("createdAt","desc"));
- unsubscribe=onSnapshot(q,snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));render();openSharedProductFromUrl();if(isAdmin())loadAdminStats();},err=>{$("products").innerHTML='<div class="empty">تعذر تحميل المنتجات. راجع إعدادات قاعدة البيانات.</div>';console.error(err);});
+ try {
+  if(unsubscribe)unsubscribe();
+  const q=query(collection(db,"products"),orderBy("createdAt","desc"));
+  catalogRuntime.productsListenerStarted = true;
+  unsubscribe=onSnapshot(q,snap=>{
+   catalogRuntime.productsSnapshotReceived = true;
+   catalogRuntime.productsCount = snap.size;
+   try {
+    products=snap.docs.map(d=>({id:d.id,...d.data()}));
+    render();
+    openSharedProductFromUrl();
+    if(isAdmin())loadAdminStats();
+   } catch(error) {
+    showCatalogRuntimeError("عرض المنتجات",error,"وصلت بيانات المنتجات لكن حصل خطأ أثناء عرضها");
+   }
+  },err=>{
+   showCatalogRuntimeError("Firestore products listener",err,"قاعدة البيانات رفضت أو تعذّر عليها إرسال المنتجات");
+  });
+  window.setTimeout(()=>{
+   if(!catalogRuntime.productsSnapshotReceived && !catalogRuntime.lastError) {
+    showCatalogRuntimeError("انتظار أول رد من Firestore",new Error("لم يصل رد أولي خلال 15 ثانية. افحص الاتصال وقواعد القراءة."));
+   }
+  },15000);
+ } catch(error) {
+  showCatalogRuntimeError("بدء products listener",error,"فشل بدء تحميل المنتجات");
+ }
 }
 
 // Start the public catalogue immediately; do not make product loading wait for Auth initialization.
