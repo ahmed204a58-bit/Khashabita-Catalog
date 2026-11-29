@@ -49,7 +49,7 @@ $("themeToggle")?.addEventListener("click", () => {
 
 // ===== مواسم خشابيتا =====
 // تُحفظ إعدادات الموسم في مستند خاص داخل products بدون createdAt؛ لذلك لا يظهر كمنتج في الكتالوج.
-const SEASON_SETTINGS_REF = doc(db, "products", "__site_season_settings__");
+const SEASON_SETTINGS_REF = doc(db, "products", "kh_season_settings_v1");
 const SEASON_OPTIONS = {
   "new-year": { name: "رأس السنة", symbol: "✦", title: "سنة جديدة.. أفكار جديدة من خشابيتا", subtitle: "كل سنة وأنتم طيبين — خلّوا بداياتكم مليانة إبداع", colors: ["#061c50", "#0c5b9b", "#dceeff"] },
   "valentines": { name: "عيد الحب", symbol: "♥", title: "خلي هديتك تحكي اللي جواك", subtitle: "اختار هدية مختلفة للي بتحبهم من خشابيتا", colors: ["#5c1534", "#c02d67", "#ffe0ed"] },
