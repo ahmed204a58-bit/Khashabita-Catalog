@@ -19,7 +19,7 @@ create or replace function public.record_country_visit(
 returns bigint
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_code text := upper(trim(coalesce(p_country_code, '')));
@@ -52,7 +52,7 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   with totals as (
     select coalesce(sum(visits), 0)::numeric as total_visits
