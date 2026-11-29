@@ -890,40 +890,25 @@ function renderSiteRgbClock() {
   const secondsDigits = [0, 39].map((x, i) => buildSevenSegmentDigitMarkup(i + 4, x, 0)).join("");
   const days = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
   target.innerHTML = `
-    <svg class="site-rgb-clock-svg" viewBox="0 0 760 170" role="img" aria-label="ساعة RGB رقمية بتوقيت القاهرة">
-      <defs>
-        <linearGradient id="siteRgbSpectrum" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#ff8a00"/>
-          <stop offset="18%" stop-color="#ffe600"/>
-          <stop offset="38%" stop-color="#56ff32"/>
-          <stop offset="58%" stop-color="#00e9c7"/>
-          <stop offset="78%" stop-color="#00baff"/>
-          <stop offset="100%" stop-color="#d94cff"/>
-        </linearGradient>
-        <filter id="siteRgbGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="2.4" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-      <rect x="12" y="8" width="736" height="154" rx="17" fill="#02070c" stroke="#343a40" stroke-width="2"/>
-      <rect x="18" y="14" width="724" height="142" rx="13" fill="#050708"/>
+    <svg class="site-rgb-clock-svg" viewBox="0 0 760 170" role="img" aria-label="ساعة خشابيتا الرقمية بنظام 12 ساعة بتوقيت القاهرة">
+      <rect x="12" y="8" width="736" height="154" rx="17" fill="#080808" stroke="#303030" stroke-width="2"/>
+      <rect x="18" y="14" width="724" height="142" rx="13" fill="#d5d5d5" stroke="#777" stroke-width="1"/>
       <g class="site-rgb-days">
         ${days.map((day,i)=>`<text data-clock-day="${day}" x="42" y="${34+i*18}" text-anchor="middle">${day}</text>`).join("")}
       </g>
-      <g transform="translate(105 29) scale(1.72)" fill="url(#siteRgbSpectrum)" stroke="url(#siteRgbSpectrum)" stroke-linejoin="round" filter="url(#siteRgbGlow)">
+      <text id="siteRgbClockPeriod" x="82" y="52" text-anchor="middle" class="site-rgb-clock-period">AM</text>
+      <g transform="translate(105 29) scale(1.72)" fill="#090909" stroke="#090909" stroke-linejoin="round">
         ${mainDigits}
-        <g fill="url(#siteRgbSpectrum)" stroke="none">
+        <g fill="#090909" stroke="none">
           <circle cx="91" cy="17" r="2.8"/><circle cx="91" cy="43" r="2.8"/>
         </g>
       </g>
-      <text x="570" y="37" text-anchor="middle" class="site-rgb-clock-city">CAIRO</text>
-      <text x="570" y="53" text-anchor="middle" class="site-rgb-clock-zone">EGYPT</text>
-      <g transform="translate(620 76) scale(.92)" fill="url(#siteRgbSpectrum)" stroke="url(#siteRgbSpectrum)" stroke-linejoin="round" filter="url(#siteRgbGlow)">
+      <text x="570" y="37" text-anchor="middle" class="site-rgb-clock-label">CAIRO</text>
+      <g transform="translate(620 76) scale(.92)" fill="#090909" stroke="#090909" stroke-linejoin="round">
         ${secondsDigits}
       </g>
       <text x="710" y="112" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
       <text id="siteRgbClockDate" x="420" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
-      <text x="570" y="133" text-anchor="middle" class="site-rgb-clock-mark">KHS • RGB</text>
     </svg>`;
   target.dataset.ready = "true";
 }
@@ -934,10 +919,13 @@ function updateNewYearClock() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit",
     day: "2-digit", month: "short", year: "numeric", weekday: "short",
-    hourCycle: "h23"
+    hourCycle: "h12"
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  const digits = (values.hour || "00") + (values.minute || "00") + (values.second || "00");
+  const hour12 = String((Number(values.hour) % 12) || 12).padStart(2, "0");
+  const digits = hour12 + (values.minute || "00") + (values.second || "00");
+  const period = clock.querySelector("#siteRgbClockPeriod");
+  if (period) period.textContent = (values.dayPeriod || "AM").toUpperCase();
   const lit = {
     "0":"abcdef", "1":"bc", "2":"abged", "3":"abgcd", "4":"fgbc",
     "5":"afgcd", "6":"afgecd", "7":"abc", "8":"abcdefg", "9":"abfgcd"
