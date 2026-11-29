@@ -1940,6 +1940,324 @@ html[data-season="ramadan"] .ramadan-center-scene svg{
  html[data-season="ramadan"] .ramadan-center-scene{animation:none!important}
 }
 
+
+/* === Winter season page inspired by the supplied full-page reference === */
+html[data-season="christmas"] .season-winter-garland,
+html[data-season="new-year"] .season-winter-garland{
+ position:absolute;left:0;right:0;bottom:-4px;height:78px;z-index:4;
+ pointer-events:none;filter:drop-shadow(0 5px 8px #001b3c90);
+}
+html[data-season="christmas"] .season-winter-garland svg,
+html[data-season="new-year"] .season-winter-garland svg{display:block;width:100%;height:100%;overflow:visible}
+html[data-season="christmas"] .season-evergreen,
+html[data-season="new-year"] .season-evergreen{
+ opacity:.9;filter:drop-shadow(0 4px 7px #031b38aa)
+}
+html[data-season="christmas"] .season-evergreen svg path,
+html[data-season="new-year"] .season-evergreen svg path{
+ stroke:#247446!important;stroke-width:6!important;filter:drop-shadow(0 1px 2px #001c2c);
+}
+html[data-season="christmas"] .season-light-wire,
+html[data-season="new-year"] .season-light-wire{border-color:#e8faff;filter:drop-shadow(0 2px 6px #a7eaff)}
+html[data-season="christmas"] .season-light-garland>i,
+html[data-season="new-year"] .season-light-garland>i{
+ background:#fff7cb;box-shadow:0 0 8px 4px #f4dc8d,0 0 18px 7px #79d7ffb8;
+}
+
+/* Social buttons stay in the clear top row; characters and gift scene stay below */
+html[data-season="christmas"] .social-strip,
+html[data-season="new-year"] .social-strip{
+ min-height:204px!important;padding:10px 7px 102px!important;
+ background:
+  radial-gradient(circle at 12% 85%,#fff 0 2px,transparent 3px),
+  radial-gradient(circle at 88% 82%,#fff 0 2px,transparent 3px),
+  radial-gradient(ellipse at 50% 100%,#ffffffd9 0 7%,transparent 52%),
+  linear-gradient(180deg,#d7efff 0%,#a9d5f0 100%)!important;
+}
+html[data-season="christmas"] .social-strip::after,
+html[data-season="new-year"] .social-strip::after{
+ content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:18px;
+ background:linear-gradient(180deg,transparent,#fff 92%);
+ clip-path:polygon(0 45%,6% 31%,12% 52%,18% 23%,25% 47%,32% 35%,40% 58%,48% 27%,56% 50%,64% 28%,73% 48%,81% 26%,90% 49%,96% 30%,100% 46%,100% 100%,0 100%);
+ pointer-events:none;
+}
+html[data-season="christmas"] .social-strip>.season-social-scene::before,
+html[data-season="new-year"] .social-strip>.season-social-scene::before{
+ content:"❄　✧　❅　✧　❄";top:4px;color:#4c9bc7;font-size:14px;letter-spacing:10px;opacity:.68;
+}
+html[data-season="christmas"] .social-strip>.season-social-scene::after,
+html[data-season="new-year"] .social-strip>.season-social-scene::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:20px;
+ background:linear-gradient(180deg,transparent,#ffffffc9);pointer-events:none;
+}
+html[data-season="christmas"] .season-social-side,
+html[data-season="new-year"] .season-social-side{
+ width:clamp(82px,24vw,112px)!important;height:116px!important;max-height:116px!important;
+ bottom:1px!important;filter:drop-shadow(0 7px 8px #16446b66)!important;z-index:3!important;
+}
+html[data-season="christmas"] .season-social-side>svg,
+html[data-season="new-year"] .season-social-side>svg{max-height:116px!important;overflow:visible!important}
+html[data-season="christmas"] .season-social-left,
+html[data-season="new-year"] .season-social-left{left:2px!important;right:auto!important}
+html[data-season="christmas"] .season-social-right,
+html[data-season="new-year"] .season-social-right{right:2px!important;left:auto!important}
+html[data-season="christmas"] .season-centerpiece,
+html[data-season="new-year"] .season-centerpiece{
+ width:clamp(92px,28vw,118px)!important;height:78px!important;bottom:2px!important;z-index:2!important;
+}
+html[data-season="christmas"] .season-centerpiece svg,
+html[data-season="new-year"] .season-centerpiece svg{max-height:78px!important}
+html[data-season="christmas"] .social-strip>.visitor-counter,
+html[data-season="new-year"] .social-strip>.visitor-counter{
+ position:absolute!important;left:50%!important;top:65px!important;z-index:8!important;
+ transform:translateX(-50%)!important;min-height:35px!important;
+ width:max-content!important;max-width:156px!important;min-width:125px!important;
+ padding:4px 10px!important;border-radius:24px!important;
+}
+
+/* Large illustrated winter greeting panel */
+html[data-season="christmas"] .season-banner,
+html[data-season="new-year"] .season-banner{
+ min-height:226px!important;margin:13px 12px 18px!important;padding:0!important;
+ border:2px solid #bfeaff!important;border-radius:23px!important;overflow:hidden!important;
+ background:
+  radial-gradient(circle at 12% 18%,#fff 0 1.5px,transparent 2.5px),
+  radial-gradient(circle at 85% 27%,#fff 0 1.5px,transparent 2.5px),
+  linear-gradient(135deg,#042858 0%,#07569c 54%,#06335f 100%)!important;
+ box-shadow:0 12px 28px #07528b3d,0 0 0 3px #dff7ff55,inset 0 1px 0 #fff!important;
+}
+html[data-season="christmas"] .season-banner-art,
+html[data-season="new-year"] .season-banner-art{
+ position:absolute;inset:0;z-index:0;display:block;pointer-events:none;opacity:1;
+}
+html[data-season="christmas"] .season-banner-art svg,
+html[data-season="new-year"] .season-banner-art svg{display:block;width:100%;height:100%;overflow:visible}
+html[data-season="christmas"] .season-banner-inner,
+html[data-season="new-year"] .season-banner-inner{
+ min-height:226px!important;position:relative;z-index:1;
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ justify-items:center!important;align-content:center!important;gap:0!important;
+ padding:20px 12px 24px!important;text-align:center!important;
+}
+html[data-season="christmas"] .season-banner-symbol,
+html[data-season="christmas"] .season-banner-tag,
+html[data-season="new-year"] .season-banner-symbol,
+html[data-season="new-year"] .season-banner-tag{display:none!important}
+html[data-season="christmas"] .season-banner-copy,
+html[data-season="new-year"] .season-banner-copy{
+ align-items:center!important;text-align:center!important;gap:5px!important;width:100%;
+}
+html[data-season="christmas"] .season-banner-eyebrow,
+html[data-season="new-year"] .season-banner-eyebrow{
+ position:relative;display:inline-flex!important;align-items:center;justify-content:center;
+ min-width:185px;padding:6px 24px!important;margin-bottom:6px;
+ border:2px solid #ffc7a9!important;border-radius:7px!important;
+ background:linear-gradient(180deg,#ff5263,#b90e35)!important;color:#fff!important;
+ font-size:clamp(12px,3.1vw,17px)!important;font-weight:1000!important;
+ box-shadow:0 4px 0 #7e142f,0 7px 15px #001b3b55!important;
+ text-shadow:0 2px 1px #6b1730;
+}
+html[data-season="christmas"] .season-banner-eyebrow::before,
+html[data-season="new-year"] .season-banner-eyebrow::before{
+ content:"";position:absolute;left:-11px;top:7px;width:18px;height:18px;
+ background:#d72c49;border-left:2px solid #ffc7a9;border-bottom:2px solid #ffc7a9;transform:rotate(45deg);
+}
+html[data-season="christmas"] .season-banner-copy strong,
+html[data-season="new-year"] .season-banner-copy strong{
+ max-width:100%;padding:0 8px!important;color:#f5fbff!important;
+ font-size:clamp(26px,7.1vw,43px)!important;font-weight:1000;line-height:1.18!important;
+ text-shadow:0 2px 0 #194c86,0 5px 0 #082c5b,0 8px 16px #00142dbb!important;
+}
+html[data-season="christmas"] .season-banner-subtitle,
+html[data-season="new-year"] .season-banner-subtitle{
+ color:#eaf8ff!important;font-size:clamp(11px,2.7vw,15px)!important;
+ font-weight:800;line-height:1.7!important;text-shadow:0 2px 5px #001b42;
+}
+html[data-season="christmas"] .season-banner-rule,
+html[data-season="new-year"] .season-banner-rule{display:none!important}
+
+/* Icy search capsule */
+html[data-season="christmas"] .searchbar,
+html[data-season="new-year"] .searchbar{margin:10px auto 20px!important}
+html[data-season="christmas"] .searchbar .inner,
+html[data-season="new-year"] .searchbar .inner{
+ padding:7px 8px!important;border:3px solid #c6eaff!important;border-radius:36px!important;
+ background:linear-gradient(180deg,#fff,#eff8ff)!important;
+ box-shadow:0 7px 20px #07528a35,0 0 0 2px #fff8 inset!important;
+}
+html[data-season="christmas"] .searchbar button,
+html[data-season="new-year"] .searchbar button{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-width:72px;border:1px solid #9cd7ff!important;border-radius:25px!important;
+ background:linear-gradient(180deg,#164c99,#061d4f)!important;color:#fff!important;
+ box-shadow:0 4px 9px #001d4e4b,inset 0 1px 0 #ffffff50!important;
+}
+html[data-season="christmas"] .searchbar button::after,
+html[data-season="new-year"] .searchbar button::after{content:"⌕";font-size:23px;line-height:.8}
+
+/* Bright coloured category cards with snow caps and a red bow */
+html[data-season="christmas"] #categoryTiles,
+html[data-season="new-year"] #categoryTiles{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;
+ padding:8px 12px 19px!important;
+}
+html[data-season="christmas"] #categoryTiles .cat,
+html[data-season="new-year"] #categoryTiles .cat{
+ min-height:102px!important;padding:15px 5px 8px!important;border:2px solid #e8faff!important;
+ border-radius:17px!important;box-shadow:0 7px 16px #11497836,0 0 0 2px #fff7 inset,0 0 13px #b9eaff4d!important;
+}
+html[data-season="christmas"] #categoryTiles .cat::before,
+html[data-season="new-year"] #categoryTiles .cat::before{
+ inset:4px!important;border:1px solid #effbff!important;border-radius:12px!important;
+ opacity:.96!important;z-index:2;
+ background:
+  radial-gradient(ellipse 15px 8px at 0% 0%,#fff 94%,transparent 100%),
+  radial-gradient(ellipse 17px 9px at 18% 0%,#f8fdff 94%,transparent 100%),
+  radial-gradient(ellipse 15px 8px at 42% 0%,#fff 94%,transparent 100%),
+  radial-gradient(ellipse 18px 9px at 68% 0%,#f8fdff 94%,transparent 100%),
+  radial-gradient(ellipse 16px 8px at 100% 0%,#fff 94%,transparent 100%),
+  linear-gradient(180deg,#ffffff 0 4px,#e9f7ff 6px,#ffffff22 18px,transparent 29px);
+ background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #ffffff70,0 2px 3px #fff8;pointer-events:none;
+}
+html[data-season="christmas"] #categoryTiles .cat::after,
+html[data-season="new-year"] #categoryTiles .cat::after{
+ content:"";position:absolute;top:-1px;left:50%;right:auto;z-index:5;
+ width:34px;height:25px;transform:translateX(-50%);
+ background:
+  radial-gradient(ellipse at 22% 54%,#ff7681 0 6px,#c72343 7px 8px,transparent 9px),
+  radial-gradient(ellipse at 78% 54%,#ff7681 0 6px,#c72343 7px 8px,transparent 9px),
+  radial-gradient(ellipse at 50% 54%,#ffe6a6 0 4px,#ab522f 5px 6px,transparent 7px),
+  linear-gradient(115deg,transparent 0 40%,#c91f3b 41% 54%,transparent 55%);
+ color:transparent;font-size:0;line-height:0;text-shadow:none;pointer-events:none;
+}
+html[data-season="christmas"] #categoryTiles .cat-icon,
+html[data-season="new-year"] #categoryTiles .cat-icon{
+ width:43px!important;height:39px!important;margin-top:5px;filter:drop-shadow(0 2px 2px #001d3d55);
+}
+html[data-season="christmas"] #categoryTiles .cat-icon svg,
+html[data-season="new-year"] #categoryTiles .cat-icon svg{width:39px!important;height:39px!important;stroke-width:2.2!important}
+html[data-season="christmas"] #categoryTiles .cat b,
+html[data-season="new-year"] #categoryTiles .cat b{
+ position:relative;z-index:3;font-size:clamp(10px,2.9vw,13px)!important;
+ font-weight:1000!important;line-height:1.3!important;text-shadow:0 2px 4px #001f4566;
+}
+
+/* Snowy offer panel; the existing expand button still opens all offer products */
+html[data-season="christmas"] .offers-section,
+html[data-season="new-year"] .offers-section{margin:12px auto 22px!important;padding:0 12px!important}
+html[data-season="christmas"] .offers-banner,
+html[data-season="new-year"] .offers-banner{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:146px!important;
+ padding:17px 16px!important;border:2px solid #c7efff!important;border-radius:24px!important;
+ background:
+  radial-gradient(circle at 10% 18%,#ffffff 0 1px,transparent 2px),
+  radial-gradient(circle at 87% 80%,#ffffff 0 1.5px,transparent 2.5px),
+  linear-gradient(135deg,#031c4d 0%,#06488a 58%,#052858 100%)!important;
+ box-shadow:0 11px 24px #053b713b,0 0 0 3px #e4f7ff75,inset 0 1px 0 #fff!important;
+}
+html[data-season="christmas"] .offers-banner:before,
+html[data-season="new-year"] .offers-banner:before{
+ content:"%";position:absolute;z-index:2;top:12px;left:13px;display:grid;place-items:center;
+ width:48px;height:53px;border:2px solid #fff3cf;border-radius:11px 11px 7px 7px;
+ color:#fff;font-size:26px;font-weight:1000;background:linear-gradient(145deg,#ed334b,#a70f32);
+ box-shadow:0 4px 9px #001b4266;transform:rotate(-8deg);
+}
+html[data-season="christmas"] .offers-banner:after,
+html[data-season="new-year"] .offers-banner:after{
+ content:"🎁";position:absolute;z-index:2;top:auto;bottom:8px;right:12px;left:auto;
+ display:block;width:auto;height:auto;background:none;border:0;border-radius:0;
+ font-size:33px;line-height:1;filter:drop-shadow(0 4px 5px #001b4c);
+}
+html[data-season="christmas"] .offers-copy,
+html[data-season="new-year"] .offers-copy{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:100%;padding:2px 56px!important;text-align:center;
+}
+html[data-season="christmas"] .offers-kicker,
+html[data-season="new-year"] .offers-kicker{
+ margin-bottom:8px;padding:5px 12px!important;border:1px solid #e4f6ff!important;
+ background:linear-gradient(180deg,#174b92,#05285e)!important;color:#fff!important;
+}
+html[data-season="christmas"] .offers-copy h2,
+html[data-season="new-year"] .offers-copy h2{
+ margin:0 0 5px!important;color:#ffe38c!important;font-size:clamp(18px,5vw,27px)!important;
+ line-height:1.45!important;text-shadow:0 2px 0 #7f4013,0 4px 12px #001532!important;
+}
+html[data-season="christmas"] .offers-copy p,
+html[data-season="new-year"] .offers-copy p{display:none!important}
+html[data-season="christmas"] .offers-action,
+html[data-season="new-year"] .offers-action{
+ min-height:34px!important;margin-top:7px!important;padding:7px 13px!important;
+ border:1px solid #bfe8ff!important;border-radius:18px!important;
+ background:linear-gradient(180deg,#123e82,#041b4b)!important;color:#fff!important;
+ font-size:10px!important;box-shadow:0 4px 10px #00163288!important;
+}
+html[data-season="christmas"] .offers-banner:not(.is-expanded) .offers-products,
+html[data-season="new-year"] .offers-banner:not(.is-expanded) .offers-products{display:none!important}
+
+@media(max-width:600px){
+ html[data-season="christmas"] .season-winter-garland,
+ html[data-season="new-year"] .season-winter-garland{height:47px;bottom:-2px}
+ html[data-season="christmas"] .social-strip,
+ html[data-season="new-year"] .social-strip{min-height:194px!important;padding:8px 4px 96px!important}
+ html[data-season="christmas"] .season-social-side,
+ html[data-season="new-year"] .season-social-side{width:clamp(78px,25vw,100px)!important;height:106px!important;max-height:106px!important;bottom:1px!important}
+ html[data-season="christmas"] .season-social-side>svg,
+ html[data-season="new-year"] .season-social-side>svg{max-height:106px!important}
+ html[data-season="christmas"] .social-strip>.visitor-counter,
+ html[data-season="new-year"] .social-strip>.visitor-counter{top:61px!important;min-height:33px!important}
+ html[data-season="christmas"] .season-centerpiece,
+ html[data-season="new-year"] .season-centerpiece{width:clamp(88px,25vw,106px)!important;height:68px!important;bottom:2px!important}
+ html[data-season="christmas"] .season-banner,
+ html[data-season="new-year"] .season-banner{min-height:196px!important;margin:10px 9px 15px!important;border-radius:20px!important}
+ html[data-season="christmas"] .season-banner-inner,
+ html[data-season="new-year"] .season-banner-inner{min-height:196px!important;padding:16px 9px 19px!important}
+ html[data-season="christmas"] .season-banner-eyebrow,
+ html[data-season="new-year"] .season-banner-eyebrow{min-width:168px;padding:5px 18px!important;margin-bottom:5px}
+ html[data-season="christmas"] .season-banner-copy strong,
+ html[data-season="new-year"] .season-banner-copy strong{font-size:clamp(23px,7vw,34px)!important}
+ html[data-season="christmas"] .season-banner-subtitle,
+ html[data-season="new-year"] .season-banner-subtitle{font-size:10px!important;max-width:90%}
+ html[data-season="christmas"] .searchbar,
+ html[data-season="new-year"] .searchbar{margin:8px auto 14px!important;padding:0 10px!important}
+ html[data-season="christmas"] #categoryTiles,
+ html[data-season="new-year"] #categoryTiles{gap:8px!important;padding:6px 9px 14px!important}
+ html[data-season="christmas"] #categoryTiles .cat,
+ html[data-season="new-year"] #categoryTiles .cat{min-height:94px!important;border-radius:15px!important;padding:13px 4px 7px!important}
+ html[data-season="christmas"] #categoryTiles .cat::before,
+ html[data-season="new-year"] #categoryTiles .cat::before{inset:3px!important;border-radius:11px!important}
+ html[data-season="christmas"] #categoryTiles .cat::after,
+ html[data-season="new-year"] #categoryTiles .cat::after{width:29px;height:22px}
+ html[data-season="christmas"] #categoryTiles .cat-icon,
+ html[data-season="new-year"] #categoryTiles .cat-icon{width:37px!important;height:34px!important;margin-top:6px}
+ html[data-season="christmas"] #categoryTiles .cat-icon svg,
+ html[data-season="new-year"] #categoryTiles .cat-icon svg{width:34px!important;height:34px!important}
+ html[data-season="christmas"] #categoryTiles .cat b,
+ html[data-season="new-year"] #categoryTiles .cat b{font-size:clamp(9px,2.8vw,12px)!important}
+ html[data-season="christmas"] .offers-section,
+ html[data-season="new-year"] .offers-section{padding:0 9px!important;margin-top:8px!important}
+ html[data-season="christmas"] .offers-banner,
+ html[data-season="new-year"] .offers-banner{min-height:130px!important;padding:13px 10px!important;border-radius:19px!important}
+ html[data-season="christmas"] .offers-copy,
+ html[data-season="new-year"] .offers-copy{padding:2px 49px!important}
+ html[data-season="christmas"] .offers-banner:before,
+ html[data-season="new-year"] .offers-banner:before{width:39px;height:45px;top:9px;left:8px;font-size:22px}
+ html[data-season="christmas"] .offers-banner:after,
+ html[data-season="new-year"] .offers-banner:after{right:8px;bottom:7px;font-size:28px}
+}
+@media(max-width:370px){
+ html[data-season="christmas"] .season-banner,
+ html[data-season="new-year"] .season-banner{min-height:182px!important}
+ html[data-season="christmas"] .season-banner-inner,
+ html[data-season="new-year"] .season-banner-inner{min-height:182px!important}
+ html[data-season="christmas"] .social-strip,
+ html[data-season="new-year"] .social-strip{min-height:188px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-season="christmas"] .season-winter-garland *,
+ html[data-season="new-year"] .season-winter-garland *{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -2122,7 +2440,7 @@ html[data-season="ramadan"] .ramadan-center-scene svg{
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons21"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons22"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
