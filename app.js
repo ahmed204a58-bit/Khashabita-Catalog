@@ -1276,6 +1276,9 @@ function startListener(){
  const q=query(collection(db,"products"),orderBy("createdAt","desc"));
  unsubscribe=onSnapshot(q,snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));render();openSharedProductFromUrl();if(isAdmin())loadAdminStats();},err=>{$("products").innerHTML='<div class="empty">تعذر تحميل المنتجات. راجع إعدادات قاعدة البيانات.</div>';console.error(err);});
 }
+
+// Start the public catalogue immediately; do not make product loading wait for Auth initialization.
+startListener();
 $("adminBtn").onclick=async()=>{if(isAdmin()){showAdmin($("catalog").classList.contains("hidden"));return;}try{const result=await signInWithPopup(auth,provider);if(result.user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){await signOut(auth);alert("هذا الحساب غير مصرح له بإدارة الكتالوج.");}}catch(e){alert("تعذر تسجيل الدخول باستخدام Google: "+e.message);}};
 $("logout").onclick=()=>signOut(auth);
 $("search").oninput=render;$("categoryFilter").onchange=render;$("availabilityFilter").onchange=render;
