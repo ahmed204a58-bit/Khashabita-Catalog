@@ -1806,6 +1806,140 @@ html[data-season="ramadan"] .season-social-side{z-index:2!important}
  html[data-season="ramadan"] .ramadan-center-scene{filter:none}
 }
 
+
+/* Shared seasonal social composition: controls above, art below, for every occasion */
+html[data-season]:not([data-season="none"]) .social-strip{
+ display:flex!important;
+ flex-flow:row nowrap!important;
+ align-items:flex-start!important;
+ align-content:flex-start!important;
+ justify-content:center!important;
+ gap:clamp(4px,1.1vw,9px)!important;
+ min-height:228px!important;
+ padding:11px 8px 116px!important;
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ box-sizing:border-box!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>.season-social-scene{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ width:100%!important;height:100%!important;pointer-events:none!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>.season-social-scene~a,
+html[data-season]:not([data-season="none"]) .social-strip>.season-social-scene~button,
+html[data-season]:not([data-season="none"]) .social-strip>.season-social-scene~.visitor-counter{
+ position:relative!important;z-index:8!important;
+ flex-shrink:0!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>a{
+ width:40px!important;height:40px!important;min-width:40px!important;
+ margin:2px!important;border-radius:14px!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>button.theme-toggle{
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+ flex:0 0 40px!important;margin:2px!important;padding:0!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter{
+ flex:0 1 142px!important;width:auto!important;min-width:112px!important;max-width:146px!important;
+ min-height:40px!important;margin:2px!important;padding:5px 9px!important;
+ box-sizing:border-box!important;gap:6px!important;border-radius:22px!important;
+ white-space:nowrap!important;
+}
+html[data-season]:not([data-season="none"]) .visitor-counter .visitor-label{
+ font-size:10px!important;white-space:nowrap!important;
+}
+html[data-season]:not([data-season="none"]) .visitor-counter strong{font-size:15px!important}
+html[data-season]:not([data-season="none"]) .visitor-counter .visitor-icon{font-size:19px!important}
+html[data-season]:not([data-season="none"]) .season-social-side{
+ position:absolute!important;z-index:3!important;
+ bottom:3px!important;top:auto!important;
+ width:clamp(78px,22vw,108px)!important;
+ height:108px!important;max-height:108px!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ overflow:visible!important;transform-origin:center bottom!important;
+}
+html[data-season]:not([data-season="none"]) .season-social-side>svg{
+ display:block!important;width:100%!important;height:100%!important;
+ max-height:108px!important;overflow:visible!important;
+}
+html[data-season]:not([data-season="none"]) .season-social-left{left:2px!important;right:auto!important}
+html[data-season]:not([data-season="none"]) .season-social-right{right:2px!important;left:auto!important}
+html[data-season]:not([data-season="none"]) .season-social-side .scene-mini{
+ bottom:0!important;width:37px!important;height:33px!important;
+}
+html[data-season]:not([data-season="none"]) .season-social-side .mosque-mini{left:-8px!important}
+html[data-season]:not([data-season="none"]) .season-social-side .cannon-mini{right:-8px!important;width:42px!important;height:30px!important}
+html[data-season]:not([data-season="none"]) .season-centerpiece,
+html[data-season="ramadan"] .ramadan-center-scene{
+ display:block!important;position:absolute!important;z-index:2!important;
+ left:50%!important;right:auto!important;bottom:0!important;top:auto!important;
+ width:clamp(132px,43vw,178px)!important;height:112px!important;
+ transform:translateX(-50%)!important;pointer-events:none!important;
+ filter:drop-shadow(0 5px 8px #174d6440)!important;
+ animation:season-centerpiece-float 4.2s ease-in-out infinite alternate!important;
+}
+html[data-season]:not([data-season="none"]) .season-centerpiece svg,
+html[data-season="ramadan"] .ramadan-center-scene svg{
+ display:block!important;width:100%!important;height:100%!important;
+ max-height:112px!important;overflow:visible!important;
+}
+@keyframes season-centerpiece-float{
+ from{translate:0 1px}
+ to{translate:0 -4px}
+}
+@media(max-width:600px){
+ html[data-season]:not([data-season="none"]) .social-strip{
+  min-height:222px!important;
+  padding:10px 5px 112px!important;
+  gap:clamp(3px,1vw,6px)!important;
+ }
+ html[data-season]:not([data-season="none"]) .social-strip>a{
+  width:37px!important;height:37px!important;min-width:37px!important;margin:2px!important;
+ }
+ html[data-season]:not([data-season="none"]) .social-strip>button.theme-toggle{
+  width:37px!important;height:37px!important;min-width:37px!important;min-height:37px!important;flex-basis:37px!important;margin:2px!important;
+ }
+ html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter{
+  flex-basis:clamp(108px,34vw,136px)!important;min-width:104px!important;max-width:136px!important;
+  min-height:37px!important;padding:4px 7px!important;gap:5px!important;
+ }
+ html[data-season]:not([data-season="none"]) .visitor-counter .visitor-label{font-size:9px!important}
+ html[data-season]:not([data-season="none"]) .visitor-counter strong{font-size:14px!important}
+ html[data-season]:not([data-season="none"]) .visitor-counter .visitor-icon{font-size:17px!important}
+ html[data-season]:not([data-season="none"]) .season-social-side{
+  width:clamp(76px,23vw,96px)!important;height:103px!important;max-height:103px!important;bottom:2px!important;
+ }
+ html[data-season]:not([data-season="none"]) .season-social-side>svg{max-height:103px!important}
+ html[data-season]:not([data-season="none"]) .season-social-side .scene-mini{
+  width:32px!important;height:29px!important;
+ }
+ html[data-season]:not([data-season="none"]) .season-social-side .cannon-mini{width:36px!important;height:27px!important}
+ html[data-season]:not([data-season="none"]) .season-centerpiece,
+ html[data-season="ramadan"] .ramadan-center-scene{
+  width:clamp(128px,43vw,166px)!important;height:105px!important;bottom:0!important;
+ }
+ html[data-season]:not([data-season="none"]) .season-centerpiece svg,
+ html[data-season="ramadan"] .ramadan-center-scene svg{max-height:105px!important}
+}
+@media(max-width:360px){
+ html[data-season]:not([data-season="none"]) .social-strip{
+  gap:2px!important;padding-left:3px!important;padding-right:3px!important;
+ }
+ html[data-season]:not([data-season="none"]) .social-strip>a,
+ html[data-season]:not([data-season="none"]) .social-strip>button.theme-toggle{
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;flex-basis:34px!important;
+ }
+ html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter{
+  flex-basis:100px!important;min-width:98px!important;padding-left:5px!important;padding-right:5px!important;
+ }
+ html[data-season]:not([data-season="none"]) .visitor-counter .visitor-label{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-season]:not([data-season="none"]) .season-centerpiece,
+ html[data-season="ramadan"] .ramadan-center-scene{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -1988,7 +2122,7 @@ html[data-season="ramadan"] .season-social-side{z-index:2!important}
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons20"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons21"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.

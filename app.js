@@ -384,17 +384,132 @@ function buildRamadanCenterSceneSVG() {
  </div>`;
 }
 
+function buildSeasonCenterpieceSVG(seasonKey) {
+  const scenes = {
+    christmas: `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="cs-box-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8be6ff"/><stop offset=".55" stop-color="#277dc1"/><stop offset="1" stop-color="#123f78"/></linearGradient>
+        <linearGradient id="cs-box-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b9f"/><stop offset=".55" stop-color="#e54260"/><stop offset="1" stop-color="#982d50"/></linearGradient>
+        <linearGradient id="cs-ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4be"/><stop offset="1" stop-color="#e6b84c"/></linearGradient>
+      </defs>
+      <ellipse cx="90" cy="118" rx="72" ry="5" fill="#376d91" opacity=".16"/>
+      <path d="M25 80h48v34H25Z" fill="url(#cs-box-red)" stroke="#fff" stroke-width="2"/>
+      <path d="M43 80h10v34H43Z" fill="url(#cs-ribbon)"/><path d="M25 91h48v6H25Z" fill="#fff0b6"/>
+      <path d="M48 81Q22 69 31 59q14-6 22 19 10-26 24-16 7 13-29 19Z" fill="#5ed5b0" stroke="#fff" stroke-width="1.7"/>
+      <path d="M83 62h73v52H83Z" fill="url(#cs-box-blue)" stroke="#effbff" stroke-width="2.4"/>
+      <path d="M110 62h17v52h-17Z" fill="url(#cs-ribbon)"/><path d="M83 79h73v8H83Z" fill="#ffe6a4"/>
+      <path d="M118 64Q88 48 100 36q16-7 25 24 11-31 28-19 8 17-35 24Z" fill="#e64d73" stroke="#fff" stroke-width="2"/>
+      <path d="M87 96h65" stroke="#d9f6ff" stroke-width="2" opacity=".55"/>
+      <path d="M90 27l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff7d3" stroke="#8fcbe8" stroke-width="1.5"/>
+      <g fill="#fff"><circle cx="22" cy="35" r="2.5"/><circle cx="160" cy="26" r="2"/><path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+    </svg>`,
+    "new-year": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="ny-clock" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eafaff"/><stop offset=".55" stop-color="#a9d9f2"/><stop offset="1" stop-color="#3779aa"/></linearGradient>
+        <linearGradient id="ny-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#92cbe8"/><stop offset="1" stop-color="#245b92"/></linearGradient>
+      </defs>
+      <g fill="none" stroke-linecap="round">
+        <path d="M31 54l-9-17m9 17 18-8m-18 8-17 9m18-9 4 20M148 43l8-20m-8 20 20-7m-20 7 15 13m-15-13-2 22" stroke="#72c9f1" stroke-width="3"/>
+        <path d="M31 54l-3-14m3 14 13-6M148 43l2-15m-2 15 13-5" stroke="#fff" stroke-width="2"/>
+      </g>
+      <circle cx="90" cy="69" r="42" fill="#1b5588" opacity=".16"/>
+      <circle cx="90" cy="65" r="37" fill="url(#ny-rim)" stroke="#fff" stroke-width="3"/>
+      <circle cx="90" cy="65" r="29" fill="url(#ny-clock)" stroke="#effaff" stroke-width="2"/>
+      <g stroke="#275b86" stroke-width="2.2" stroke-linecap="round">
+        <path d="M90 40v5m0 40v5M65 65h5m40 0h5M72 47l4 4m28 28 4 4m0-36-4 4m-28 28-4 4"/>
+      </g>
+      <path d="M90 65V43M90 65l-19 13" stroke="#164b7d" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="90" cy="65" r="4.5" fill="#f9d47e" stroke="#fff" stroke-width="1.5"/>
+      <path d="M90 14l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff4bc" stroke="#8abfe0" stroke-width="1.5"/>
+      <g fill="#fff"><circle cx="53" cy="18" r="2.5"/><circle cx="131" cy="16" r="2.5"/><circle cx="151" cy="91" r="2"/></g>
+    </svg>`,
+    "eid-fitr": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="ef-crescent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2ad"/><stop offset=".55" stop-color="#e9b84f"/><stop offset="1" stop-color="#b7792e"/></linearGradient>
+        <linearGradient id="ef-lantern" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4bf"/><stop offset=".48" stop-color="#f6b94d"/><stop offset="1" stop-color="#bd6928"/></linearGradient>
+      </defs>
+      <path d="M85 12a37 37 0 1 0 48 48 42 42 0 1 1-48-48Z" fill="url(#ef-crescent)" stroke="#fff9df" stroke-width="2"/>
+      <path d="M57 31l3 7 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff7d2"/>
+      <path d="M128 25l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff7d2"/>
+      <g transform="translate(23 58)">
+        <path d="M17 0v9m-9 0h18l-3 7H11Z" fill="#278d9a" stroke="#fff" stroke-width="1.5"/>
+        <path d="M9 17h16l5 10-3 29H7L4 27Z" fill="url(#ef-lantern)" stroke="#fff4cc" stroke-width="2"/>
+        <path d="M14 20h6v31h-6Z" fill="#fff4c9" opacity=".45"/><path d="M6 36h23M7 48h20" stroke="#fff0bd" stroke-width="2"/>
+        <path d="M17 25l5 7-5 7-5-7Z" fill="#fff5c7"/>
+        <path d="M7 56h20l-4 7H11Z" fill="#157b87" stroke="#fff" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(112 77)">
+        <path d="M0 17h49v28H0Z" fill="#1c9c91" stroke="#fff" stroke-width="2"/>
+        <path d="M20 17h9v28h-9Z" fill="#fbe5a1"/><path d="M0 26h49v6H0Z" fill="#fbe5a1"/>
+        <path d="M24 17Q5 7 13-2q10-4 15 14 8-17 17-10 5 10-21 15Z" fill="#f27c9c" stroke="#fff" stroke-width="1.5"/>
+      </g>
+      <g fill="#fff"><circle cx="90" cy="100" r="2"/><path d="M151 43l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+    </svg>`,
+    "eid-adha": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="ea-fleece" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8eee9"/></linearGradient>
+        <linearGradient id="ea-cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4fc5b1"/><stop offset="1" stop-color="#0e7680"/></linearGradient>
+      </defs>
+      <path d="M34 63q-12-19 7-27 6-20 25-12 16-18 31-2 18-11 27 8 21-2 23 18 19 9 8 28-1 25-23 22-17 14-30 2-21 9-31-7-23 2-25-19-19-1-12-21Z" fill="url(#ea-fleece)" stroke="#89b9b5" stroke-width="2.5"/>
+      <path d="M126 58q18-13 28 2l4 16q-5 13-22 13-13-6-10-18Z" fill="#d99a70" stroke="#915c4c" stroke-width="2.5"/>
+      <path d="M131 58q-9-17 2-21 12-2 11 12m-1 5q9-17 19-7 4 10-7 17" fill="none" stroke="#9c7047" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="142" cy="72" rx="2.7" ry="3.5" fill="#28364a"/><ellipse cx="158" cy="72" rx="2.7" ry="3.5" fill="#28364a"/>
+      <path d="M145 84q7 7 13 0" fill="none" stroke="#864d43" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M49 94v16m23-12v12m34-13v13m21-17v16" stroke="#865a45" stroke-width="6" stroke-linecap="round"/>
+      <path d="M40 111q12 5 21 0m15 0q9 5 18 0m17 0q9 5 17 0" fill="none" stroke="#f3d39a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 35a16 16 0 1 0 20 20 18 18 0 1 1-20-20Z" fill="#f1d17d" stroke="#fff4cd" stroke-width="1.5"/>
+      <path d="M83 12l3 7 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff4c7"/>
+      <g fill="#fff"><circle cx="28" cy="84" r="2"/><circle cx="100" cy="19" r="2.5"/><circle cx="162" cy="28" r="2"/></g>
+    </svg>`,
+    valentines: `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="vh-heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9bb7"/><stop offset=".55" stop-color="#e54480"/><stop offset="1" stop-color="#97265a"/></linearGradient>
+        <linearGradient id="vh-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#80d8a6"/><stop offset="1" stop-color="#247e67"/></linearGradient>
+      </defs>
+      <path d="M85 108Q14 67 39 35q20-25 46 4 27-30 49-4 25 34-49 73Z" fill="url(#vh-heart)" stroke="#fff0f5" stroke-width="3"/>
+      <path d="M53 45q16-17 31-1" fill="none" stroke="#ffd8e5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M91 103q0-32 21-51" fill="none" stroke="#287d68" stroke-width="4" stroke-linecap="round"/>
+      <path d="M109 69q14-21 28-10-6 18-28 10Zm-15 15Q72 71 69 90q11 12 25-6Z" fill="url(#vh-leaf)" stroke="#daf5df" stroke-width="1.5"/>
+      <circle cx="121" cy="48" r="12" fill="#ffcfda" stroke="#fff" stroke-width="2"/>
+      <path d="M121 39q-11 7 0 17 11-10 0-17Z" fill="#d83b70"/>
+      <path d="M28 25l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#fff4c9"/>
+      <path d="M148 91l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/>
+      <circle cx="57" cy="104" r="2.2" fill="#fff"/>
+    </svg>`,
+    "mothers-day": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="md-wrap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e4fa"/><stop offset=".6" stop-color="#c18acb"/><stop offset="1" stop-color="#80518f"/></linearGradient>
+        <linearGradient id="md-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9be0b1"/><stop offset="1" stop-color="#27785c"/></linearGradient>
+      </defs>
+      <path d="M45 50q20 25 45 42 25-17 45-42" fill="none" stroke="#398b68" stroke-width="4"/>
+      <path d="M47 51q-22-13-25 3 12 16 31 10m74-13q21-16 27 1-8 16-29 11" fill="url(#md-leaf)" stroke="#e9fff0" stroke-width="1.5"/>
+      <path d="M48 56q-18-38 2-43 18 1 15 36 17-42 32-30 12 14-20 42" fill="#e95c91" stroke="#fff" stroke-width="2"/>
+      <path d="M77 49q-5-43 16-43 18 7 3 46 30-31 42-13 3 18-39 30" fill="#f5b8cf" stroke="#fff" stroke-width="2"/>
+      <path d="M108 66q10-40 28-32 14 12-13 42" fill="#b78be0" stroke="#fff" stroke-width="2"/>
+      <g fill="#ffd86f" stroke="#fff6d4" stroke-width="1.5">
+        <circle cx="48" cy="30" r="7"/><circle cx="95" cy="18" r="7"/><circle cx="130" cy="47" r="7"/>
+      </g>
+      <path d="M52 66l31 49h25l23-49q-39 12-79 0Z" fill="url(#md-wrap)" stroke="#fff" stroke-width="2.5"/>
+      <path d="M83 91q10-8 20 0-4 15-10 13-6 2-10-13Z" fill="#f0c76e" stroke="#fff4c7" stroke-width="1.5"/>
+      <path d="M93 98q-23-9-17-20 10-4 18 16 8-20 18-14 5 11-19 18Z" fill="#e45c91" stroke="#fff" stroke-width="1.5"/>
+      <g fill="#fff"><path d="M24 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="151" cy="20" r="2.4"/><circle cx="37" cy="96" r="2"/></g>
+    </svg>`
+  };
+  const artwork = scenes[seasonKey];
+  return artwork ? `<div class="season-centerpiece season-centerpiece-${seasonKey}" aria-hidden="true">${artwork}</div>` : "";
+}
+
 function buildSeasonSocialScene(seasonKey) {
   let leftArt = "", rightArt = "", extra = "";
 
   if (seasonKey === "christmas") {
     leftArt = buildSantaSocialSVG();
     rightArt = buildChristmasTreeSocialSVG();
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "new-year") {
     leftArt = buildSnowmanSocialSVG();
     rightArt = buildChristmasTreeSocialSVG();
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "ramadan") {
     leftArt = buildRamadanPuppetSVG("boy") + `<span class="scene-mini mosque-mini">${buildRamadanMosqueSocialSVG()}</span>`;
     rightArt = buildRamadanPuppetSVG("girl") + `<span class="scene-mini cannon-mini">${buildRamadanCannonSVG()}</span>`;
@@ -402,19 +517,19 @@ function buildSeasonSocialScene(seasonKey) {
   } else if (seasonKey === "eid-fitr") {
     leftArt = buildRamadanMosqueSocialSVG();
     rightArt = buildRamadanPuppetSVG("girl");
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "eid-adha") {
     leftArt = buildRamadanMosqueSocialSVG();
     rightArt = '<span class="season-social-sheep">🐑</span>';
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "valentines") {
     leftArt = '<span class="season-social-bouquet">💐</span>';
     rightArt = '<span class="season-social-heart">💝</span>';
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "mothers-day") {
     leftArt = '<span class="season-social-bouquet">💐</span>';
     rightArt = '<span class="season-social-gift">🎁</span>';
-    extra = "";
+    extra = buildSeasonCenterpieceSVG(seasonKey);
   }
 
   return `<div class="season-social-side season-social-left">${leftArt}</div>
