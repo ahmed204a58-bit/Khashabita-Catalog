@@ -156,7 +156,7 @@ function buildSeasonBannerOrnaments(seasonKey) {
     return `${pine}${lights}<div class="season-banner-ornaments">❄ ✦ ❄ ✧ ❄</div>`;
   }
   if (seasonKey === "new-year") {
-    return `${lights}<div class="season-fireworks season-fireworks-left">✦</div><div class="season-fireworks season-fireworks-right">✧</div><div class="season-sparkles">✦　✧　✦　✧　✦</div>`;
+    return `${lights}<div class="season-banner-ornaments">❄ ❅ ❄ ✧ ❄ ❅</div>`;
   }
   if (seasonKey === "ramadan") {
     return `${lights}${buildSeasonBranches()}${buildHangingLanterns("ramadan-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✦　✧　·　✦　·　✧　✦</div>`;
@@ -197,6 +197,23 @@ function buildSeasonFallingSymbols(seasonKey) {
     const symbol = symbols[index % symbols.length];
     return `<i style="--fall-left:${left}%;--fall-delay:${delay}s;--fall-duration:${duration}s;--fall-size:${size}px;--fall-drift:${drift}px">${symbol}</i>`;
   }).join("");
+}
+
+function buildSnowmanSocialSVG() {
+  return `<svg viewBox="0 0 140 165" role="presentation">
+    <ellipse cx="70" cy="157" rx="49" ry="7" fill="#7aaec7" opacity=".25"/>
+    <circle cx="70" cy="111" r="42" fill="#f7fdff" stroke="#b6d9ed" stroke-width="3"/>
+    <circle cx="70" cy="51" r="30" fill="#fff" stroke="#c3e2f2" stroke-width="3"/>
+    <path d="M70 18v-9m-28 10h56l-8-12H49Z" fill="#123d63" stroke="#e7f7ff" stroke-width="2"/>
+    <path d="M69 52l24 6-24 8Z" fill="#f49a36" stroke="#ffcf83" stroke-width="1.5"/>
+    <circle cx="59" cy="43" r="3.8" fill="#173b56"/><circle cx="81" cy="43" r="3.8" fill="#173b56"/>
+    <path d="M57 70q13 9 26 0" fill="none" stroke="#547c91" stroke-width="3" stroke-linecap="round"/>
+    <path d="M42 83q27 14 56 0l-4 17q-26 13-48 0Z" fill="#e63e5b"/>
+    <path d="M91 94l17 26-11 5-16-26Z" fill="#e63e5b" stroke="#fff" stroke-width="2"/>
+    <g fill="#24506d"><circle cx="70" cy="103" r="4"/><circle cx="70" cy="122" r="4"/></g>
+    <path d="M32 104 13 91m95 13 19-14" stroke="#a66e48" stroke-width="7" stroke-linecap="round"/>
+    <path d="M15 91l-7-8m7 8 8-2m97 1 8-9m-8 9-8-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
 }
 
 function buildSantaSocialSVG() {
@@ -293,31 +310,31 @@ function buildSeasonSocialScene(seasonKey) {
   if (seasonKey === "christmas") {
     leftArt = buildSantaSocialSVG();
     rightArt = buildChristmasTreeSocialSVG();
-    extra = '<span class="social-scene-caption">Ho Ho Ho!</span>';
+    extra = "";
   } else if (seasonKey === "new-year") {
-    leftArt = buildChristmasTreeSocialSVG();
-    rightArt = buildSantaSocialSVG();
-    extra = '<span class="social-scene-caption">❄ 2027 ❄</span>';
+    leftArt = buildSnowmanSocialSVG();
+    rightArt = buildChristmasTreeSocialSVG();
+    extra = "";
   } else if (seasonKey === "ramadan") {
     leftArt = buildRamadanPuppetSVG("boy") + `<span class="scene-mini mosque-mini">${buildRamadanMosqueSocialSVG()}</span>`;
     rightArt = buildRamadanPuppetSVG("girl") + `<span class="scene-mini cannon-mini">${buildRamadanCannonSVG()}</span>`;
-    extra = '<span class="social-scene-caption">رمضان كريم</span>';
+    extra = "";
   } else if (seasonKey === "eid-fitr") {
     leftArt = buildRamadanMosqueSocialSVG();
     rightArt = buildRamadanPuppetSVG("girl");
-    extra = '<span class="social-scene-caption">فرحة العيد</span>';
+    extra = "";
   } else if (seasonKey === "eid-adha") {
     leftArt = buildRamadanMosqueSocialSVG();
     rightArt = '<span class="season-social-sheep">🐑</span>';
-    extra = '<span class="social-scene-caption">عيد مبارك</span>';
+    extra = "";
   } else if (seasonKey === "valentines") {
     leftArt = '<span class="season-social-bouquet">💐</span>';
     rightArt = '<span class="season-social-heart">💝</span>';
-    extra = '<span class="social-scene-caption">حب وفرحة</span>';
+    extra = "";
   } else if (seasonKey === "mothers-day") {
     leftArt = '<span class="season-social-bouquet">💐</span>';
     rightArt = '<span class="season-social-gift">🎁</span>';
-    extra = '<span class="social-scene-caption">كل سنة وهي طيبة</span>';
+    extra = "";
   }
 
   return `<div class="season-social-side season-social-left">${leftArt}</div>
