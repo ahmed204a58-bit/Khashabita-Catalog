@@ -311,14 +311,14 @@ function buildRamadanCenterSceneSVG() {
   <path d="M13 102q24-28 49 0Z" fill="#63c9bc"/>
   <path d="M27 132V112q10-15 20 0v20Z" fill="#07596f"/>
   <path d="M20 132V57q0-12 7-19 7 7 7 19v75Z" fill="url(#rc-teal-metal)"/>
-  <path d="M18 82q9 5 18 0v5q-9 5-18 0Z" fill="#0d6879"/>
+  <path d="M27 72l5 6-5 6-5-6Z" fill="#f2d58e" stroke="#fff3cc" stroke-width="1"/>
   <path d="M23 38q4-12 4-18 2 7 5 18Z" fill="#f2d58e"/>
   <path d="M24 16a5 5 0 1 0 7 7 6 6 0 1 1-7-7Z" fill="#fff0b1" stroke="none"/>
   <path d="M173 132V105h59v27Z" fill="#278f91"/>
   <path d="M179 106q23-28 47 0Z" fill="#63c9bc"/>
   <path d="M192 132v-20q10-15 20 0v20Z" fill="#07596f"/>
   <path d="M204 132V57q0-12 7-19 7 7 7 19v75Z" fill="url(#rc-teal-metal)"/>
-  <path d="M202 82q9 5 18 0v5q-9 5-18 0Z" fill="#0d6879"/>
+  <path d="M211 72l5 6-5 6-5-6Z" fill="#f2d58e" stroke="#fff3cc" stroke-width="1"/>
   <path d="M207 38q4-12 4-18 2 7 5 18Z" fill="#f2d58e"/>
   <path d="M208 16a5 5 0 1 0 7 7 6 6 0 1 1-7-7Z" fill="#fff0b1" stroke="none"/>
  </g>
