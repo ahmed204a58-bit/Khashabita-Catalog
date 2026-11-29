@@ -51,13 +51,13 @@ $("themeToggle")?.addEventListener("click", () => {
 // تُحفظ إعدادات الموسم في مستند خاص داخل products بدون createdAt؛ لذلك لا يظهر كمنتج في الكتالوج.
 const SEASON_SETTINGS_REF = doc(db, "products", "kh_season_settings_v1");
 const SEASON_OPTIONS = {
-  "christmas": { name: "الكريسماس", symbol: "❄", title: "أجواء شتوية سعيدة من خشابيتا", subtitle: "دفا التفاصيل.. ولمعة البدايات الجديدة", colors: ["#092b46", "#176b72", "#e3f6ff"] },
-  "new-year": { name: "رأس السنة", symbol: "✦", title: "سنة جديدة.. أفكار جديدة من خشابيتا", subtitle: "كل سنة وأنتم طيبين — خلّوا بداياتكم مليانة إبداع", colors: ["#061c50", "#0c5b9b", "#dceeff"] },
-  "valentines": { name: "عيد الحب", symbol: "♥", title: "خلي هديتك تحكي اللي جواك", subtitle: "اختار هدية مختلفة للي بتحبهم من خشابيتا", colors: ["#5c1534", "#c02d67", "#ffe0ed"] },
-  "mothers-day": { name: "عيد الأم", symbol: "❀", title: "كل سنة وكل أم بخير", subtitle: "هدية من القلب.. بتفاصيل معمولة بحب", colors: ["#65365e", "#b36d9b", "#f8e4f1"] },
-  "ramadan": { name: "رمضان", symbol: "☾", title: "رمضان كريم من خشابيتا", subtitle: "أيام مباركة ولمّة حلوة وذكريات أجمل", colors: ["#071d3d", "#087b83", "#d8f3ec"] },
-  "eid-fitr": { name: "عيد الفطر", symbol: "✧", title: "عيد فطر مبارك", subtitle: "كل سنة وأنتم طيبين.. وعيدكم فرحة", colors: ["#073d63", "#159c9a", "#e0f8ee"] },
-  "eid-adha": { name: "عيد الأضحى", symbol: "✧", title: "عيد أضحى مبارك", subtitle: "أعاده الله عليكم بالخير واليُمن والبركات", colors: ["#123e42", "#258276", "#e2f3e9"] }
+  "christmas": { name: "الكريسماس", symbol: "❄", eyebrow: "خشابيتا دخلت مود الشتاء", title: "الكريسماس نوّر ورشتنا!", subtitle: "سانتا والهدايا والبهجة.. مستنيينكم تحت التلج", colors: ["#082844", "#167c72", "#dff5ff"] },
+  "new-year": { name: "رأس السنة", symbol: "❄", eyebrow: "بداية جديدة من قلب خشابيتا", title: "سنة جديدة.. وحكايات نجاح أكتر!", subtitle: "من خشابيتا ليكم: سنة مليانة إبداع وفرحة", colors: ["#061c50", "#0c5b9b", "#dceeff"] },
+  "valentines": { name: "عيد الحب", symbol: "♥", eyebrow: "كل هدية وراها حكاية", title: "خلّي الحب يتشاف في هدية!", subtitle: "تفاصيل صغيرة.. بتقول كلام كبير للي بتحبهم", colors: ["#5c1534", "#c02d67", "#ffe0ed"] },
+  "mothers-day": { name: "عيد الأم", symbol: "❀", eyebrow: "لأغلى قلب في الدنيا", title: "أمك تستاهل هدية متتنسيش!", subtitle: "اختارلها حاجة معمولة بحب وتفضل ذكرى حلوة", colors: ["#65365e", "#b36d9b", "#f8e4f1"] },
+  "ramadan": { name: "رمضان", symbol: "☾", eyebrow: "ليالي خشابيتا منوّرة بيكم", title: "رمضان جانا.. والفرحة لمّتـنا!", subtitle: "فوانيس ومدفع ولمة حلوة.. كل سنة وأنتم طيبين", colors: ["#071d3d", "#087b83", "#d8f3ec"] },
+  "eid-fitr": { name: "عيد الفطر", symbol: "✧", eyebrow: "العيد أحلى مع خشابيتا", title: "جهّزوا فرحة العيد!", subtitle: "هدايا تفرّح حبايبكم وتخلّي للعيد حكاية", colors: ["#073d63", "#159c9a", "#e0f8ee"] },
+  "eid-adha": { name: "عيد الأضحى", symbol: "۞", eyebrow: "فرحة العيد بتجمعنا", title: "عيدكم فرحة ولمة وخير!", subtitle: "اختاروا هدايا العيد من خشابيتا", colors: ["#123e42", "#258276", "#e2f3e9"] }
 };
 let seasonMode = "auto";
 let seasonPreviewMode = null;
@@ -179,7 +179,7 @@ function buildSeasonBannerOrnaments(seasonKey) {
 function buildSeasonFallingSymbols(seasonKey) {
   const symbolsBySeason = {
     christmas: ["❄", "❅", "✧"],
-    "new-year": ["✦", "✧", "·", "✺"],
+    "new-year": ["❄", "❅", "❆", "·"],
     ramadan: ["✦", "✧", "☾", "·"],
     "eid-fitr": ["✧", "✦", "◇", "·"],
     "eid-adha": ["۞", "✧", "✦", "◇"],
@@ -199,26 +199,156 @@ function buildSeasonFallingSymbols(seasonKey) {
   }).join("");
 }
 
+function buildSantaSocialSVG() {
+  return `<svg viewBox="0 0 150 170" role="presentation">
+    <defs>
+      <linearGradient id="santa-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6868"/><stop offset="1" stop-color="#b90f35"/></linearGradient>
+      <linearGradient id="santa-skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd2a7"/><stop offset="1" stop-color="#e99a68"/></linearGradient>
+    </defs>
+    <ellipse cx="76" cy="158" rx="54" ry="8" fill="#7aaec7" opacity=".25"/>
+    <path d="M30 150Q35 93 76 91Q119 93 125 150Z" fill="url(#santa-red)" stroke="#fff" stroke-width="3"/>
+    <path d="M57 104l19 21 19-21" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+    <path d="M68 123h18l-2 18H70Z" fill="#f5c84a" stroke="#fff1b2" stroke-width="2"/>
+    <rect x="26" y="143" width="99" height="13" rx="6" fill="#fff"/>
+    <path d="M43 42Q40 12 81 10Q121 10 116 50L109 79Q104 104 77 105Q48 101 42 76Z" fill="url(#santa-skin)"/>
+    <path d="M42 52Q36 22 66 15Q100 -3 118 33L113 52Q98 39 83 39Q61 38 42 52Z" fill="url(#santa-red)" stroke="#fff" stroke-width="2"/>
+    <path d="M39 48Q77 65 120 46Q130 57 116 70Q74 86 42 67Q30 60 39 48Z" fill="#fff"/>
+    <circle cx="118" cy="22" r="11" fill="#fff" stroke="#eaf6ff" stroke-width="3"/>
+    <path d="M43 70Q48 55 61 65Q77 73 89 64Q107 56 116 70Q118 104 79 111Q45 104 43 70Z" fill="#fff"/>
+    <ellipse cx="63" cy="57" rx="5" ry="7" fill="#263b54"/><ellipse cx="94" cy="57" rx="5" ry="7" fill="#263b54"/>
+    <circle cx="64" cy="55" r="1.8" fill="#fff"/><circle cx="95" cy="55" r="1.8" fill="#fff"/>
+    <ellipse cx="78" cy="69" rx="10" ry="8" fill="#e76a59"/>
+    <path d="M68 84Q79 91 91 83" fill="none" stroke="#c75c55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M28 115Q8 116 13 136Q20 151 38 141M119 116Q142 113 139 134Q133 151 119 141" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+    <path d="M25 136l12-7m87 7-12-7" stroke="#ffd27b" stroke-width="4" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function buildChristmasTreeSocialSVG() {
+  return `<svg viewBox="0 0 140 170" role="presentation">
+    <ellipse cx="72" cy="159" rx="53" ry="8" fill="#7aaec7" opacity=".25"/>
+    <path d="M71 9l9 16-6 0 19 26-10-1 24 30-17-4 27 33H24l27-33-17 4 24-30-10 1 19-26-6 0Z" fill="#087e55" stroke="#b8f5d2" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70 25l-6 15 13 0-14 17 17-1-20 23 20-3-24 27h32L73 76l19 3-18-23 16 1-15-18h7Z" fill="#2fc27d" opacity=".75"/>
+    <rect x="62" y="128" width="20" height="27" rx="3" fill="#85502e"/>
+    <path d="M72 0l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffd65b" stroke="#fff3ae" stroke-width="2"/>
+    <g stroke="#fff5d3" stroke-width="2"><path d="M47 55q7-7 14 0M91 77q7-7 14 0M43 105q7-7 14 0"/></g>
+    <g><circle cx="54" cy="68" r="6" fill="#ff5268"/><circle cx="88" cy="56" r="6" fill="#57baff"/><circle cx="72" cy="92" r="7" fill="#ffd35b"/><circle cx="98" cy="111" r="6" fill="#ff6688"/><circle cx="48" cy="119" r="5" fill="#4dc8ff"/></g>
+    <path d="M18 143h36l-18 17H18Zm75 0h34l-17 17H93Z" fill="#e33c55"/><path d="M18 143h36l-18 17H18Zm75 0h34l-17 17H93Z" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M36 143v17m79-17v17" stroke="#ffe17a" stroke-width="4"/>
+  </svg>`;
+}
+
+function buildRamadanPuppetSVG(kind = "boy") {
+  const girl = kind === "girl";
+  const shirt = girl ? "#e64f9b" : "#1495ba";
+  const hair = girl ? "#47316e" : "#57351f";
+  const accessory = girl ? "#ffd166" : "#ffcc55";
+  return `<svg viewBox="0 0 130 160" role="presentation">
+    <ellipse cx="65" cy="151" rx="46" ry="7" fill="#557d86" opacity=".22"/>
+    <path d="M32 144Q28 111 65 106Q102 111 98 144Z" fill="${shirt}" stroke="#fff" stroke-width="2"/>
+    <path d="M47 111l18 24 18-24" fill="none" stroke="#fff8df" stroke-width="5" stroke-linecap="round"/>
+    <path d="M43 142h44" stroke="${accessory}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M41 35Q38 12 65 13Q97 12 94 47L91 80Q87 103 65 104Q43 101 39 78Z" fill="#b96f45" stroke="#633e39" stroke-width="2"/>
+    <path d="M39 44Q25 10 62 9Q99 2 96 48Q84 30 67 34Q50 30 39 44Z" fill="${hair}"/>
+    ${girl ? '<path d="M39 37Q17 43 29 90Q31 102 42 93L43 55m47-16q25 12 14 52-4 10-15 2l4-42" fill="#47316e" stroke="#d59bd0" stroke-width="2"/><path d="M85 20l10 10-10 10-10-10Z" fill="#ff7bab" stroke="#fff" stroke-width="2"/>' : '<path d="M43 31l-9-16 22 9 9-15 9 15 19-9-8 20" fill="#57351f" stroke="#d8a16c" stroke-width="2" stroke-linejoin="round"/>'}
+    <ellipse cx="52" cy="57" rx="6" ry="8" fill="#fff"/><ellipse cx="78" cy="57" rx="6" ry="8" fill="#fff"/>
+    <circle cx="54" cy="58" r="3" fill="#25334a"/><circle cx="80" cy="58" r="3" fill="#25334a"/>
+    <path d="M47 48q6-5 12 0m14 0q6-5 12 0" fill="none" stroke="#513a38" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="65" cy="71" rx="7" ry="5" fill="#d9845f"/>
+    <path d="M55 83Q65 93 76 82" fill="none" stroke="#733b37" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="43" cy="72" r="5" fill="#e88b7d" opacity=".6"/><circle cx="87" cy="72" r="5" fill="#e88b7d" opacity=".6"/>
+    <path d="M30 119l-12 20m82-20 13 20" stroke="#b96f45" stroke-width="9" stroke-linecap="round"/>
+    <path d="M48 145h-9m51 0h-9" stroke="#29354a" stroke-width="8" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function buildRamadanMosqueSocialSVG() {
+  return `<svg viewBox="0 0 120 100" role="presentation">
+    <path d="M12 90V45q48-38 96 0v45Z" fill="#0b7487" stroke="#e1ffff" stroke-width="3"/>
+    <path d="M35 91V57q25-22 50 0v34Z" fill="#28b6ae" stroke="#f3ffff" stroke-width="2"/>
+    <path d="M53 91V69a7 7 0 0 1 14 0v22" fill="#075168"/>
+    <path d="M58 47q2-15 2-25h-8l7-17 7 17h-8q2 10 3 25" fill="#138797" stroke="#d9ffff" stroke-width="2"/>
+    <path d="M16 47V18h7V8h8v10h7v29M82 47V18h7V8h8v10h7v29" fill="#0a6177" stroke="#d9ffff" stroke-width="2"/>
+    <path d="M60 1a8 8 0 1 0 10 10A9 9 0 0 1 60 1Z" fill="#ffe18a"/>
+    <circle cx="25" cy="62" r="3" fill="#ffe18a"/><circle cx="95" cy="62" r="3" fill="#ffe18a"/>
+  </svg>`;
+}
+
+function buildRamadanCannonSVG() {
+  return `<svg viewBox="0 0 130 78" role="presentation">
+    <path d="M20 31l84-20 8 19-80 30Z" fill="#286b87" stroke="#d5f5ff" stroke-width="3"/>
+    <path d="M25 29l79-19 5 11-80 20Z" fill="#5dd0de" opacity=".9"/>
+    <circle cx="45" cy="58" r="16" fill="#263f55" stroke="#e4f8ff" stroke-width="4"/>
+    <circle cx="45" cy="58" r="5" fill="#a9d9e9"/>
+    <circle cx="91" cy="47" r="13" fill="#263f55" stroke="#e4f8ff" stroke-width="4"/>
+    <circle cx="91" cy="47" r="4" fill="#a9d9e9"/>
+    <path d="M105 11q15-16 22-1q-11 0-12 13" fill="none" stroke="#b8e8f4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M116 2l5-1m-4 8 8-2" stroke="#ffd774" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function buildSeasonSocialScene(seasonKey) {
+  let leftArt = "", rightArt = "", extra = "";
+
+  if (seasonKey === "christmas") {
+    leftArt = buildSantaSocialSVG();
+    rightArt = buildChristmasTreeSocialSVG();
+    extra = '<span class="social-scene-caption">Ho Ho Ho!</span>';
+  } else if (seasonKey === "new-year") {
+    leftArt = buildChristmasTreeSocialSVG();
+    rightArt = buildSantaSocialSVG();
+    extra = '<span class="social-scene-caption">❄ 2027 ❄</span>';
+  } else if (seasonKey === "ramadan") {
+    leftArt = buildRamadanPuppetSVG("boy") + `<span class="scene-mini mosque-mini">${buildRamadanMosqueSocialSVG()}</span>`;
+    rightArt = buildRamadanPuppetSVG("girl") + `<span class="scene-mini cannon-mini">${buildRamadanCannonSVG()}</span>`;
+    extra = '<span class="social-scene-caption">رمضان كريم</span>';
+  } else if (seasonKey === "eid-fitr") {
+    leftArt = buildRamadanMosqueSocialSVG();
+    rightArt = buildRamadanPuppetSVG("girl");
+    extra = '<span class="social-scene-caption">فرحة العيد</span>';
+  } else if (seasonKey === "eid-adha") {
+    leftArt = buildRamadanMosqueSocialSVG();
+    rightArt = '<span class="season-social-sheep">🐑</span>';
+    extra = '<span class="social-scene-caption">عيد مبارك</span>';
+  } else if (seasonKey === "valentines") {
+    leftArt = '<span class="season-social-bouquet">💐</span>';
+    rightArt = '<span class="season-social-heart">💝</span>';
+    extra = '<span class="social-scene-caption">حب وفرحة</span>';
+  } else if (seasonKey === "mothers-day") {
+    leftArt = '<span class="season-social-bouquet">💐</span>';
+    rightArt = '<span class="season-social-gift">🎁</span>';
+    extra = '<span class="social-scene-caption">كل سنة وهي طيبة</span>';
+  }
+
+  return `<div class="season-social-side season-social-left">${leftArt}</div>
+    <div class="season-social-side season-social-right">${rightArt}</div>
+    ${extra}`;
+}
+
 function renderSeasonDecorations(seasonKey) {
   const bannerLayer = $("seasonBannerDecor");
   const fallingLayer = $("seasonFallEffects");
-  if (!bannerLayer || !fallingLayer) return;
+  const socialLayer = $("seasonSocialScene");
+  if (!bannerLayer || !fallingLayer || !socialLayer) return;
 
   if (!seasonKey) {
     bannerLayer.className = "season-banner-decor hidden";
     fallingLayer.className = "season-fall-effects hidden";
+    socialLayer.className = "season-social-scene hidden";
     bannerLayer.innerHTML = "";
     fallingLayer.innerHTML = "";
+    socialLayer.innerHTML = "";
     return;
   }
 
-  // الزينة الثابتة تظل محصورة داخل النصف السفلي من صورة البنر.
   bannerLayer.className = `season-banner-decor season-banner-decor-${seasonKey}`;
   bannerLayer.innerHTML = buildSeasonBannerOrnaments(seasonKey);
 
-  // رموز الموسم المتساقطة تتحرك فوق واجهة الموقع بالكامل.
   fallingLayer.className = `season-fall-effects season-fall-effects-${seasonKey}`;
   fallingLayer.innerHTML = buildSeasonFallingSymbols(seasonKey);
+
+  socialLayer.className = `season-social-scene season-social-scene-${seasonKey}`;
+  socialLayer.innerHTML = buildSeasonSocialScene(seasonKey);
 }
 
 function applySeasonTheme(mode, isPreview = false) {
@@ -235,9 +365,16 @@ function applySeasonTheme(mode, isPreview = false) {
   if (banner) {
     banner.classList.toggle("hidden", !season);
     banner.innerHTML = season ? `
-      <span class="season-banner-symbol" aria-hidden="true">${season.symbol}</span>
-      <span class="season-banner-copy"><strong>${season.title}</strong><small>${season.subtitle}</small></span>
-      <span class="season-banner-tag">${season.name}</span>
+      <div class="season-banner-inner">
+        <span class="season-banner-symbol" aria-hidden="true">${season.symbol}</span>
+        <div class="season-banner-copy">
+          <span class="season-banner-eyebrow">${season.eyebrow || "خشابيتا بتحتفل معاكم"}</span>
+          <strong>${season.title}</strong>
+          <span class="season-banner-subtitle">${season.subtitle}</span>
+          <span class="season-banner-rule" aria-hidden="true"></span>
+        </div>
+        <span class="season-banner-tag">${season.name}</span>
+      </div>
     ` : "";
   }
 
