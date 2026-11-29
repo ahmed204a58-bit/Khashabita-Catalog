@@ -2673,6 +2673,183 @@ html[data-season="mothers-day"] .offers-action{
  html[data-season="mothers-day"] .season-social-side{animation:none!important}
 }
 
+
+/* === Final all-season mobile alignment, readable greetings and animated banners === */
+
+/* Keep visitor count in the SAME row as the social links and theme button. */
+html[data-season]:not([data-season="none"]) .social-strip{
+ display:flex!important;
+ flex-flow:row nowrap!important;
+ align-items:center!important;
+ align-content:center!important;
+ justify-content:center!important;
+ gap:clamp(4px,1.15vw,8px)!important;
+ min-width:0!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>a{
+ flex:0 0 36px!important;
+ width:36px!important;height:36px!important;min-width:36px!important;
+ margin:0!important;padding:0!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>button.theme-toggle{
+ flex:0 0 36px!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ margin:0!important;padding:0!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter{
+ position:relative!important;
+ inset:auto!important;
+ top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ transform:none!important;
+ flex:0 1 128px!important;
+ width:128px!important;min-width:112px!important;max-width:128px!important;
+ min-height:36px!important;height:36px!important;
+ margin:0!important;padding:4px 7px!important;
+ gap:5px!important;border-radius:22px!important;
+ box-sizing:border-box!important;white-space:nowrap!important;
+}
+html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter .visitor-icon{font-size:17px!important}
+html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter .visitor-label{font-size:9px!important;white-space:nowrap!important}
+html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter strong{font-size:14px!important}
+
+/* Very narrow phones: compact but keep all five controls on one line. */
+@media(max-width:380px){
+ html[data-season]:not([data-season="none"]) .social-strip{gap:3px!important;padding-left:4px!important;padding-right:4px!important}
+ html[data-season]:not([data-season="none"]) .social-strip>a,
+ html[data-season]:not([data-season="none"]) .social-strip>button.theme-toggle{
+  flex-basis:32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+ }
+ html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter{
+  flex-basis:110px!important;width:110px!important;min-width:106px!important;max-width:110px!important;
+  height:32px!important;min-height:32px!important;padding:3px 5px!important;gap:4px!important;
+ }
+ html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter .visitor-label{font-size:8px!important}
+ html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter strong{font-size:12px!important}
+ html[data-season]:not([data-season="none"]) .social-strip>.visitor-counter .visitor-icon{font-size:15px!important}
+}
+
+/* Make the Home button a solid, high-contrast control above seasonal overlays. */
+html[data-season]:not([data-season="none"]) #homeButton{
+ position:relative!important;z-index:12!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ background:linear-gradient(145deg,var(--season-primary),var(--season-secondary))!important;
+ border:2px solid #fff!important;border-radius:12px!important;
+ box-shadow:0 5px 0 var(--season-depth,#06315b),0 9px 18px #001a3d55,inset 0 1px 0 #ffffffb8!important;
+ text-shadow:0 1px 3px #001b3b!important;
+}
+
+/* Give every seasonal greeting a dark glass plate so the title is readable over artwork. */
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-inner{
+ position:relative!important;isolation:isolate!important;
+}
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-copy{
+ position:relative!important;z-index:3!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:min(94%,760px)!important;max-width:760px!important;
+ margin:0 auto!important;
+ padding:clamp(10px,2.8vw,18px) clamp(12px,3.5vw,24px)!important;
+ border:1px solid #ffffffb8!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#031d36ed 0%,#07385be8 58%,#052b49ec 100%)!important;
+ box-shadow:0 8px 22px #00162e70,inset 0 1px 0 #ffffffa8,inset 0 -3px 8px #00152a66!important;
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-copy strong{
+ position:relative!important;z-index:2!important;
+ display:block!important;max-width:100%!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font-size:clamp(22px,5.8vw,38px)!important;
+ font-weight:1000!important;line-height:1.3!important;
+ letter-spacing:0!important;text-align:center!important;
+ text-shadow:0 2px 0 #00162e,0 4px 0 #062d4e,0 7px 15px #000d20!important;
+}
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-eyebrow{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 2px 4px #00152a!important;
+}
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-subtitle{
+ display:block!important;max-width:100%!important;margin-top:5px!important;
+ color:#f4fbff!important;-webkit-text-fill-color:#f4fbff!important;
+ font-size:clamp(11px,2.8vw,15px)!important;font-weight:800!important;
+ line-height:1.75!important;text-align:center!important;
+ text-shadow:0 2px 5px #00152a!important;
+}
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-rule{
+ display:block!important;max-width:230px!important;width:65%!important;
+ margin:8px auto 0!important;height:3px!important;border-radius:50%!important;
+ background:linear-gradient(90deg,transparent,#fff,#bdeaff,transparent)!important;
+ box-shadow:0 0 12px #fff9!important;
+}
+
+/* A soft moving light sweep on every seasonal banner, with a gentle glow in the artwork. */
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-inner::before{
+ content:"";position:absolute;z-index:1;top:-35%;bottom:-35%;left:-48%;width:34%;
+ display:block;pointer-events:none;
+ background:linear-gradient(105deg,transparent 0%,#ffffff08 28%,#ffffff50 48%,#bfeaff38 56%,transparent 78%);
+ transform:skewX(-18deg);
+ animation:season-banner-sheen 6.8s ease-in-out infinite;
+}
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-symbol,
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-tag{
+ position:relative!important;z-index:3!important;
+}
+html[data-season]:not([data-season="none"]) .season-banner .season-banner-art{
+ animation:season-banner-art-glow 7s ease-in-out infinite alternate;
+ transform-origin:center center;
+}
+@keyframes season-banner-sheen{
+ 0%,15%{left:-48%;opacity:0}
+ 28%{opacity:.85}
+ 55%{left:112%;opacity:.65}
+ 70%,100%{left:112%;opacity:0}
+}
+@keyframes season-banner-art-glow{
+ from{filter:brightness(.97) saturate(1)}
+ to{filter:brightness(1.09) saturate(1.08)}
+}
+
+/* Restore the offers explanation on all holidays; winter CSS previously hid it. */
+html[data-season]:not([data-season="none"]) #offersSection .offers-copy{
+ position:relative!important;z-index:3!important;
+}
+html[data-season]:not([data-season="none"]) #offersSection .offers-copy p{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ max-width:620px!important;margin:7px auto 0!important;padding:8px 12px!important;
+ border:1px solid #ffffff55!important;border-radius:12px!important;
+ background:#001a3480!important;color:#f5fbff!important;
+ font-size:clamp(11px,2.8vw,14px)!important;font-weight:700!important;
+ line-height:1.8!important;text-align:center!important;
+ text-shadow:0 1px 3px #00152a!important;
+}
+html[data-season]:not([data-season="none"]) #offersSection .offers-copy h2{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:0 2px 0 #001b39,0 4px 12px #00162c!important;
+}
+html[data-season="christmas"] #offersSection .offers-copy p,
+html[data-season="new-year"] #offersSection .offers-copy p{
+ color:#f4fbff!important;background:#031d3bbd!important;
+}
+html[data-season="christmas"] .offers-banner,
+html[data-season="new-year"] .offers-banner{min-height:164px!important}
+html[data-season="christmas"] .offers-copy,
+html[data-season="new-year"] .offers-copy{padding:4px 56px!important}
+@media(max-width:600px){
+ html[data-season="christmas"] .offers-banner,
+ html[data-season="new-year"] .offers-banner{min-height:154px!important}
+ html[data-season="christmas"] .offers-copy,
+ html[data-season="new-year"] .offers-copy{padding:3px 47px!important}
+ html[data-season="christmas"] #offersSection .offers-copy p,
+ html[data-season="new-year"] #offersSection .offers-copy p{font-size:10px!important;padding:6px 8px!important;line-height:1.65!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-season]:not([data-season="none"]) .season-banner .season-banner-inner::before,
+ html[data-season]:not([data-season="none"]) .season-banner .season-banner-art{
+  animation:none!important;
+ }
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -2737,7 +2914,7 @@ html[data-season="mothers-day"] .offers-action{
   <div class="offers-copy">
    <span class="offers-kicker">عروض خشابيتا</span>
    <h2>وفر واستمتع بعروض خشابيتا</h2>
-   <p>اختار من عروضنا الخاصة واستمتع بسعر مميز على منتجات خشابيتا.</p>
+   <p>اكتشف عروض خشابيتا على منتجات مختارة واستمتع بأسعار مميزة. المنتجات المتاحة ضمن العروض هتظهر لك عند فتح منتجات العرض.</p>
    <button type="button" class="offers-action" id="offersToggle" aria-expanded="false" aria-controls="offerProducts" onclick='const banner=this.closest(".offers-banner");const expanded=banner.classList.toggle("is-expanded");this.setAttribute("aria-expanded",String(expanded));this.textContent=expanded?"إخفاء منتجات العرض ↑":"تصفح منتجات العرض ↓";if(expanded)document.getElementById("offerProducts").scrollIntoView({behavior:"smooth",block:"nearest"});'>تصفح منتجات العرض ↓</button>
   </div>
   <div id="offerProducts" class="offers-products" aria-live="polite">
@@ -2856,7 +3033,7 @@ html[data-season="mothers-day"] .offers-action{
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("./app.js?v=seasons26").then(() => {
+ import("./app.js?v=seasons27").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
