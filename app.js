@@ -914,10 +914,10 @@ function renderSiteRgbClock() {
           <circle cx="91" cy="17" r="2.8"/><circle cx="91" cy="43" r="2.8"/>
         </g>
       </g>
-      <g transform="translate(620 76) scale(.92)" fill="#ff9a16" stroke="#ff9a16" stroke-linejoin="round">
+      <g transform="translate(535 76) scale(.92)" fill="#ff9a16" stroke="#ff9a16" stroke-linejoin="round">
         ${secondsDigits}
       </g>
-      <text x="710" y="112" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
+      <text x="625" y="112" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
       <text id="siteRgbClockDate" x="420" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
     </svg>`;
   target.dataset.ready = "true";
