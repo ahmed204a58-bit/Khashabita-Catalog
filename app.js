@@ -171,7 +171,7 @@ function buildSeasonBannerOrnaments(seasonKey) {
     return `${pine}${lights}${buildChristmasHeroGarlandSVG()}<div class="season-banner-ornaments">❄ ✦ ❄ ✧ ❄</div>`;
   }
   if (seasonKey === "new-year") {
-    return `${lights}<div class="season-banner-ornaments">❄ ❅ ❄ ❅ ❄ ❅</div>`;
+    return `${pine}${lights}${buildChristmasHeroGarlandSVG()}<div class="season-banner-ornaments">❄ ❅ ❄ ❅ ❄ ❅</div>`;
   }
   if (seasonKey === "ramadan") {
     return `${lights}${buildSeasonBranches()}${buildHangingLanterns("ramadan-lanterns")}<div class="season-crescent">☾</div><div class="season-star-field">✦　✧　·　✦　·　✧　✦</div>`;
