@@ -110,7 +110,8 @@ function buildSeasonSnow() {
 function buildSeasonLights() {
   return Array.from({ length: 17 }, (_, index) => {
     const top = index % 2 ? "40px" : "29px";
-    return `<i style="--light-index:${index};--light-top:${top};--light-delay:${(index % 7) * -0.35}s"></i>`;
+    const left = (index * 100 / 18).toFixed(1) + "%";
+    return `<i style="--light-x:${left};--light-top:${top};--light-delay:${(index % 7) * -0.35}s"></i>`;
   }).join("");
 }
 
