@@ -3669,22 +3669,22 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
 
 
 
-/* Tight clock layout: no dead space between minutes and seconds; centered. */
+/* Reference-proportioned compact clock centered between the seasonal characters. */
 .site-rgb-clock{
- left:50%!important;transform:translateX(-50%)!important;
- width:clamp(210px,54vw,430px)!important;
- max-width:calc(100% - 116px)!important;
+ left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ width:clamp(190px,43vw,330px)!important;
+ max-width:calc(100% - 150px)!important;
+ margin:0!important;
 }
 .site-rgb-clock-screen{min-height:0!important;height:auto!important}
-.site-rgb-clock-svg{width:100%!important;height:auto!important;max-height:none!important}
+.site-rgb-clock-svg{display:block!important;width:100%!important;height:auto!important;max-height:none!important}
 @media(max-width:600px){
  .site-rgb-clock{
-  left:50%!important;transform:translateX(-50%)!important;
-  width:clamp(205px,56vw,320px)!important;
-  max-width:calc(100% - 110px)!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:clamp(185px,48vw,255px)!important;
+  max-width:calc(100% - 136px)!important;
  }
 }
-
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3872,7 +3872,7 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=centered-tight-clock-viewbox-4").then(() => {
+ import("././app.js?v=reference-proportion-compact-center-5").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
