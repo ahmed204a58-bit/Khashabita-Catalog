@@ -3668,6 +3668,23 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.site-clock-glass-wave{animation:none!important}}
 
 
+
+/* Tight clock layout: no dead space between minutes and seconds; centered. */
+.site-rgb-clock{
+ left:50%!important;transform:translateX(-50%)!important;
+ width:clamp(210px,54vw,430px)!important;
+ max-width:calc(100% - 116px)!important;
+}
+.site-rgb-clock-screen{min-height:0!important;height:auto!important}
+.site-rgb-clock-svg{width:100%!important;height:auto!important;max-height:none!important}
+@media(max-width:600px){
+ .site-rgb-clock{
+  left:50%!important;transform:translateX(-50%)!important;
+  width:clamp(205px,56vw,320px)!important;
+  max-width:calc(100% - 110px)!important;
+ }
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3855,7 +3872,7 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=compact-clock-tight-gap-3").then(() => {
+ import("././app.js?v=centered-tight-clock-viewbox-4").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
