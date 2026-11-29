@@ -217,90 +217,165 @@ function buildSnowmanSocialSVG() {
 }
 
 function buildSantaSocialSVG() {
-  return `<svg viewBox="0 0 150 170" role="presentation">
+  return `<svg viewBox="0 0 180 190" role="presentation" aria-hidden="true">
     <defs>
-      <linearGradient id="santa-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6868"/><stop offset="1" stop-color="#b90f35"/></linearGradient>
-      <linearGradient id="santa-skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd2a7"/><stop offset="1" stop-color="#e99a68"/></linearGradient>
+      <linearGradient id="santa-coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6468"/><stop offset=".55" stop-color="#df1838"/><stop offset="1" stop-color="#8c102e"/></linearGradient>
+      <linearGradient id="santa-skin" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#ffe1bd"/><stop offset="1" stop-color="#e99a70"/></linearGradient>
+      <linearGradient id="santa-fur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe8f5"/></linearGradient>
+      <linearGradient id="santa-belt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62462d"/><stop offset="1" stop-color="#2d2630"/></linearGradient>
+      <filter id="santa-shadow" x="-30%" y="-20%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
     </defs>
-    <ellipse cx="76" cy="158" rx="54" ry="8" fill="#7aaec7" opacity=".25"/>
-    <path d="M30 150Q35 93 76 91Q119 93 125 150Z" fill="url(#santa-red)" stroke="#fff" stroke-width="3"/>
-    <path d="M57 104l19 21 19-21" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-    <path d="M68 123h18l-2 18H70Z" fill="#f5c84a" stroke="#fff1b2" stroke-width="2"/>
-    <rect x="26" y="143" width="99" height="13" rx="6" fill="#fff"/>
-    <path d="M43 42Q40 12 81 10Q121 10 116 50L109 79Q104 104 77 105Q48 101 42 76Z" fill="url(#santa-skin)"/>
-    <path d="M42 52Q36 22 66 15Q100 -3 118 33L113 52Q98 39 83 39Q61 38 42 52Z" fill="url(#santa-red)" stroke="#fff" stroke-width="2"/>
-    <path d="M39 48Q77 65 120 46Q130 57 116 70Q74 86 42 67Q30 60 39 48Z" fill="#fff"/>
-    <circle cx="118" cy="22" r="11" fill="#fff" stroke="#eaf6ff" stroke-width="3"/>
-    <path d="M43 70Q48 55 61 65Q77 73 89 64Q107 56 116 70Q118 104 79 111Q45 104 43 70Z" fill="#fff"/>
-    <ellipse cx="63" cy="57" rx="5" ry="7" fill="#263b54"/><ellipse cx="94" cy="57" rx="5" ry="7" fill="#263b54"/>
-    <circle cx="64" cy="55" r="1.8" fill="#fff"/><circle cx="95" cy="55" r="1.8" fill="#fff"/>
-    <ellipse cx="78" cy="69" rx="10" ry="8" fill="#e76a59"/>
-    <path d="M68 84Q79 91 91 83" fill="none" stroke="#c75c55" stroke-width="3" stroke-linecap="round"/>
-    <path d="M28 115Q8 116 13 136Q20 151 38 141M119 116Q142 113 139 134Q133 151 119 141" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
-    <path d="M25 136l12-7m87 7-12-7" stroke="#ffd27b" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="91" cy="180" rx="64" ry="8" fill="#123b62" opacity=".2" filter="url(#santa-shadow)"/>
+    <path d="M28 178Q26 118 88 111Q148 118 153 178Z" fill="url(#santa-coat)" stroke="#9b1836" stroke-width="3"/>
+    <path d="M57 119l31 35 31-35" fill="none" stroke="url(#santa-fur)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M77 145h26l-3 24H80Z" fill="#e9ac38" stroke="#fff0af" stroke-width="3"/>
+    <path d="M83 149h14v14H83Z" fill="#3f4851"/>
+    <path d="M29 164Q88 177 151 163" fill="none" stroke="url(#santa-belt)" stroke-width="15"/>
+    <path d="M79 157h23v15H79Z" rx="3" fill="#f6c14f" stroke="#fff0b7" stroke-width="2"/>
+    <path d="M44 173l-13 9m111-9 13 9" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M55 30Q57 7 91 8Q128 8 132 38L127 86Q121 117 91 119Q59 116 52 85Z" fill="url(#santa-skin)" stroke="#bf7958" stroke-width="2"/>
+    <path d="M48 43Q35 9 75 6Q111-7 135 21L130 51Q111 37 92 39Q70 37 48 52Z" fill="url(#santa-coat)" stroke="#a91c38" stroke-width="3"/>
+    <path d="M46 43Q90 62 138 42Q149 53 136 69Q95 87 51 68Q36 58 46 43Z" fill="url(#santa-fur)" stroke="#b7d2e2" stroke-width="2"/>
+    <circle cx="136" cy="20" r="13" fill="url(#santa-fur)" stroke="#d7eaf5" stroke-width="2"/>
+    <path d="M56 77Q63 57 76 70Q91 81 105 68Q121 57 132 77Q132 111 93 124Q57 115 56 77Z" fill="url(#santa-fur)" stroke="#d4e6f0" stroke-width="2"/>
+    <path d="M62 78Q78 70 88 82Q99 70 120 78" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+    <path d="M68 57q9-8 18 0m18 0q9-8 18 0" fill="none" stroke="#75452e" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="78" cy="66" rx="8" ry="10" fill="#fff"/><ellipse cx="111" cy="66" rx="8" ry="10" fill="#fff"/>
+    <ellipse cx="80" cy="68" rx="4" ry="6" fill="#273b53"/><ellipse cx="113" cy="68" rx="4" ry="6" fill="#273b53"/>
+    <circle cx="81" cy="65" r="2.2" fill="#fff"/><circle cx="114" cy="65" r="2.2" fill="#fff"/>
+    <ellipse cx="96" cy="81" rx="12" ry="9" fill="#e77764" stroke="#d56c59" stroke-width="2"/>
+    <circle cx="61" cy="83" r="8" fill="#e88b82" opacity=".45"/><circle cx="128" cy="83" r="8" fill="#e88b82" opacity=".45"/>
+    <path d="M85 95q11 12 23 0" fill="none" stroke="#ad4d4a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M34 125Q8 117 9 143Q12 162 37 155L48 139" fill="url(#santa-coat)" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M11 143Q12 131 27 133Q42 137 41 151Q29 165 16 154Z" fill="#fff" stroke="#d6ebf5" stroke-width="2"/>
+    <path d="M142 125Q168 117 171 142Q172 160 148 156L136 139" fill="url(#santa-coat)" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M139 149Q140 134 155 132Q170 133 169 148Q161 164 145 157Z" fill="#fff" stroke="#d6ebf5" stroke-width="2"/>
+    <path d="M29 157l10-6m103 6-10-6" stroke="#f4c54c" stroke-width="3" stroke-linecap="round"/>
   </svg>`;
 }
 
 function buildChristmasTreeSocialSVG() {
-  return `<svg viewBox="0 0 140 170" role="presentation">
-    <ellipse cx="72" cy="159" rx="53" ry="8" fill="#7aaec7" opacity=".25"/>
-    <path d="M71 9l9 16-6 0 19 26-10-1 24 30-17-4 27 33H24l27-33-17 4 24-30-10 1 19-26-6 0Z" fill="#087e55" stroke="#b8f5d2" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M70 25l-6 15 13 0-14 17 17-1-20 23 20-3-24 27h32L73 76l19 3-18-23 16 1-15-18h7Z" fill="#2fc27d" opacity=".75"/>
-    <rect x="62" y="128" width="20" height="27" rx="3" fill="#85502e"/>
-    <path d="M72 0l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffd65b" stroke="#fff3ae" stroke-width="2"/>
-    <g stroke="#fff5d3" stroke-width="2"><path d="M47 55q7-7 14 0M91 77q7-7 14 0M43 105q7-7 14 0"/></g>
-    <g><circle cx="54" cy="68" r="6" fill="#ff5268"/><circle cx="88" cy="56" r="6" fill="#57baff"/><circle cx="72" cy="92" r="7" fill="#ffd35b"/><circle cx="98" cy="111" r="6" fill="#ff6688"/><circle cx="48" cy="119" r="5" fill="#4dc8ff"/></g>
-    <path d="M18 143h36l-18 17H18Zm75 0h34l-17 17H93Z" fill="#e33c55"/><path d="M18 143h36l-18 17H18Zm75 0h34l-17 17H93Z" fill="none" stroke="#fff" stroke-width="2"/>
-    <path d="M36 143v17m79-17v17" stroke="#ffe17a" stroke-width="4"/>
+  return `<svg viewBox="0 0 160 190" role="presentation" aria-hidden="true">
+    <defs>
+      <linearGradient id="tree-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46d68b"/><stop offset=".45" stop-color="#087b54"/><stop offset="1" stop-color="#03442f"/></linearGradient>
+      <linearGradient id="tree-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4a8"/><stop offset=".5" stop-color="#ffbd39"/><stop offset="1" stop-color="#d87913"/></linearGradient>
+      <filter id="tree-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="81" cy="180" rx="57" ry="8" fill="#123b62" opacity=".2"/>
+    <path d="M74 15l8-14 9 14 16 3-12 12 3 16-16-8-15 8 3-16-12-12Z" fill="url(#tree-gold)" stroke="#fff0a4" stroke-width="2" filter="url(#tree-glow)"/>
+    <path d="M80 24L56 62h15L43 94h21l-34 41h100L96 94h21L89 62h15Z" fill="url(#tree-green)" stroke="#a9f3ce" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M77 28L61 60l17-3-27 36 24-5-30 39h62L78 88l22 5-25-36 15 3Z" fill="#56e29b" opacity=".34"/>
+    <path d="M43 91q22 16 40 4t38 5M36 131q25 13 45 1t44 4" fill="none" stroke="#f4faff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M72 136h19v37H72Z" fill="#80502f" stroke="#d49a5c" stroke-width="2"/>
+    <path d="M60 171h44" stroke="#d7a26b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M56 66q17 7 25 2t26 4M46 105q22 9 35 2t35 3" fill="none" stroke="#ffe28a" stroke-width="2.5" stroke-linecap="round"/>
+    <g stroke="#fff3cb" stroke-width="1.4">
+      <circle cx="58" cy="77" r="6" fill="#fa4566"/><circle cx="98" cy="79" r="6" fill="#39baf1"/>
+      <circle cx="79" cy="96" r="7" fill="#ffcf4e"/><circle cx="52" cy="119" r="6" fill="#a56bf1"/>
+      <circle cx="105" cy="119" r="6" fill="#f04f78"/><circle cx="80" cy="128" r="5" fill="#4cc9f0"/>
+    </g>
+    <g fill="#fff8d8" filter="url(#tree-glow)"><circle cx="60" cy="65" r="3"/><circle cx="107" cy="95" r="3"/><circle cx="57" cy="137" r="3"/><circle cx="103" cy="139" r="3"/></g>
+    <path d="M12 169q-2-13 13-13h25l10 12-9 11H25q-13 0-13-10Z" fill="#dc3152" stroke="#fff" stroke-width="2"/>
+    <path d="M19 159l20 0v20H19Z" fill="#f8c44e"/><path d="M28 158q-8-13-15-5 0 9 15 10 15-2 14-11-8-7-14 6Z" fill="#ff7a86" stroke="#fff" stroke-width="2"/>
+    <path d="M109 169q-2-13 13-13h25l10 12-9 11h-26q-13 0-13-10Z" fill="#1b67b2" stroke="#fff" stroke-width="2"/>
+    <path d="M119 159h18v20h-18Z" fill="#f7d45c"/>
+  </svg>`;
+}
+
+function buildSnowmanSocialSVG() {
+  return `<svg viewBox="0 0 160 190" role="presentation" aria-hidden="true">
+    <defs>
+      <radialGradient id="snow-body" cx=".35" cy=".22" r=".8"><stop stop-color="#fff"/><stop offset=".75" stop-color="#e3f5ff"/><stop offset="1" stop-color="#9cc8e5"/></radialGradient>
+      <linearGradient id="snow-scarf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6d70"/><stop offset="1" stop-color="#b4163d"/></linearGradient>
+    </defs>
+    <ellipse cx="80" cy="182" rx="57" ry="7" fill="#123b62" opacity=".2"/>
+    <circle cx="80" cy="128" r="49" fill="url(#snow-body)" stroke="#bde5f7" stroke-width="3"/>
+    <circle cx="80" cy="61" r="36" fill="url(#snow-body)" stroke="#bde5f7" stroke-width="3"/>
+    <path d="M49 39q2-31 32-31 29 0 31 31Z" fill="#142f51" stroke="#d9f3ff" stroke-width="3"/>
+    <path d="M44 38h76q-3 12-11 13H54q-8-3-10-13Z" fill="#d9274e" stroke="#fff" stroke-width="2"/>
+    <rect x="47" y="4" width="66" height="12" rx="5" fill="#143b60"/>
+    <path d="M75 63l31 3-30 10Z" fill="#ee8a32" stroke="#d96a22" stroke-width="2"/>
+    <ellipse cx="67" cy="53" rx="5" ry="7" fill="#1d3b56"/><ellipse cx="94" cy="53" rx="5" ry="7" fill="#1d3b56"/>
+    <circle cx="68" cy="51" r="2" fill="#fff"/><circle cx="95" cy="51" r="2" fill="#fff"/>
+    <path d="M66 83q14 12 28 0" fill="none" stroke="#557d96" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="54" cy="70" r="7" fill="#f28e9b" opacity=".6"/><circle cx="108" cy="70" r="7" fill="#f28e9b" opacity=".6"/>
+    <path d="M43 91q37 18 74 0l-7 18q-31 19-62 0Z" fill="url(#snow-scarf)" stroke="#fff" stroke-width="2"/>
+    <path d="M103 102l20 43-17 9-20-46Z" fill="url(#snow-scarf)" stroke="#fff" stroke-width="2"/>
+    <path d="M108 132l9 4m-5 5 9 4" stroke="#ffc6d0" stroke-width="3"/>
+    <circle cx="80" cy="128" r="5" fill="#1e4566"/><circle cx="80" cy="148" r="5" fill="#1e4566"/>
+    <path d="M35 116 9 99m115 17 27-19" stroke="#85572f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M10 99l-8-13m8 13 13-2m103 2 10-13m-10 13-13-2" stroke="#85572f" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="10" cy="85" r="5" fill="#d7f2ff"/><circle cx="142" cy="84" r="5" fill="#d7f2ff"/>
   </svg>`;
 }
 
 function buildRamadanPuppetSVG(kind = "boy") {
   const girl = kind === "girl";
-  const shirt = girl ? "#e64f9b" : "#1495ba";
-  const hair = girl ? "#47316e" : "#57351f";
-  const accessory = girl ? "#ffd166" : "#ffcc55";
-  return `<svg viewBox="0 0 130 160" role="presentation">
-    <ellipse cx="65" cy="151" rx="46" ry="7" fill="#557d86" opacity=".22"/>
-    <path d="M32 144Q28 111 65 106Q102 111 98 144Z" fill="${shirt}" stroke="#fff" stroke-width="2"/>
-    <path d="M47 111l18 24 18-24" fill="none" stroke="#fff8df" stroke-width="5" stroke-linecap="round"/>
-    <path d="M43 142h44" stroke="${accessory}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M41 35Q38 12 65 13Q97 12 94 47L91 80Q87 103 65 104Q43 101 39 78Z" fill="#b96f45" stroke="#633e39" stroke-width="2"/>
-    <path d="M39 44Q25 10 62 9Q99 2 96 48Q84 30 67 34Q50 30 39 44Z" fill="${hair}"/>
-    ${girl ? '<path d="M39 37Q17 43 29 90Q31 102 42 93L43 55m47-16q25 12 14 52-4 10-15 2l4-42" fill="#47316e" stroke="#d59bd0" stroke-width="2"/><path d="M85 20l10 10-10 10-10-10Z" fill="#ff7bab" stroke="#fff" stroke-width="2"/>' : '<path d="M43 31l-9-16 22 9 9-15 9 15 19-9-8 20" fill="#57351f" stroke="#d8a16c" stroke-width="2" stroke-linejoin="round"/>'}
-    <ellipse cx="52" cy="57" rx="6" ry="8" fill="#fff"/><ellipse cx="78" cy="57" rx="6" ry="8" fill="#fff"/>
-    <circle cx="54" cy="58" r="3" fill="#25334a"/><circle cx="80" cy="58" r="3" fill="#25334a"/>
-    <path d="M47 48q6-5 12 0m14 0q6-5 12 0" fill="none" stroke="#513a38" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="65" cy="71" rx="7" ry="5" fill="#d9845f"/>
-    <path d="M55 83Q65 93 76 82" fill="none" stroke="#733b37" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="43" cy="72" r="5" fill="#e88b7d" opacity=".6"/><circle cx="87" cy="72" r="5" fill="#e88b7d" opacity=".6"/>
-    <path d="M30 119l-12 20m82-20 13 20" stroke="#b96f45" stroke-width="9" stroke-linecap="round"/>
-    <path d="M48 145h-9m51 0h-9" stroke="#29354a" stroke-width="8" stroke-linecap="round"/>
+  const clothes = girl ? "#d74f94" : "#168eaa";
+  const trim = girl ? "#ffd36d" : "#f5bd56";
+  const hair = girl ? "#45336f" : "#563923";
+  return `<svg viewBox="0 0 160 190" role="presentation" aria-hidden="true">
+    <defs>
+      <linearGradient id="puppet-clothes" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${girl ? "#ff89bc" : "#4fcbe0"}"/><stop offset=".55" stop-color="${clothes}"/><stop offset="1" stop-color="${girl ? "#9d246d" : "#07546f"}"/></linearGradient>
+      <radialGradient id="puppet-face" cx=".35" cy=".25" r=".8"><stop stop-color="#ffd8ad"/><stop offset="1" stop-color="#bd704b"/></radialGradient>
+    </defs>
+    <ellipse cx="80" cy="181" rx="54" ry="7" fill="#285b6b" opacity=".22"/>
+    <path d="M33 174Q28 125 80 119Q133 125 127 174Z" fill="url(#puppet-clothes)" stroke="#f8e9ff" stroke-width="3"/>
+    <path d="M52 128l28 31 28-31" fill="none" stroke="#fff1dd" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M49 155q31 13 62 0" fill="none" stroke="${trim}" stroke-width="4" stroke-dasharray="4 4"/>
+    <path d="M65 133v28m30-28v28" stroke="#ffffff65" stroke-width="2"/>
+    <path d="M32 142Q10 147 18 166L35 171m91-29q23 5 16 24l-18 5" fill="none" stroke="#bd704b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M35 169h-9m99 0h-9" stroke="#27344b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M49 43Q46 14 81 14Q118 12 113 53L108 92Q103 117 81 119Q57 115 50 91Z" fill="url(#puppet-face)" stroke="#805041" stroke-width="2.5"/>
+    ${girl
+      ? '<path d="M49 53Q27 28 42 14Q56 2 80 11Q119 0 120 36L114 93Q108 111 99 104L103 55Q81 34 57 54L54 104Q38 112 34 91Z" fill="#46336d" stroke="#9a76a9" stroke-width="3"/><path d="M82 12l9 9-9 9-9-9Z" fill="#ff699c" stroke="#fff0f6" stroke-width="2"/><circle cx="82" cy="22" r="3" fill="#ffe28b"/>'
+      : '<path d="M47 48Q34 17 62 12L57 3l20 10 10-9 2 13q24-7 27 30-20-13-36-10-20-2-38 11Z" fill="#563923" stroke="#9d6943" stroke-width="3"/><path d="M48 26q-10 0-11 17m64-25q15 6 15 21" fill="none" stroke="#d6a271" stroke-width="4" stroke-linecap="round"/>'
+    }
+    <ellipse cx="65" cy="66" rx="10" ry="13" fill="#fff"/><ellipse cx="97" cy="66" rx="10" ry="13" fill="#fff"/>
+    <ellipse cx="67" cy="69" rx="5" ry="7" fill="#4b3027"/><ellipse cx="99" cy="69" rx="5" ry="7" fill="#4b3027"/>
+    <circle cx="68" cy="66" r="2.6" fill="#fff"/><circle cx="100" cy="66" r="2.6" fill="#fff"/>
+    <path d="M54 51q11-8 21 0m11 0q11-8 21 0" fill="none" stroke="#603e36" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="81" cy="83" rx="8" ry="6" fill="#d78361"/>
+    <path d="M69 97q12 12 25 0" fill="none" stroke="#7e3e3d" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="49" cy="86" rx="8" ry="5" fill="#f18d8b" opacity=".55"/><ellipse cx="112" cy="86" rx="8" ry="5" fill="#f18d8b" opacity=".55"/>
+    <path d="M56 113q25 10 50 0" fill="none" stroke="#fff4dd" stroke-width="5"/>
+    <path d="M57 117l-5 9m50-9 5 9" stroke="${trim}" stroke-width="4" stroke-linecap="round"/>
   </svg>`;
 }
 
 function buildRamadanMosqueSocialSVG() {
-  return `<svg viewBox="0 0 120 100" role="presentation">
-    <path d="M12 90V45q48-38 96 0v45Z" fill="#0b7487" stroke="#e1ffff" stroke-width="3"/>
-    <path d="M35 91V57q25-22 50 0v34Z" fill="#28b6ae" stroke="#f3ffff" stroke-width="2"/>
-    <path d="M53 91V69a7 7 0 0 1 14 0v22" fill="#075168"/>
-    <path d="M58 47q2-15 2-25h-8l7-17 7 17h-8q2 10 3 25" fill="#138797" stroke="#d9ffff" stroke-width="2"/>
-    <path d="M16 47V18h7V8h8v10h7v29M82 47V18h7V8h8v10h7v29" fill="#0a6177" stroke="#d9ffff" stroke-width="2"/>
-    <path d="M60 1a8 8 0 1 0 10 10A9 9 0 0 1 60 1Z" fill="#ffe18a"/>
-    <circle cx="25" cy="62" r="3" fill="#ffe18a"/><circle cx="95" cy="62" r="3" fill="#ffe18a"/>
+  return `<svg viewBox="0 0 160 130" role="presentation" aria-hidden="true">
+    <defs>
+      <linearGradient id="mosque-dome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ef5e0"/><stop offset=".45" stop-color="#24b9a7"/><stop offset="1" stop-color="#087178"/></linearGradient>
+      <linearGradient id="mosque-wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#27a9b0"/><stop offset="1" stop-color="#07546e"/></linearGradient>
+    </defs>
+    <ellipse cx="80" cy="123" rx="76" ry="6" fill="#14516b" opacity=".22"/>
+    <path d="M15 116V66h130v50Z" fill="url(#mosque-wall)" stroke="#caffef" stroke-width="3"/>
+    <path d="M41 66Q80 3 119 66Z" fill="url(#mosque-dome)" stroke="#d9fff2" stroke-width="3"/>
+    <path d="M66 65Q80 34 94 65" fill="none" stroke="#eafff6" stroke-width="2" opacity=".65"/>
+    <path d="M8 68V33h9V18h10v15h9v35M124 68V33h9V18h10v15h9v35" fill="#0c7180" stroke="#d9fff2" stroke-width="2.5"/>
+    <path d="M20 18l2-10 3 10m112 0 2-10 3 10" fill="#f6d56f" stroke="#fff0a9" stroke-width="2"/>
+    <path d="M55 116V88a25 25 0 0 1 50 0v28Z" fill="#063f5a" stroke="#bdf7e8" stroke-width="3"/>
+    <path d="M65 116V93a15 15 0 0 1 30 0v23Z" fill="#f3d177" opacity=".9"/>
+    <path d="M72 116V98a8 8 0 0 1 16 0v18Z" fill="#07546b"/>
+    <path d="M80 2a10 10 0 1 0 12 12A12 12 0 0 1 80 2Z" fill="#ffdc7b" stroke="#fff4b9" stroke-width="1.5"/>
+    <g fill="#fff0a5"><circle cx="26" cy="83" r="3"/><circle cx="133" cy="83" r="3"/><circle cx="80" cy="48" r="3"/></g>
+    <path d="M15 72h130M20 108h120" stroke="#b7eee2" stroke-width="1.5" opacity=".65"/>
   </svg>`;
 }
 
 function buildRamadanCannonSVG() {
-  return `<svg viewBox="0 0 130 78" role="presentation">
-    <path d="M20 31l84-20 8 19-80 30Z" fill="#286b87" stroke="#d5f5ff" stroke-width="3"/>
-    <path d="M25 29l79-19 5 11-80 20Z" fill="#5dd0de" opacity=".9"/>
-    <circle cx="45" cy="58" r="16" fill="#263f55" stroke="#e4f8ff" stroke-width="4"/>
-    <circle cx="45" cy="58" r="5" fill="#a9d9e9"/>
-    <circle cx="91" cy="47" r="13" fill="#263f55" stroke="#e4f8ff" stroke-width="4"/>
-    <circle cx="91" cy="47" r="4" fill="#a9d9e9"/>
-    <path d="M105 11q15-16 22-1q-11 0-12 13" fill="none" stroke="#b8e8f4" stroke-width="3" stroke-linecap="round"/>
-    <path d="M116 2l5-1m-4 8 8-2" stroke="#ffd774" stroke-width="3" stroke-linecap="round"/>
+  return `<svg viewBox="0 0 160 105" role="presentation" aria-hidden="true">
+    <defs><linearGradient id="cannon-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9d9ed"/><stop offset=".42" stop-color="#376f91"/><stop offset="1" stop-color="#183954"/></linearGradient></defs>
+    <ellipse cx="78" cy="98" rx="69" ry="5" fill="#183c56" opacity=".2"/>
+    <path d="M37 45h75l19-24 13 3-17 38H42Z" fill="url(#cannon-metal)" stroke="#d8f8ff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M109 21l14-16 14 5-8 21" fill="#355a78" stroke="#dbf6ff" stroke-width="3"/>
+    <path d="M47 49l-13 27h81l-8-27Z" fill="#176183" stroke="#aee4ee" stroke-width="2"/>
+    <circle cx="57" cy="77" r="19" fill="#26465b" stroke="#f2d58b" stroke-width="4"/><circle cx="57" cy="77" r="7" fill="#a8d9e8" stroke="#fff" stroke-width="2"/>
+    <circle cx="112" cy="72" r="15" fill="#26465b" stroke="#f2d58b" stroke-width="4"/><circle cx="112" cy="72" r="5" fill="#a8d9e8" stroke="#fff" stroke-width="2"/>
+    <path d="M16 56q-10-13 3-21 8-6 4-14m8 17q-1-11 11-16" fill="none" stroke="#d5f3fa" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <path d="M18 17l4-7m5 12 8-7" stroke="#ffe38c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M38 43h73" stroke="#efffff" stroke-width="2" opacity=".6"/>
   </svg>`;
 }
 
