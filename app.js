@@ -217,41 +217,78 @@ function buildSnowmanSocialSVG() {
 }
 
 function buildSantaSocialSVG() {
-  return `<svg viewBox="0 0 150 170" role="presentation">
+  return `<svg viewBox="0 0 180 190" role="presentation" aria-hidden="true">
     <defs>
-      <linearGradient id="santa-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6868"/><stop offset="1" stop-color="#b90f35"/></linearGradient>
-      <linearGradient id="santa-skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd2a7"/><stop offset="1" stop-color="#e99a68"/></linearGradient>
+      <linearGradient id="xmas-santa-coat" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#ff7775"/><stop offset=".48" stop-color="#e32d49"/><stop offset="1" stop-color="#991d39"/>
+      </linearGradient>
+      <linearGradient id="xmas-santa-skin" x1=".2" y1="0" x2=".8" y2="1">
+        <stop stop-color="#ffe8ca"/><stop offset="1" stop-color="#e9a078"/>
+      </linearGradient>
+      <linearGradient id="xmas-santa-fur" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#fff"/><stop offset="1" stop-color="#d7eaf2"/>
+      </linearGradient>
+      <filter id="xmas-santa-shadow" x="-30%" y="-20%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
     </defs>
-    <ellipse cx="76" cy="158" rx="54" ry="8" fill="#7aaec7" opacity=".25"/>
-    <path d="M30 150Q35 93 76 91Q119 93 125 150Z" fill="url(#santa-red)" stroke="#fff" stroke-width="3"/>
-    <path d="M57 104l19 21 19-21" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-    <path d="M68 123h18l-2 18H70Z" fill="#f5c84a" stroke="#fff1b2" stroke-width="2"/>
-    <rect x="26" y="143" width="99" height="13" rx="6" fill="#fff"/>
-    <path d="M43 42Q40 12 81 10Q121 10 116 50L109 79Q104 104 77 105Q48 101 42 76Z" fill="url(#santa-skin)"/>
-    <path d="M42 52Q36 22 66 15Q100 -3 118 33L113 52Q98 39 83 39Q61 38 42 52Z" fill="url(#santa-red)" stroke="#fff" stroke-width="2"/>
-    <path d="M39 48Q77 65 120 46Q130 57 116 70Q74 86 42 67Q30 60 39 48Z" fill="#fff"/>
-    <circle cx="118" cy="22" r="11" fill="#fff" stroke="#eaf6ff" stroke-width="3"/>
-    <path d="M43 70Q48 55 61 65Q77 73 89 64Q107 56 116 70Q118 104 79 111Q45 104 43 70Z" fill="#fff"/>
-    <ellipse cx="63" cy="57" rx="5" ry="7" fill="#263b54"/><ellipse cx="94" cy="57" rx="5" ry="7" fill="#263b54"/>
-    <circle cx="64" cy="55" r="1.8" fill="#fff"/><circle cx="95" cy="55" r="1.8" fill="#fff"/>
-    <ellipse cx="78" cy="69" rx="10" ry="8" fill="#e76a59"/>
-    <path d="M68 84Q79 91 91 83" fill="none" stroke="#c75c55" stroke-width="3" stroke-linecap="round"/>
-    <path d="M28 115Q8 116 13 136Q20 151 38 141M119 116Q142 113 139 134Q133 151 119 141" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
-    <path d="M25 136l12-7m87 7-12-7" stroke="#ffd27b" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="91" cy="181" rx="63" ry="8" fill="#143e62" opacity=".22" filter="url(#xmas-santa-shadow)"/>
+    <path d="M27 181Q27 121 89 113Q148 119 154 181Z" fill="url(#xmas-santa-coat)" stroke="#9f1d39" stroke-width="3"/>
+    <path d="M54 122L89 158l34-36" fill="none" stroke="url(#xmas-santa-fur)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M75 145h28l-3 25H78Z" fill="#f2c34f" stroke="#fff0b3" stroke-width="3"/>
+    <rect x="81" y="150" width="16" height="15" rx="2" fill="#4b5260"/>
+    <path d="M29 165Q90 177 151 164" fill="none" stroke="#392d34" stroke-width="15"/>
+    <path d="M78 156h24v15H78Z" fill="#f6c84e" stroke="#fff2be" stroke-width="2"/>
+    <path d="M44 173l-13 10m111-10 13 10" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M50 42Q48 12 91 10Q132 10 132 47L126 85Q119 116 90 119Q59 116 53 84Z" fill="url(#xmas-santa-skin)" stroke="#bc7b5a" stroke-width="2"/>
+    <path d="M47 48Q37 14 73 7Q110 -6 137 25L132 54Q113 38 93 41Q69 38 47 56Z" fill="url(#xmas-santa-coat)" stroke="#a91e3b" stroke-width="3"/>
+    <path d="M45 46Q91 64 139 44Q151 56 137 71Q94 88 49 69Q35 61 45 46Z" fill="url(#xmas-santa-fur)" stroke="#c7dfea" stroke-width="2"/>
+    <circle cx="137" cy="23" r="13" fill="url(#xmas-santa-fur)" stroke="#d9eaf2" stroke-width="2"/>
+    <path d="M55 75Q62 56 78 70Q91 79 105 68Q122 56 132 76Q133 111 91 126Q53 114 55 75Z" fill="url(#xmas-santa-fur)" stroke="#ccdfeb" stroke-width="2"/>
+    <path d="M62 80Q77 70 89 82Q103 70 123 79" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M67 57q10-8 20 0m17 0q10-8 20 0" fill="none" stroke="#794a32" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="78" cy="66" rx="8" ry="10" fill="#fff"/><ellipse cx="111" cy="66" rx="8" ry="10" fill="#fff"/>
+    <ellipse cx="80" cy="68" rx="4" ry="6" fill="#283e54"/><ellipse cx="113" cy="68" rx="4" ry="6" fill="#283e54"/>
+    <circle cx="81" cy="65" r="2.2" fill="#fff"/><circle cx="114" cy="65" r="2.2" fill="#fff"/>
+    <ellipse cx="95" cy="82" rx="12" ry="9" fill="#e87865"/>
+    <circle cx="61" cy="85" r="8" fill="#ef9a91" opacity=".48"/><circle cx="128" cy="85" r="8" fill="#ef9a91" opacity=".48"/>
+    <path d="M84 98q11 12 23 0" fill="none" stroke="#b04f4b" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M34 128Q8 119 9 145Q12 162 38 157L50 139" fill="url(#xmas-santa-coat)" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M11 145Q12 132 28 135Q43 138 42 153Q30 166 16 156Z" fill="#fff" stroke="#d7eaf2" stroke-width="2"/>
+    <path d="M145 128Q170 119 171 144Q172 162 148 157L135 139" fill="url(#xmas-santa-coat)" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M139 151Q140 136 156 134Q170 135 169 150Q160 165 145 158Z" fill="#fff" stroke="#d7eaf2" stroke-width="2"/>
   </svg>`;
 }
 
 function buildChristmasTreeSocialSVG() {
-  return `<svg viewBox="0 0 140 170" role="presentation">
-    <ellipse cx="72" cy="159" rx="53" ry="8" fill="#7aaec7" opacity=".25"/>
-    <path d="M71 9l9 16-6 0 19 26-10-1 24 30-17-4 27 33H24l27-33-17 4 24-30-10 1 19-26-6 0Z" fill="#087e55" stroke="#b8f5d2" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M70 25l-6 15 13 0-14 17 17-1-20 23 20-3-24 27h32L73 76l19 3-18-23 16 1-15-18h7Z" fill="#2fc27d" opacity=".75"/>
-    <rect x="62" y="128" width="20" height="27" rx="3" fill="#85502e"/>
-    <path d="M72 0l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffd65b" stroke="#fff3ae" stroke-width="2"/>
-    <g stroke="#fff5d3" stroke-width="2"><path d="M47 55q7-7 14 0M91 77q7-7 14 0M43 105q7-7 14 0"/></g>
-    <g><circle cx="54" cy="68" r="6" fill="#ff5268"/><circle cx="88" cy="56" r="6" fill="#57baff"/><circle cx="72" cy="92" r="7" fill="#ffd35b"/><circle cx="98" cy="111" r="6" fill="#ff6688"/><circle cx="48" cy="119" r="5" fill="#4dc8ff"/></g>
-    <path d="M18 143h36l-18 17H18Zm75 0h34l-17 17H93Z" fill="#e33c55"/><path d="M18 143h36l-18 17H18Zm75 0h34l-17 17H93Z" fill="none" stroke="#fff" stroke-width="2"/>
-    <path d="M36 143v17m79-17v17" stroke="#ffe17a" stroke-width="4"/>
+  return `<svg viewBox="0 0 170 190" role="presentation" aria-hidden="true">
+    <defs>
+      <linearGradient id="xmas-tree-green" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#4be095"/><stop offset=".5" stop-color="#087f55"/><stop offset="1" stop-color="#03472f"/>
+      </linearGradient>
+      <linearGradient id="xmas-tree-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#fff6bb"/><stop offset=".55" stop-color="#ffc346"/><stop offset="1" stop-color="#d77b16"/>
+      </linearGradient>
+      <filter id="xmas-tree-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="83" cy="181" rx="62" ry="8" fill="#143e62" opacity=".2"/>
+    <path d="M82 11L91 1l8 17 18 4-13 13 4 18-17-9-17 9 4-18-13-13 18-4Z" fill="url(#xmas-tree-gold)" stroke="#fff2ad" stroke-width="2" filter="url(#xmas-tree-glow)"/>
+    <path d="M83 24Q75 42 53 65Q63 64 70 63Q52 83 33 108Q47 107 56 105Q39 129 17 151Q82 166 151 151Q128 129 111 105Q122 107 136 108Q116 83 98 63Q108 64 118 65Q96 42 83 24Z" fill="url(#xmas-tree-green)" stroke="#b5f5d6" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M80 33Q67 57 56 64Q70 59 80 56Q65 85 44 106Q67 98 80 96Q60 126 37 146Q79 157 131 147Q109 126 92 96Q106 100 122 106Q100 82 86 56Q98 61 108 64Q91 43 80 33Z" fill="#64e7a4" opacity=".24"/>
+    <path d="M76 151h17v30H76Z" fill="#80502f" stroke="#d5a06b" stroke-width="2"/>
+    <path d="M55 67Q81 84 111 69M40 107Q81 130 130 108M29 145Q80 164 140 145" fill="none" stroke="#ffe38f" stroke-width="3.5" stroke-linecap="round"/>
+    <g stroke="#fff2cf" stroke-width="1.4">
+      <circle cx="58" cy="82" r="7" fill="#f04d67"/><circle cx="103" cy="83" r="7" fill="#4bbfff"/>
+      <circle cx="76" cy="101" r="7" fill="#ffd454"/><circle cx="120" cy="119" r="7" fill="#ee5d96"/>
+      <circle cx="52" cy="126" r="7" fill="#a57aff"/><circle cx="86" cy="135" r="6" fill="#55d4f2"/>
+    </g>
+    <g fill="#fff9df" filter="url(#xmas-tree-glow)">
+      <circle cx="68" cy="60" r="3"/><circle cx="110" cy="96" r="3"/><circle cx="47" cy="140" r="3"/><circle cx="112" cy="143" r="3"/>
+    </g>
+    <path d="M8 167Q8 157 20 157h32l8 12-10 12H20Q8 181 8 167Z" fill="#e33955" stroke="#fff" stroke-width="2"/>
+    <path d="M22 158h19v23H22Z" fill="#f5cc55"/><path d="M31 158q-11-16-19-7 0 11 19 13 17-2 17-13-9-9-17 7Z" fill="#ff7d8f" stroke="#fff" stroke-width="2"/>
+    <path d="M113 167Q113 157 125 157h32l8 12-10 12h-28q-14 0-14-14Z" fill="#2874c7" stroke="#fff" stroke-width="2"/>
+    <path d="M128 158h18v23h-18Z" fill="#f5cb55"/>
   </svg>`;
 }
 
