@@ -475,22 +475,13 @@ function buildSeasonCenterpieceSVG(seasonKey) {
         <path d="M31 54l-9-17m9 17 18-8m-18 8-17 9m18-9 4 20M148 43l8-20m-8 20 20-7m-20 7 15 13m-15-13-2 22" stroke="#72c9f1" stroke-width="3"/>
         <path d="M31 54l-3-14m3 14 13-6M148 43l2-15m-2 15 13-5" stroke="#fff" stroke-width="2"/>
       </g>
-      <circle cx="90" cy="69" r="42" fill="#1b5588" opacity=".16"/>
-      <circle cx="90" cy="65" r="37" fill="url(#ny-rim)" stroke="#fff" stroke-width="3"/>
-      <circle cx="90" cy="65" r="29" fill="url(#ny-clock)" stroke="#effaff" stroke-width="2"/>
-      <g stroke="#275b86" stroke-width="2.2" stroke-linecap="round">
-        <path d="M90 40v5m0 40v5M65 65h5m40 0h5M72 47l4 4m28 28 4 4m0-36-4 4m-28 28-4 4"/>
-      </g>
-      <g id="ny-clock-hour-hand" transform="rotate(0 90 65)">
-        <path d="M90 65V49" stroke="#164b7d" stroke-width="4.5" stroke-linecap="round"/>
-      </g>
-      <g id="ny-clock-minute-hand" transform="rotate(0 90 65)">
-        <path d="M90 65V42" stroke="#164b7d" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g id="ny-clock-second-hand" transform="rotate(0 90 65)">
-        <path d="M90 70V38" stroke="#e45c67" stroke-width="1.5" stroke-linecap="round"/>
-      </g>
-      <circle cx="90" cy="65" r="4.5" fill="#f9d47e" stroke="#fff" stroke-width="1.5"/>
+      <rect x="42" y="42" width="96" height="47" rx="13" fill="#164c7c" opacity=".22"/>
+      <rect x="39" y="35" width="102" height="49" rx="12" fill="#f3fcff" stroke="#fff" stroke-width="3"/>
+      <rect x="44" y="40" width="92" height="39" rx="8" fill="#123d68" stroke="#8edcff" stroke-width="1.5"/>
+      <text id="ny-clock-digital" x="90" y="66" text-anchor="middle" dominant-baseline="middle"
+        fill="#c8f5ff" font-family="Arial,sans-serif" font-size="17" font-weight="900"
+        letter-spacing="1.2" style="filter:drop-shadow(0 0 5px #65dfff)">00:00:00</text>
+      <path d="M90 14l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff4bc" stroke="#8abfe0" stroke-width="1.5"/>
       <path d="M90 14l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff4bc" stroke="#8abfe0" stroke-width="1.5"/>
       <g fill="#fff"><circle cx="53" cy="18" r="2.5"/><circle cx="131" cy="16" r="2.5"/><circle cx="151" cy="91" r="2"/></g>
     </svg>`,
@@ -896,24 +887,12 @@ function buildSeasonSocialScene(seasonKey) {
 
 let newYearClockTimer = null;
 function updateNewYearClock() {
-  const hourHand = document.getElementById("ny-clock-hour-hand");
-  const minuteHand = document.getElementById("ny-clock-minute-hand");
-  const secondHand = document.getElementById("ny-clock-second-hand");
-  if (!hourHand || !minuteHand || !secondHand) return;
-  const parts = new Intl.DateTimeFormat("en-GB", {
+  const digitalClock = document.getElementById("ny-clock-digital");
+  if (!digitalClock) return;
+  digitalClock.textContent = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit",
     hourCycle: "h23"
-  }).formatToParts(new Date());
-  const values = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
-  const second = values.second || 0;
-  const minute = values.minute || 0;
-  const hour = values.hour || 0;
-  const secondAngle = second * 6;
-  const minuteAngle = minute * 6 + second * 0.1;
-  const hourAngle = (hour % 12) * 30 + minute * 0.5;
-  secondHand.setAttribute("transform", `rotate(${secondAngle} 90 65)`);
-  minuteHand.setAttribute("transform", `rotate(${minuteAngle} 90 65)`);
-  hourHand.setAttribute("transform", `rotate(${hourAngle} 90 65)`);
+  }).format(new Date());
 }
 function startNewYearClock() {
   if (newYearClockTimer) clearInterval(newYearClockTimer);
