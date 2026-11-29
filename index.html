@@ -4180,60 +4180,6 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 
 
 
-/* KHASHABITA 3D PRODUCT DISPLAY PLATFORMS */
-#products .card{overflow:hidden;isolation:isolate;perspective:900px}
-#products .card-photo{
-  height:230px;position:relative;isolation:isolate;overflow:hidden;
-  display:grid;place-items:center;padding:12px 14px 30px;
-  background:
-    radial-gradient(ellipse at 50% 78%,rgba(28,157,255,.22),transparent 48%),
-    linear-gradient(155deg,#f5faff 0%,#dcecff 52%,#c5ddf5 100%);
-  transform-style:preserve-3d;
-}
-#products .card-photo:before{
-  content:"";position:absolute;z-index:1;left:9%;right:9%;bottom:13px;height:29px;
-  border-radius:50%;
-  background:linear-gradient(180deg,#f9fdff 0%,#9bbfe2 30%,#315d8e 58%,#0a2d5c 78%,#071a38 100%);
-  border:1px solid #8bdcff;
-  box-shadow:0 7px 0 #061c3d,0 10px 18px #062b5b55,inset 0 2px 4px #fff;
-  transform:translateZ(12px);
-}
-#products .card-photo:after{
-  content:"";position:absolute;z-index:2;left:13%;right:13%;bottom:20px;height:17px;
-  border-radius:50%;border:2px solid #35c9ff;
-  box-shadow:0 0 8px #19baff, inset 0 0 7px #19baff;
-  transform:translateZ(18px);pointer-events:none;
-}
-#products .card-photo>img{
-  position:relative;z-index:3;width:88%;height:84%;object-fit:contain;
-  margin:0 auto 10px;filter:drop-shadow(0 13px 9px rgba(3,27,58,.34));
-  transform:translateY(-3px) translateZ(28px);
-  transform-origin:50% 78%;
-  transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .45s;
-  backface-visibility:hidden;
-}
-#products .card:hover .card-photo>img,
-#products .card-photo:focus-visible>img{
-  transform:translateY(-7px) translateZ(34px) rotateX(3deg) rotateY(-4deg) scale(1.035);
-  filter:drop-shadow(0 19px 12px rgba(3,27,58,.4));
-}
-#products .card-photo .image-count{z-index:5}
-#products .card-photo .new-product-badge{z-index:6!important}
-@media(max-width:700px){
-  #products .card-photo{height:176px;padding:8px 8px 25px}
-  #products .card-photo:before{height:22px;bottom:10px}
-  #products .card-photo:after{height:12px;bottom:15px}
-  #products .card-photo>img{width:92%;height:83%;margin-bottom:7px}
-}
-@media(hover:none){
-  #products .card-photo:active>img{
-    transform:translateY(-5px) translateZ(30px) rotateX(2deg) scale(1.025);
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #products .card-photo>img{transition:none}
-}
-
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
