@@ -3437,6 +3437,70 @@ html[data-season="new-year"] .new-year-glow-line{margin-top:1px!important}
  .season-banner-atmosphere::after{animation:none!important}
 }
 
+
+/* FINAL FIX: compact seasonal greeting ribbon; remove oversized blank panels. */
+.season-banner{
+ height:clamp(124px,15vw,168px)!important;min-height:0!important;max-height:168px!important;
+ aspect-ratio:auto!important;padding:7px 12px!important;margin:9px 12px 12px!important;
+ background-image:
+ radial-gradient(circle at 12% 28%,rgba(255,255,255,.75) 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 78% 65%,rgba(255,255,255,.55) 0 2px,transparent 3px),
+ radial-gradient(circle at 48% 82%,rgba(255,255,255,.32) 0 1px,transparent 2px),
+ linear-gradient(115deg,var(--season-primary),var(--season-secondary),var(--season-primary))!important;
+ background-size:130px 95px,170px 120px,110px 100px,260% 260%!important;
+ animation:season-ribbon-water 9s ease-in-out infinite!important;
+}
+.season-banner-inner{
+ height:100%!important;min-height:0!important;padding:7px 12px!important;gap:7px!important;
+ align-content:center!important;
+}
+html[data-season="christmas"] .season-banner-inner,
+html[data-season="new-year"] .season-banner-inner{
+ height:100%!important;min-height:0!important;padding:6px 10px!important;
+}
+html[data-season="new-year"] .season-banner{
+ height:clamp(122px,14vw,158px)!important;max-height:158px!important;aspect-ratio:auto!important;
+}
+html[data-season="new-year"] .new-year-text-only{gap:3px!important}
+html[data-season="new-year"] .new-year-greeting{font-size:clamp(13px,2.3vw,22px)!important}
+html[data-season="new-year"] .new-year-text-only strong{font-size:clamp(26px,4.8vw,48px)!important}
+html[data-season="new-year"] .new-year-message{font-size:clamp(11px,1.8vw,18px)!important}
+.season-banner::before{
+ z-index:0!important;inset:0!important;width:auto!important;height:auto!important;border:0!important;border-radius:inherit!important;
+ background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.03) 35%,rgba(255,255,255,.34) 49%,rgba(150,230,255,.12) 53%,transparent 72%)!important;
+ transform:translateX(-120%)!important;animation:season-ribbon-sheen 5.5s ease-in-out infinite!important;
+}
+.season-banner::after{
+ z-index:0!important;inset:-20% -15%!important;width:auto!important;height:auto!important;border:0!important;border-radius:50%!important;
+ background:radial-gradient(ellipse at 20% 45%,rgba(255,255,255,.18),transparent 38%),radial-gradient(ellipse at 78% 55%,rgba(80,220,255,.22),transparent 43%)!important;
+ animation:season-ribbon-glow 7s ease-in-out infinite alternate!important;
+}
+.season-banner-inner,.new-year-text-only{position:relative;z-index:1!important}
+@keyframes season-ribbon-water{0%,100%{background-position:0 0,0 0,0 0,0% 50%}50%{background-position:65px 45px,-85px 60px,40px -35px,100% 50%}}
+@keyframes season-ribbon-sheen{0%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+@keyframes season-ribbon-glow{from{transform:translate(-2%,-1%) scale(.96);opacity:.55}to{transform:translate(2%,2%) scale(1.05);opacity:1}}
+@media(max-width:600px){
+ .season-banner{height:124px!important;min-height:0!important;max-height:124px!important;aspect-ratio:auto!important;margin:8px 10px 10px!important;padding:5px 8px!important}
+ .season-banner-inner{height:100%!important;min-height:0!important;padding:5px 8px!important;gap:5px!important}
+ html[data-season="new-year"] .season-banner{height:122px!important;min-height:0!important;max-height:122px!important;aspect-ratio:auto!important;padding:6px 8px!important}
+ html[data-season="new-year"] .new-year-text-only{gap:2px!important}
+ html[data-season="new-year"] .new-year-greeting{font-size:13px!important}
+ html[data-season="new-year"] .new-year-text-only strong{font-size:clamp(23px,6vw,29px)!important}
+ html[data-season="new-year"] .new-year-message{font-size:10px!important}
+ html[data-season="christmas"] .season-banner-inner{min-height:0!important;height:100%!important;padding:5px 8px!important}
+ html[data-season="ramadan"] .season-banner,
+ html[data-season="eid-fitr"] .season-banner,
+ html[data-season="eid-adha"] .season-banner,
+ html[data-season="valentines"] .season-banner,
+ html[data-season="mothers-day"] .season-banner{height:124px!important;min-height:0!important;max-height:124px!important}
+ html[data-season="ramadan"] .season-banner-inner,
+ html[data-season="eid-fitr"] .season-banner-inner,
+ html[data-season="eid-adha"] .season-banner-inner,
+ html[data-season="valentines"] .season-banner-inner,
+ html[data-season="mothers-day"] .season-banner-inner{min-height:0!important;height:100%!important;padding:5px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){.season-banner,.season-banner::before,.season-banner::after{animation:none!important}}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3620,7 +3684,7 @@ html[data-season="new-year"] .new-year-glow-line{margin-top:1px!important}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("./app.js?v=all-seasons-atmosphere-short-3").then(() => {
+ import("./app.js?v=season-banner-compact-final-3").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
