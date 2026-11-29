@@ -51,8 +51,8 @@ $("themeToggle")?.addEventListener("click", () => {
 // تُحفظ إعدادات الموسم في مستند خاص داخل products بدون createdAt؛ لذلك لا يظهر كمنتج في الكتالوج.
 const SEASON_SETTINGS_REF = doc(db, "products", "kh_season_settings_v1");
 const SEASON_OPTIONS = {
-  "christmas": { name: "الكريسماس", symbol: "❄", eyebrow: "خشابيتا دخلت مود الشتاء", title: "الكريسماس نوّر ورشتنا!", subtitle: "سانتا والهدايا والبهجة.. مستنيينكم تحت التلج", colors: ["#082844", "#167c72", "#dff5ff"] },
-  "new-year": { name: "رأس السنة", symbol: "❄", eyebrow: "بداية جديدة من قلب خشابيتا", title: "سنة جديدة.. وحكايات نجاح أكتر!", subtitle: "من خشابيتا ليكم: سنة مليانة إبداع وفرحة", colors: ["#061c50", "#0c5b9b", "#dceeff"] },
+  "christmas": { name: "الكريسماس", symbol: "❄", eyebrow: "كل عام وأنتم بخير", title: "الكريسماس نوّر ورشتنا!", subtitle: "سانتا والهدايا والثلوج.. موسم مليان فرحة وبهجة", colors: ["#082844", "#167c72", "#dff5ff"] },
+  "new-year": { name: "رأس السنة", symbol: "❄", eyebrow: "كل عام وأنتم بخير", title: "رأس السنة 2027", subtitle: "بمناسبة سنة جديدة مليانة نجاح وإبداع وفرحة", colors: ["#061c50", "#0c5b9b", "#dceeff"] },
   "valentines": { name: "عيد الحب", symbol: "♥", eyebrow: "كل هدية وراها حكاية", title: "خلّي الحب يتشاف في هدية!", subtitle: "تفاصيل صغيرة.. بتقول كلام كبير للي بتحبهم", colors: ["#5c1534", "#c02d67", "#ffe0ed"] },
   "mothers-day": { name: "عيد الأم", symbol: "❀", eyebrow: "لأغلى قلب في الدنيا", title: "أمك تستاهل هدية متتنسيش!", subtitle: "اختارلها حاجة معمولة بحب وتفضل ذكرى حلوة", colors: ["#65365e", "#b36d9b", "#f8e4f1"] },
   "ramadan": { name: "رمضان", symbol: "☾", eyebrow: "ليالي خشابيتا منوّرة بيكم", title: "رمضان جانا.. والفرحة لمّتـنا!", subtitle: "فوانيس ومدفع ولمة حلوة.. كل سنة وأنتم طيبين", colors: ["#071d3d", "#087b83", "#d8f3ec"] },
@@ -148,12 +148,27 @@ function buildHangingLanterns(className = "") {
   </div>`;
 }
 
+function buildChristmasHeroGarlandSVG() {
+ return `<div class="season-winter-garland" aria-hidden="true">
+ <svg viewBox="0 0 1200 132" preserveAspectRatio="none" role="presentation">
+  <path d="M-15 22Q155 100 310 88T610 87 900 88 1215 20" fill="none" stroke="#163f2c" stroke-width="22" stroke-linecap="round"/>
+  <path d="M-15 18Q155 96 310 84T610 83 900 84 1215 16" fill="none" stroke="#26804b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M-15 12Q155 90 310 78T610 77 900 78 1215 10" fill="none" stroke="#65ad67" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  <g fill="none" stroke="#0f542e" stroke-width="5" stroke-linecap="round"><path d="M48 31l-22-19m34 26-5-28m15 32 15-22m65 32-28-18m40 25-3-32m20 37 18-24m67 28-29-21m43 27 2-31m17 30 20-21m58 19-29-19m46 24 7-28m12 27 18-20m55 21-27-19m41 25 6-32m13 34 20-22"/><path d="M725 80l-23-20m40 26 1-29m15 30 18-20m65 19-25-19m40 25 5-30m16 32 18-22m52 22-25-18m42 23 7-29m13 31 18-22m60-30-26-18m42 23 6-28m15 30 18-19"/></g>
+  <g fill="#d9f6ff" opacity=".96"><path d="M8 49q20 10 39 11M168 91q18 7 34 8M380 89q16 2 32 1M795 88q17 2 36-1M1012 72q20-5 37-12" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+  <g fill="#ed354a" stroke="#ffd2a0" stroke-width="3"><circle cx="110" cy="56" r="8"/><circle cx="270" cy="83" r="7"/><circle cx="470" cy="84" r="8"/><circle cx="740" cy="84" r="8"/><circle cx="948" cy="67" r="8"/><circle cx="1115" cy="44" r="8"/></g>
+  <g fill="#ffd86d" stroke="#fff1c5" stroke-width="2"><circle cx="185" cy="72" r="7"/><circle cx="365" cy="84" r="7"/><circle cx="570" cy="84" r="7"/><circle cx="850" cy="81" r="7"/><circle cx="1035" cy="57" r="7"/></g>
+  <g fill="#fff"><path d="M210 67l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path d="M655 78l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path d="M990 55l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+  <g transform="translate(600 81)"><path d="M-7 0Q-95-70-115-19q-8 46 108 34Z" fill="#d92743" stroke="#ffb4ad" stroke-width="5"/><path d="M7 0Q95-70 115-19q8 46-108 34Z" fill="#ec344f" stroke="#ffb4ad" stroke-width="5"/><path d="M-13 2-33 57l37-17 29 17L13 2Z" fill="#c31c37" stroke="#ffb4ad" stroke-width="4"/><ellipse cx="0" cy="-2" rx="18" ry="15" fill="#f9c0b6" stroke="#fff0d2" stroke-width="4"/></g>
+ </svg></div>`;
+}
+
 function buildSeasonBannerOrnaments(seasonKey) {
   const lights = `<div class="season-light-garland"><span class="season-light-wire"></span>${buildSeasonLights()}</div>`;
   const pine = `<div class="season-evergreen season-evergreen-left"><svg viewBox="0 0 300 150"><path d="M-10 120Q65 75 145 35T310 5M20 108l-9-28 26 15m-7-19-4-28 23 23m-1-11 8-28 10 31m8-14 17-28 1 34m16-19 23-21-9 37m-1-13 29-15-16 35m18-13 31-6-24 27" fill="none" stroke="#d9f3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="season-evergreen season-evergreen-right"><svg viewBox="0 0 300 150"><path d="M-10 120Q65 75 145 35T310 5M20 108l-9-28 26 15m-7-19-4-28 23 23m-1-11 8-28 10 31m8-14 17-28 1 34m16-19 23-21-9 37m-1-13 29-15-16 35m18-13 31-6-24 27" fill="none" stroke="#d9f3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
 
   if (seasonKey === "christmas") {
-    return `${pine}${lights}<div class="season-banner-ornaments">❄ ✦ ❄ ✧ ❄</div>`;
+    return `${pine}${lights}${buildChristmasHeroGarlandSVG()}<div class="season-banner-ornaments">❄ ✦ ❄ ✧ ❄</div>`;
   }
   if (seasonKey === "new-year") {
     return `${lights}<div class="season-banner-ornaments">❄ ❅ ❄ ❅ ❄ ❅</div>`;
@@ -200,20 +215,40 @@ function buildSeasonFallingSymbols(seasonKey) {
 }
 
 function buildSnowmanSocialSVG() {
-  return `<svg viewBox="0 0 140 165" role="presentation">
-    <ellipse cx="70" cy="157" rx="49" ry="7" fill="#7aaec7" opacity=".25"/>
-    <circle cx="70" cy="111" r="42" fill="#f7fdff" stroke="#b6d9ed" stroke-width="3"/>
-    <circle cx="70" cy="51" r="30" fill="#fff" stroke="#c3e2f2" stroke-width="3"/>
-    <path d="M70 18v-9m-28 10h56l-8-12H49Z" fill="#123d63" stroke="#e7f7ff" stroke-width="2"/>
-    <path d="M69 52l24 6-24 8Z" fill="#f49a36" stroke="#ffcf83" stroke-width="1.5"/>
-    <circle cx="59" cy="43" r="3.8" fill="#173b56"/><circle cx="81" cy="43" r="3.8" fill="#173b56"/>
-    <path d="M57 70q13 9 26 0" fill="none" stroke="#547c91" stroke-width="3" stroke-linecap="round"/>
-    <path d="M42 83q27 14 56 0l-4 17q-26 13-48 0Z" fill="#e63e5b"/>
-    <path d="M91 94l17 26-11 5-16-26Z" fill="#e63e5b" stroke="#fff" stroke-width="2"/>
-    <g fill="#24506d"><circle cx="70" cy="103" r="4"/><circle cx="70" cy="122" r="4"/></g>
-    <path d="M32 104 13 91m95 13 19-14" stroke="#a66e48" stroke-width="7" stroke-linecap="round"/>
-    <path d="M15 91l-7-8m7 8 8-2m97 1 8-9m-8 9-8-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-  </svg>`;
+ return `<svg viewBox="0 0 170 190" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="snow-body-kh-v2" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#f3fbff"/><stop offset="1" stop-color="#b7d9ec"/></linearGradient>
+  <linearGradient id="snow-hat-kh-v2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#233e68"/><stop offset=".5" stop-color="#0c2348"/><stop offset="1" stop-color="#08162f"/></linearGradient>
+  <linearGradient id="snow-scarf-kh-v2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6578"/><stop offset=".55" stop-color="#d72c50"/><stop offset="1" stop-color="#8b183b"/></linearGradient>
+  <linearGradient id="snow-nose-kh-v2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffcf7c"/><stop offset="1" stop-color="#e36c22"/></linearGradient>
+  <filter id="snow-shadow-kh-v2" x="-30%" y="-25%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>
+ <ellipse cx="84" cy="181" rx="66" ry="7" fill="#296188" opacity=".22" filter="url(#snow-shadow-kh-v2)"/>
+ <ellipse cx="84" cy="126" rx="51" ry="51" fill="url(#snow-body-kh-v2)" stroke="#b7d9eb" stroke-width="2.5"/>
+ <ellipse cx="84" cy="63" rx="36" ry="36" fill="url(#snow-body-kh-v2)" stroke="#c8e6f4" stroke-width="2.5"/>
+ <path d="M53 50q8-27 31-27 25 0 34 28" fill="none" stroke="#fff" stroke-width="6" opacity=".65" stroke-linecap="round"/>
+ <path d="M51 114q14 10 31 7m-25 10q9 9 22 6" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+ <path d="M48 31h75l-7-12H55Z" fill="url(#snow-hat-kh-v2)" stroke="#061a38" stroke-width="2.5"/>
+ <path d="M59 18l3-29q2-8 12-8h25q12 0 14 9l3 28Z" fill="url(#snow-hat-kh-v2)" stroke="#081b39" stroke-width="3"/>
+ <path d="M60 7h53l2 11H59Z" fill="#e43b54" stroke="#ffd0d5" stroke-width="1.5"/>
+ <path d="M67-4q22 8 39 0" fill="none" stroke="#6c8bb0" stroke-width="3" opacity=".55"/>
+ <path d="M106 18q18-8 22 5-11 7-22 0Z" fill="#fff" opacity=".95"/>
+ <path d="M61 57q9-7 18-2m12 0q9-7 18 2" fill="none" stroke="#5c7184" stroke-width="3.5" stroke-linecap="round"/>
+ <ellipse cx="70" cy="66" rx="5.2" ry="6.8" fill="#172b3c"/><ellipse cx="101" cy="66" rx="5.2" ry="6.8" fill="#172b3c"/>
+ <circle cx="72" cy="64" r="2.2" fill="#fff"/><circle cx="103" cy="64" r="2.2" fill="#fff"/>
+ <path d="M84 72l24 7-25 9Z" fill="url(#snow-nose-kh-v2)" stroke="#d46e2e" stroke-width="1.5"/>
+ <g fill="#f18b97" opacity=".52"><ellipse cx="56" cy="83" rx="9" ry="5"/><ellipse cx="112" cy="83" rx="9" ry="5"/></g>
+ <path d="M70 91q14 13 29 0" fill="none" stroke="#60798d" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="78" cy="96" r="1.6" fill="#60798d"/><circle cx="84" cy="98" r="1.6" fill="#60798d"/><circle cx="90" cy="96" r="1.6" fill="#60798d"/>
+ <path d="M47 98q37 15 75 0l-5 18q-33 17-66 0Z" fill="url(#snow-scarf-kh-v2)" stroke="#a51e43" stroke-width="2"/>
+ <path d="M106 110l19 34-14 7-18-33Z" fill="url(#snow-scarf-kh-v2)" stroke="#a51e43" stroke-width="2"/>
+ <path d="M48 106q34 13 71 0" fill="none" stroke="#ffb0b7" stroke-width="3"/>
+ <path d="M111 141l-2 8m8-11-1 9m7-12-1 8" stroke="#fff0d8" stroke-width="2" stroke-linecap="round"/>
+ <g fill="#243b55" stroke="#91b7cf" stroke-width="1"><circle cx="84" cy="125" r="4.5"/><circle cx="84" cy="143" r="4.5"/><circle cx="84" cy="160" r="4.5"/></g>
+ <path d="M42 119 20 102m8 7-2-14m-6 8-10-3m112 20 23-18m-8 8 1-14m7 8 10-4" fill="none" stroke="#8b5b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M11 100l-5-7m6 8 8-2m121-2 7-7m-7 8-8-1" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#fff"><path d="M25 42l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M143 76l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="30" cy="132" r="2"/><circle cx="139" cy="38" r="2.5"/></g>
+ </svg>`;
 }
 
 function buildSantaSocialSVG() {
@@ -504,11 +539,11 @@ function buildSeasonSocialScene(seasonKey) {
 
   if (seasonKey === "christmas") {
     leftArt = buildSantaSocialSVG();
-    rightArt = buildChristmasTreeSocialSVG();
+    rightArt = buildSnowmanSocialSVG();
     extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "new-year") {
-    leftArt = buildSnowmanSocialSVG();
-    rightArt = buildChristmasTreeSocialSVG();
+    leftArt = buildSantaSocialSVG();
+    rightArt = buildSnowmanSocialSVG();
     extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "ramadan") {
     leftArt = buildRamadanPuppetSVG("boy") + `<span class="scene-mini mosque-mini">${buildRamadanMosqueSocialSVG()}</span>`;
@@ -563,6 +598,49 @@ function renderSeasonDecorations(seasonKey) {
   socialLayer.innerHTML = buildSeasonSocialScene(seasonKey);
 }
 
+function buildWinterBannerArtworkSVG() {
+ return `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="wb-mountain-v2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ed9ff"/><stop offset="1" stop-color="#1b5c9f"/></linearGradient>
+  <linearGradient id="wb-house-v2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d18b"/><stop offset="1" stop-color="#9b5a35"/></linearGradient>
+  <linearGradient id="wb-gift-v2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdc79"/><stop offset=".55" stop-color="#ed394d"/><stop offset="1" stop-color="#a31536"/></linearGradient>
+  <linearGradient id="wb-snow-v2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a8d9f5"/></linearGradient>
+ </defs>
+ <path d="M0 196 95 120l60 49 93-97 82 91 90-80 72 96 100-112 83 107 104-83 93 100 92-89 103 85 91-58 82 67v74H0Z" fill="url(#wb-mountain-v2)" opacity=".65"/>
+ <path d="m78 135 77 34 93-97 82 91 90-80 72 96 100-112 83 107 104-83 93 100 92-89 103 85" fill="none" stroke="#dff5ff" stroke-width="8" stroke-linejoin="round" opacity=".88"/>
+ <path d="M0 207q102-47 205-8 91-43 187-3 112-45 218-3 111-42 213-2 99-38 188-1 97-37 189 4v46H0Z" fill="url(#wb-snow-v2)"/>
+ <path d="M0 228q110-27 204 1 102-30 201 0 115-30 214 0 110-27 210 0 105-23 203 0 91-19 168-1v42H0Z" fill="#effaff"/>
+ <g fill="none" stroke-linecap="round">
+  <g stroke="#ffcf72" stroke-width="4" transform="translate(120 81)"><path d="M0-43v19M0 24v19M-43 0h19M24 0h19M-30-30l14 14m32 32 14 14M30-30 16-16m-32 32-14 14"/><circle r="5" fill="#ffe38d" stroke="none"/></g>
+  <g stroke="#ff8bb6" stroke-width="3.5" transform="translate(1080 78)"><path d="M0-39v17M0 22v17M-39 0h17M22 0h17M-27-27l12 12m30 30 12 12M27-27 15-15m-30 30-12 12"/><circle r="5" fill="#ffe3ef" stroke="none"/></g>
+ </g>
+ <g stroke="#dff6ff" stroke-width="3" stroke-linejoin="round">
+  <path d="M28 213 83 80l55 133Z" fill="#0c477c"/><path d="m43 177 40-97 40 97Z" fill="#17689a"/>
+  <path d="M67 213v-21h32v21" fill="#80583c"/>
+  <path d="M2 225 42 134l40 91Z" fill="#0b3d70"/><path d="M14 198l28-64 28 64Z" fill="#1a689a"/>
+  <path d="M1100 218 1150 90l50 128Z" fill="#0b4778"/><path d="m1114 179 36-89 36 89Z" fill="#176da0"/>
+ </g>
+ <g transform="translate(155 136)">
+  <path d="M0 54 67 0l74 54v70H0Z" fill="url(#wb-house-v2)" stroke="#7f482f" stroke-width="4"/>
+  <path d="M-12 57 66-5l86 62-10 12L66 14 0 69Z" fill="#7e4b3a" stroke="#f4d8a2" stroke-width="4"/>
+  <path d="M21 76h36v48H21Z" fill="#633d32" stroke="#ffdc9a" stroke-width="3"/>
+  <path d="M78 69h38v28H78Z" fill="#3b86b1" stroke="#ffe5b3" stroke-width="4"/>
+  <path d="M97 69v28M78 83h38" stroke="#ffe7ba" stroke-width="3"/>
+  <path d="M-4 56q70-20 146 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M28 43 67 13l43 30" fill="none" stroke="#dff7ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M25 35 67 0l48 35" fill="none" stroke="#fff" stroke-width="5"/>
+ </g>
+ <g stroke="#e7f8ff" stroke-width="3" stroke-linejoin="round"><path d="M1000 218 1050 87l52 131Z" fill="#0b4b7b"/><path d="m1014 179 36-92 37 92Z" fill="#19719b"/><path d="M1039 218v-20h22v20" fill="#81553b"/></g>
+ <g transform="translate(915 184)">
+  <path d="M0 20h80v50H0Z" fill="url(#wb-gift-v2)" stroke="#fff" stroke-width="3"/>
+  <path d="M34 20h13v50H34Z" fill="#ffe9a8"/><path d="M0 37h80v9H0Z" fill="#ffe9a8"/>
+  <path d="M40 21Q9 7 20-7q16-8 26 20 13-31 29-18 8 17-35 26Z" fill="#2ac58d" stroke="#fff" stroke-width="2"/>
+ </g>
+ <g transform="translate(1080 198)"><path d="M0 15h62v42H0Z" fill="#226fc3" stroke="#fff" stroke-width="3"/><path d="M25 15h12v42H25Z" fill="#fff0b8"/><path d="M0 29h62v8H0Z" fill="#fff0b8"/></g>
+ <g fill="#fff"><path d="M285 45l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="M870 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><circle cx="340" cy="119" r="3"/><circle cx="840" cy="137" r="3"/><circle cx="740" cy="52" r="2.5"/></g>
+ </svg>`;
+}
+
 function applySeasonTheme(mode, isPreview = false) {
   const resolvedMode = mode === "auto" ? getAutomaticSeason() : mode;
   const seasonKey = resolvedMode && SEASON_OPTIONS[resolvedMode] ? resolvedMode : null;
@@ -576,7 +654,10 @@ function applySeasonTheme(mode, isPreview = false) {
   const banner = $("seasonBanner");
   if (banner) {
     banner.classList.toggle("hidden", !season);
+    const winterSeason = seasonKey === "christmas" || seasonKey === "new-year";
+    const winterArt = winterSeason ? `<div class="season-banner-art" aria-hidden="true">${buildWinterBannerArtworkSVG()}</div>` : "";
     banner.innerHTML = season ? `
+      ${winterArt}
       <div class="season-banner-inner">
         <span class="season-banner-symbol" aria-hidden="true">${season.symbol}</span>
         <div class="season-banner-copy">
