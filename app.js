@@ -885,11 +885,12 @@ let siteRgbClockTimer = null;
 function renderSiteRgbClock() {
   const target = document.getElementById("siteRgbClockScreen");
   if (!target || target.dataset.ready === "true") return;
-  const xs = [0, 39, 103, 142, 206, 245];
-  const digits = xs.map((x, i) => buildSevenSegmentDigitMarkup(i, x, 0)).join("");
+  const mainXs = [0, 39, 103, 142];
+  const mainDigits = mainXs.map((x, i) => buildSevenSegmentDigitMarkup(i, x, 0)).join("");
+  const secondsDigits = [0, 39].map((x, i) => buildSevenSegmentDigitMarkup(i + 4, x, 0)).join("");
   const days = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
   target.innerHTML = `
-    <svg class="site-rgb-clock-svg" viewBox="0 0 760 170" role="img" aria-label="ساعة رقمية بتوقيت القاهرة">
+    <svg class="site-rgb-clock-svg" viewBox="0 0 760 170" role="img" aria-label="ساعة RGB رقمية بتوقيت القاهرة">
       <defs>
         <linearGradient id="siteRgbSpectrum" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stop-color="#ff8a00"/>
@@ -907,19 +908,22 @@ function renderSiteRgbClock() {
       <rect x="12" y="8" width="736" height="154" rx="17" fill="#02070c" stroke="#343a40" stroke-width="2"/>
       <rect x="18" y="14" width="724" height="142" rx="13" fill="#050708"/>
       <g class="site-rgb-days">
-        ${days.map((day,i)=>`<text data-clock-day="${day}" x="40" y="${36+i*17}" text-anchor="middle">${day}</text>`).join("")}
+        ${days.map((day,i)=>`<text data-clock-day="${day}" x="42" y="${34+i*18}" text-anchor="middle">${day}</text>`).join("")}
       </g>
-      <g transform="translate(177 27) scale(1.58)" fill="url(#siteRgbSpectrum)" stroke="url(#siteRgbSpectrum)" stroke-linejoin="round" filter="url(#siteRgbGlow)">
-        ${digits}
+      <g transform="translate(105 29) scale(1.72)" fill="url(#siteRgbSpectrum)" stroke="url(#siteRgbSpectrum)" stroke-linejoin="round" filter="url(#siteRgbGlow)">
+        ${mainDigits}
         <g fill="url(#siteRgbSpectrum)" stroke="none">
           <circle cx="91" cy="17" r="2.8"/><circle cx="91" cy="43" r="2.8"/>
-          <circle cx="194" cy="17" r="2.8"/><circle cx="194" cy="43" r="2.8"/>
         </g>
       </g>
-      <text x="676" y="39" text-anchor="middle" class="site-rgb-clock-city">CAIRO</text>
-      <text x="676" y="66" text-anchor="middle" class="site-rgb-clock-zone">EGYPT</text>
-      <text id="siteRgbClockDate" x="428" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
-      <text x="676" y="119" text-anchor="middle" class="site-rgb-clock-mark">KHS</text>
+      <text x="570" y="37" text-anchor="middle" class="site-rgb-clock-city">CAIRO</text>
+      <text x="570" y="53" text-anchor="middle" class="site-rgb-clock-zone">EGYPT</text>
+      <g transform="translate(620 76) scale(.92)" fill="url(#siteRgbSpectrum)" stroke="url(#siteRgbSpectrum)" stroke-linejoin="round" filter="url(#siteRgbGlow)">
+        ${secondsDigits}
+      </g>
+      <text x="710" y="112" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
+      <text id="siteRgbClockDate" x="420" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
+      <text x="570" y="133" text-anchor="middle" class="site-rgb-clock-mark">KHS • RGB</text>
     </svg>`;
   target.dataset.ready = "true";
 }
