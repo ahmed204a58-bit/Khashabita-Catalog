@@ -898,7 +898,7 @@ function renderSiteRgbClock() {
         <clipPath id="siteClockClip"><rect x="18" y="14" width="484" height="142" rx="13"/></clipPath>
       </defs>
       <rect x="12" y="8" width="496" height="154" rx="17" fill="#05090d" stroke="#101820" stroke-width="2"/>
-      <rect x="18" y="14" width="724" height="142" rx="13" fill="url(#siteClockGlass)" stroke="#31505a" stroke-width="1"/>
+      <rect x="18" y="14" width="484" height="142" rx="13" fill="url(#siteClockGlass)" stroke="#31505a" stroke-width="1"/>
       <g clip-path="url(#siteClockClip)">
         <path class="site-clock-glass-wave" d="M-80 22 160 14 310 156 90 156Z" fill="#5ac3d5" opacity=".075"/>
         <path class="site-clock-glass-wave site-clock-glass-wave-two" d="M340 12 520 12 680 156 510 156Z" fill="#9bdde8" opacity=".055"/>
