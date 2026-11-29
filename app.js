@@ -17,12 +17,11 @@ const ADMIN_EMAIL = "ahmed204a58@gmail.com";
 const CLOUDINARY_CLOUD_NAME = "hbbdio2h";
 const CLOUDINARY_UPLOAD_PRESET = "khashabita_products";
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-catalogRuntime.firebaseInitialized = true;
 const provider = new GoogleAuthProvider();
 const $ = id => document.getElementById(id);
 
 const catalogRuntime = window.__KHASHABITA_RUNTIME__ = {
- started: true, firebaseInitialized: false, productsListenerStarted: false,
+ started: true, firebaseInitialized: true, productsListenerStarted: false,
  productsSnapshotReceived: false, productsCount: null, lastError: null
 };
 function showCatalogRuntimeError(stage, error, headline = "تعذر تحميل المنتجات") {
