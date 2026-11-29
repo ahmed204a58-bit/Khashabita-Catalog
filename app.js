@@ -890,14 +890,14 @@ function renderSiteRgbClock() {
   const secondsDigits = [0, 39].map((x, i) => buildSevenSegmentDigitMarkup(i + 4, x, 0)).join("");
   const days = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
   target.innerHTML = `
-    <svg class="site-rgb-clock-svg" viewBox="0 0 760 170" role="img" aria-label="ساعة خشابيتا الرقمية بنظام 12 ساعة بتوقيت القاهرة">
+    <svg class="site-rgb-clock-svg" viewBox="0 0 600 170" role="img" aria-label="ساعة خشابيتا الرقمية بنظام 12 ساعة بتوقيت القاهرة">
       <defs>
         <linearGradient id="siteClockGlass" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#124b5c"/><stop offset=".52" stop-color="#062b3b"/><stop offset="1" stop-color="#03141f"/>
         </linearGradient>
-        <clipPath id="siteClockClip"><rect x="18" y="14" width="724" height="142" rx="13"/></clipPath>
+        <clipPath id="siteClockClip"><rect x="18" y="14" width="564" height="142" rx="13"/></clipPath>
       </defs>
-      <rect x="12" y="8" width="736" height="154" rx="17" fill="#05090d" stroke="#101820" stroke-width="2"/>
+      <rect x="12" y="8" width="576" height="154" rx="17" fill="#05090d" stroke="#101820" stroke-width="2"/>
       <rect x="18" y="14" width="724" height="142" rx="13" fill="url(#siteClockGlass)" stroke="#31505a" stroke-width="1"/>
       <g clip-path="url(#siteClockClip)">
         <path class="site-clock-glass-wave" d="M-80 22 160 14 310 156 90 156Z" fill="#5ac3d5" opacity=".075"/>
@@ -917,8 +917,8 @@ function renderSiteRgbClock() {
       <g transform="translate(535 76) scale(.92)" fill="#ff9a16" stroke="#ff9a16" stroke-linejoin="round">
         ${secondsDigits}
       </g>
-      <text x="625" y="112" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
-      <text id="siteRgbClockDate" x="420" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
+      <text x="535" y="112" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
+      <text id="siteRgbClockDate" x="300" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
     </svg>`;
   target.dataset.ready = "true";
 }
