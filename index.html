@@ -3782,6 +3782,63 @@ html[data-season] .season-banner::after{
  html[data-season] .season-banner::after{animation:none!important}
 }
 
+
+/* Desktop-only seasonal greeting banner refinement.
+   Keep the existing mobile composition unchanged. */
+@media (min-width: 601px) {
+  html[data-season] .season-banner {
+    height: clamp(190px, 18vw, 232px) !important;
+    min-height: 190px !important;
+    max-height: 232px !important;
+    aspect-ratio: auto !important;
+    max-width: 1240px !important;
+    margin: 9px auto 12px !important;
+    padding: 14px 22px !important;
+    border-radius: 18px !important;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.12), transparent 58%),
+      linear-gradient(115deg,
+        color-mix(in srgb, var(--season-primary) 42%, #082e70),
+        color-mix(in srgb, var(--season-secondary) 48%, #082e70),
+        color-mix(in srgb, var(--season-primary) 38%, #061b45)
+      ) !important;
+    box-shadow: 0 12px 28px rgba(4, 30, 72, .22) !important;
+  }
+  html[data-season] .season-greeting-content {
+    width: min(76%, 820px) !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+  }
+  html[data-season] .season-greeting-eyebrow {
+    font-size: clamp(14px, 1.55vw, 19px) !important;
+    color: #eaf6ff !important;
+    text-shadow: 0 2px 8px rgba(0, 12, 38, .8) !important;
+  }
+  html[data-season] .season-greeting-content strong {
+    font-size: clamp(34px, 4.1vw, 49px) !important;
+    line-height: 1.2 !important;
+    color: #fff !important;
+    text-shadow: 0 2px 0 rgba(0, 20, 55, .7), 0 7px 18px rgba(0, 12, 38, .65) !important;
+  }
+  html[data-season] .season-greeting-subtitle {
+    font-size: clamp(15px, 1.45vw, 18px) !important;
+    color: #f4faff !important;
+    text-shadow: 0 2px 8px rgba(0, 12, 38, .8) !important;
+  }
+  html[data-season] .season-greeting-side {
+    width: clamp(76px, 8vw, 104px) !important;
+    top: 12px !important;
+    bottom: 12px !important;
+    align-items: center !important;
+  }
+  html[data-season] .season-greeting-side-left { left: 16px !important; }
+  html[data-season] .season-greeting-side-right { right: 16px !important; }
+  html[data-season] .season-greeting-glow-line {
+    width: min(32%, 210px) !important;
+    margin-top: 3px !important;
+  }
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
