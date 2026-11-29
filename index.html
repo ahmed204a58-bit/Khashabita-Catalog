@@ -3630,6 +3630,37 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  .site-rgb-clock-screen{min-height:0!important;border-radius:7px!important}
 }
 
+
+/* Compact monochrome LCD clock, like the user's reference; retain its position between characters. */
+.site-rgb-clock{
+  width:clamp(190px,52vw,410px)!important;
+  max-width:calc(100% - 122px)!important;
+  padding:3px!important;border-radius:10px!important;
+  background:#171717!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.22)!important;
+}
+.site-rgb-clock::before{display:none!important;animation:none!important}
+.site-rgb-clock-screen{
+  background:#d5d5d5!important;border:1px solid #555!important;
+  border-radius:7px!important;min-height:0!important;
+}
+.site-rgb-clock-svg{width:100%!important;height:auto!important;max-height:none!important}
+.site-rgb-days text{fill:#111!important;font:800 10px Arial,sans-serif!important;opacity:.8!important}
+.site-rgb-days text.is-today{fill:#000!important;filter:none!important;font-weight:900!important}
+.site-rgb-clock-period,.site-rgb-clock-label{
+  fill:#111!important;font:900 12px Arial,sans-serif!important;letter-spacing:.4px!important
+}
+.site-rgb-clock-seconds{fill:#111!important;font:900 10px Arial,sans-serif!important;letter-spacing:.5px!important}
+.site-rgb-clock-date{fill:#111!important;font:900 13px Arial,sans-serif!important;letter-spacing:1.5px!important}
+@media(max-width:600px){
+ .site-rgb-clock{
+  width:clamp(188px,52vw,300px)!important;max-width:calc(100% - 116px)!important;
+  bottom:13px!important;padding:2px!important;border-radius:8px!important;
+ }
+ .site-rgb-clock-screen{border-radius:5px!important}
+ .site-rgb-clock-date{font-size:12px!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3817,7 +3848,7 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=rgb-clock-between-characters-2").then(() => {
+ import("././app.js?v=compact-monochrome-clock-12h-1").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
