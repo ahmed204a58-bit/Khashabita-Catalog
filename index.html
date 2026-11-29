@@ -1013,6 +1013,200 @@ html[data-theme="dark"] .admin-section-button.active{background:linear-gradient(
  .season-admin-heading{flex-wrap:wrap}
  .season-admin-heading>div:first-child{flex:1 1 100%}
 }
+/* Full-scene seasonal decoration layer */
+.season-effects{
+ position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden;
+ contain:layout paint;isolation:isolate
+}
+.season-effects.hidden{display:none!important}
+.season-snowfall{position:absolute;inset:0;overflow:hidden}
+.season-snowfall i{
+ position:absolute;top:-35px;left:var(--snow-left);font-style:normal;
+ font-size:var(--snow-size);line-height:1;color:#fff;opacity:.78;
+ text-shadow:0 0 8px #66bfe8,0 0 15px #fff;
+ animation:season-snow-drop var(--snow-duration) linear var(--snow-delay) infinite
+}
+@keyframes season-snow-drop{
+ 0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+ 9%{opacity:.82}
+ 90%{opacity:.72}
+ 100%{transform:translate3d(var(--snow-drift),110vh,0) rotate(360deg);opacity:0}
+}
+.season-light-garland{position:absolute;top:0;left:-2%;width:104%;height:92px}
+.season-light-wire{
+ position:absolute;top:-33px;left:0;width:100%;height:95px;
+ border-bottom:2px solid #d9f5ff9c;border-radius:0 0 50% 50%;
+ filter:drop-shadow(0 2px 4px #8bdfff88)
+}
+.season-light-garland>i{
+ position:absolute;left:calc(var(--light-index)*6.25%);top:calc(28px + (var(--light-index) % 2)*10px);
+ width:9px;height:13px;border-radius:50% 50% 45% 45%;
+ background:#e7fbff;box-shadow:0 0 7px 3px #b9ecff,0 0 17px 6px #66c9ff8c;
+ animation:season-light-glow 2.2s ease-in-out var(--light-delay) infinite alternate
+}
+@keyframes season-light-glow{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.4)}}
+.season-evergreen{position:absolute;top:-5px;width:min(44vw,340px);height:150px;opacity:.7;filter:drop-shadow(0 5px 7px #04243d44)}
+.season-evergreen svg{width:100%;height:100%}
+.season-evergreen-left{left:-14px;transform:rotate(-2deg)}
+.season-evergreen-right{right:-14px;transform:scaleX(-1) rotate(-2deg)}
+.season-corner-label{position:absolute;top:22px;right:50%;transform:translateX(50%);color:#dff7ff;font-size:22px;letter-spacing:12px;text-shadow:0 0 16px #72d5ff;opacity:.8}
+.season-hanging-lanterns{position:absolute;inset:0 0 auto;height:210px}
+.season-lantern{
+ position:absolute;left:var(--lantern-x);top:-6px;width:var(--lantern-size);
+ transform:translateX(-50%);transform-origin:top center;
+ filter:drop-shadow(0 5px 10px #1aa6c277);
+ animation:season-lantern-sway 5.5s ease-in-out var(--lantern-delay) infinite alternate
+}
+.season-lantern svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes season-lantern-sway{
+ from{transform:translateX(-50%) rotate(-4deg)}
+ to{transform:translateX(-50%) rotate(4deg)}
+}
+.season-crescent{
+ position:absolute;top:108px;right:7%;font-size:63px;line-height:1;
+ color:#e6fbff;text-shadow:0 0 12px #72d9ed,0 0 28px #27aabd;opacity:.85;
+ animation:season-crescent-pulse 4s ease-in-out infinite alternate
+}
+@keyframes season-crescent-pulse{from{filter:drop-shadow(0 0 3px #5ecde0)}to{filter:drop-shadow(0 0 16px #a4f4ff)}}
+.season-star-field,.season-sparkles,.season-geometric-stars{
+ position:absolute;top:42%;left:0;width:100%;text-align:center;
+ color:#dff9ff;font-size:23px;letter-spacing:9px;opacity:.42;
+ text-shadow:0 0 12px currentColor
+}
+.season-fireworks{
+ position:absolute;top:17%;font-size:clamp(38px,8vw,90px);color:#d9f6ff;
+ text-shadow:0 0 9px #fff,0 0 24px #54d7ff;
+ animation:season-firework-pop 2.6s ease-in-out infinite
+}
+.season-fireworks-left{left:8%}
+.season-fireworks-right{right:9%;top:30%;animation-delay:-1.2s}
+@keyframes season-firework-pop{
+ 0%,100%{opacity:.25;transform:scale(.65) rotate(0)}
+ 50%{opacity:.9;transform:scale(1.08) rotate(45deg)}
+}
+.season-floating-hearts,.season-floating-flowers{position:absolute;inset:0;overflow:hidden}
+.season-floating-hearts i,.season-floating-flowers i{
+ position:absolute;top:110vh;left:var(--heart-x, var(--flower-x));
+ font-style:normal;font-size:var(--heart-size, var(--flower-size));
+ opacity:.35;animation:season-float-up var(--heart-duration, var(--flower-duration)) linear var(--heart-delay, var(--flower-delay)) infinite;
+ text-shadow:0 2px 10px currentColor
+}
+.season-floating-hearts i{color:#ed5b98}
+.season-floating-flowers i{color:#cf78ae}
+@keyframes season-float-up{
+ 0%{transform:translate3d(0,0,0) rotate(0);opacity:0}
+ 12%{opacity:.45}
+ 88%{opacity:.35}
+ 100%{transform:translate3d(22px,-125vh,0) rotate(45deg);opacity:0}
+}
+.season-heart-garland{
+ position:absolute;top:12px;left:0;width:100%;text-align:center;
+ color:#f18ab7;font-size:25px;letter-spacing:12px;text-shadow:0 0 12px #ffc4dc
+}
+.season-floral-vine{
+ position:absolute;top:12px;width:42%;height:90px;
+ color:#a9d9d0;font-size:25px;letter-spacing:8px;opacity:.85;
+ text-shadow:0 0 9px #c7fff0
+}
+.season-floral-left{left:-18px;transform:rotate(10deg)}
+.season-floral-right{right:-18px;transform:scaleX(-1) rotate(10deg)}
+.season-geometric-stars{top:18%;font-size:25px;color:#d4f5e9;opacity:.7}
+.season-side-ornament{
+ position:absolute;top:32%;font-size:clamp(42px,8vw,85px);
+ color:#c5eee2;opacity:.26;text-shadow:0 0 16px #7ed4bd
+}
+.season-side-ornament-left{left:3%}
+.season-side-ornament-right{right:3%}
+
+/* Seasonal page backgrounds and subtle matching surfaces */
+html[data-season="christmas"] body{
+ background-color:#eef7fb;
+ background-image:radial-gradient(circle at 12px 12px,#c4e2f2 1.4px,transparent 1.8px),
+ radial-gradient(circle at 32px 36px,#d7eaf5 1px,transparent 1.5px),
+ linear-gradient(180deg,#e8f5fc 0%,#f9fcff 55%,#e8f3fa 100%);
+ background-size:48px 48px,64px 64px,100% 100%;
+}
+html[data-season="new-year"] body{
+ background-color:#eff8ff;
+ background-image:radial-gradient(circle at 15px 15px,#d7eafa 1px,transparent 1.6px),
+ radial-gradient(circle at 36px 32px,#fff 2px,transparent 3px),
+ linear-gradient(180deg,#e8f5ff 0%,#fbfdff 58%,#e9f4ff 100%);
+ background-size:54px 54px,82px 82px,100% 100%;
+}
+html[data-season="ramadan"] body{
+ background-color:#e9f5f6;
+ background-image:radial-gradient(circle at 1px 1px,#a8d6d6 1px,transparent 1.7px),
+ repeating-linear-gradient(45deg,transparent 0 25px,#b8e0df33 26px 27px,transparent 28px 50px),
+ linear-gradient(180deg,#e3f3f5 0%,#f7fbfc 58%,#e4f2f4 100%);
+ background-size:32px 32px,72px 72px,100% 100%;
+}
+html[data-season="eid-fitr"] body{
+ background-color:#eaf7f3;
+ background-image:radial-gradient(circle at 16px 16px,#aedfd4 1.2px,transparent 1.8px),
+ repeating-linear-gradient(45deg,transparent 0 29px,#b9e3d633 30px 31px,transparent 32px 58px),
+ linear-gradient(180deg,#e6f7f2 0%,#fbfefd 58%,#e8f6f1 100%);
+ background-size:40px 40px,84px 84px,100% 100%;
+}
+html[data-season="eid-adha"] body{
+ background-color:#edf6f1;
+ background-image:radial-gradient(circle at 18px 18px,#b8d9c9 1.2px,transparent 1.8px),
+ repeating-linear-gradient(135deg,transparent 0 30px,#b9d9c733 31px 32px,transparent 33px 60px),
+ linear-gradient(180deg,#e8f5ed 0%,#fbfdfb 60%,#e9f4ed 100%);
+ background-size:44px 44px,88px 88px,100% 100%;
+}
+html[data-season="valentines"] body{
+ background-color:#fff1f6;
+ background-image:radial-gradient(circle at 20px 20px,#f5c5d8 1.3px,transparent 1.8px),
+ linear-gradient(180deg,#ffedf4 0%,#fffafd 58%,#fbeaf1 100%);
+ background-size:46px 46px,100% 100%;
+}
+html[data-season="mothers-day"] body{
+ background-color:#f8f0f8;
+ background-image:radial-gradient(circle at 16px 16px,#e6cce2 1.3px,transparent 1.8px),
+ radial-gradient(circle at 34px 37px,#d6e7dc 1px,transparent 1.8px),
+ linear-gradient(180deg,#f7edf7 0%,#fffaff 58%,#f3edf7 100%);
+ background-size:46px 46px,66px 66px,100% 100%;
+}
+html[data-theme="dark"][data-season="christmas"] body,
+html[data-theme="dark"][data-season="new-year"] body{background:linear-gradient(180deg,#11263a,#152b40 55%,#10243a)!important}
+html[data-theme="dark"][data-season="ramadan"] body,
+html[data-theme="dark"][data-season="eid-fitr"] body,
+html[data-theme="dark"][data-season="eid-adha"] body{background:linear-gradient(180deg,#102b35,#142d3b 55%,#102b35)!important}
+html[data-theme="dark"][data-season="valentines"] body,
+html[data-theme="dark"][data-season="mothers-day"] body{background:linear-gradient(180deg,#332033,#241c30 55%,#322335)!important}
+html[data-season="christmas"] .card,
+html[data-season="new-year"] .card{border-color:#c8e0ef;box-shadow:0 6px 20px #3b83aa18}
+html[data-season="ramadan"] .card,
+html[data-season="eid-fitr"] .card,
+html[data-season="eid-adha"] .card{border-color:#c5e2dc;box-shadow:0 6px 20px #278b8318}
+html[data-season="valentines"] .card{border-color:#f1d2df;box-shadow:0 6px 20px #c65f8a16}
+html[data-season="mothers-day"] .card{border-color:#ead8e8;box-shadow:0 6px 20px #9b669716}
+html[data-season="ramadan"] .season-banner,
+html[data-season="eid-fitr"] .season-banner,
+html[data-season="eid-adha"] .season-banner{border-color:#b7eeee;box-shadow:0 8px 25px #0e6f7b24}
+html[data-season="christmas"] .season-banner,
+html[data-season="new-year"] .season-banner{border-color:#d5f0ff;box-shadow:0 8px 25px #2277a824}
+html[data-season="valentines"] .season-banner,
+html[data-season="mothers-day"] .season-banner{border-color:#ffe0eb;box-shadow:0 8px 25px #bd5b891d}
+
+@media(max-width:600px){
+ .season-effects{z-index:25}
+ .season-evergreen{width:46vw;height:86px;opacity:.58}
+ .season-light-garland{height:72px}
+ .season-light-wire{height:76px;top:-32px}
+ .season-light-garland>i{width:7px;height:10px}
+ .season-hanging-lanterns{height:155px}
+ .season-lantern{width:calc(var(--lantern-size)*.72)}
+ .season-crescent{top:88px;right:4%;font-size:46px}
+ .season-star-field{top:34%;font-size:16px;letter-spacing:3px}
+ .season-fireworks{top:20%;font-size:48px}
+ .season-floral-vine{font-size:17px;letter-spacing:3px}
+ .season-heart-garland{font-size:18px;letter-spacing:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .season-effects *{animation:none!important}
+ .season-snowfall i,.season-floating-hearts i,.season-floating-flowers i{display:none!important}
+}
 /* Khashabita Seasons — automatic occasion identity */
 .season-banner{
  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
@@ -1075,6 +1269,7 @@ html[data-season="mothers-day"] .season-banner{background:
 
 </style></head>
 <body>
+<div id="seasonEffects" class="season-effects hidden" aria-hidden="true"></div>
 <header class="hero" aria-label="بنر خشابيتا CNC">
   <img class="hero-banner" src="khashabita-banner-new.png.png" alt="أحمد خشابيتا - كتالوج المنتجات الخشبية - قص ليزر CO2">
   <div class="top-actions"><button id="adminBtn" aria-label="دخول الإدارة">دخول الإدارة</button></div>
@@ -1170,6 +1365,7 @@ html[data-season="mothers-day"] .season-banner{background:
   <label class="season-admin-label" for="seasonMode">طريقة عرض المناسبة</label>
   <select id="seasonMode">
     <option value="auto">تلقائي حسب تاريخ المناسبة</option>
+    <option value="christmas">الكريسماس</option>
     <option value="none">إيقاف أجواء المناسبات</option>
     <option value="new-year">رأس السنة</option>
     <option value="ramadan">رمضان</option>
@@ -1251,7 +1447,7 @@ html[data-season="mothers-day"] .season-banner{background:
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons3"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons4"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
