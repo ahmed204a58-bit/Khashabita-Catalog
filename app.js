@@ -951,6 +951,56 @@ function buildWinterBannerArtworkSVG() {
   <path d="M40 21Q9 7 20-7q16-8 26 20 13-31 29-18 8 17-35 26Z" fill="#2ac58d" stroke="#fff" stroke-width="2"/>
  </g>
  <g transform="translate(1080 198)"><path d="M0 15h62v42H0Z" fill="#226fc3" stroke="#fff" stroke-width="3"/><path d="M25 15h12v42H25Z" fill="#fff0b8"/><path d="M0 29h62v8H0Z" fill="#fff0b8"/></g>
+
+ <!-- 3D-style animated reindeer -->
+ <g transform="translate(210 145) scale(.72)">
+  <g class="winter-reindeer-motion">
+   <ellipse cx="115" cy="96" rx="95" ry="17" fill="#123b64" opacity=".24"/>
+   <path d="M48 69Q28 43 42 18l22-8 30 24 45 5 27 27-14 24-77 1Z" fill="#a85a27" stroke="#6d351d" stroke-width="5"/>
+   <path d="M50 69 40 121l12 3 24-47m26 0 7 47 13-1 3-49m33-3 13 47 13-2-5-56" fill="none" stroke="#87431f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M40 20Q18-1 27-22m7 18Q0-18 1-39m27 20Q52-37 45-53m-12 31Q-4-48-17-55" fill="none" stroke="#f6d78b" stroke-width="7" stroke-linecap="round"/>
+   <path d="M65 24Q45 4 56-15m8 15Q37-21 43-37m20 26Q84-31 80-47" fill="none" stroke="#f6d78b" stroke-width="6" stroke-linecap="round"/>
+   <path d="M130 31q28-32 52-10l12 22-15 31-43-4Z" fill="#bd6c31" stroke="#6d351d" stroke-width="5"/>
+   <path d="M173 27q15-9 22 5l-10 19-17-6Z" fill="#f7d7c5"/>
+   <ellipse cx="186" cy="50" rx="13" ry="10" fill="#d7192d"/>
+   <circle cx="166" cy="34" r="5" fill="#fff"/><circle cx="168" cy="34" r="2.5" fill="#16253b"/>
+   <path d="M41 57q-18 2-25-15" fill="none" stroke="#a85a27" stroke-width="8" stroke-linecap="round"/>
+   <path d="M51 56q70 30 119 5" fill="none" stroke="#c51d36" stroke-width="14" stroke-linecap="round"/>
+   <circle cx="81" cy="66" r="5" fill="#ffdb78"/><circle cx="132" cy="66" r="5" fill="#ffdb78"/>
+  </g>
+ </g>
+ <!-- Santa and the polished red-and-gold sleigh -->
+ <g transform="translate(760 146) scale(.62)">
+  <g class="winter-sleigh-motion">
+   <ellipse cx="190" cy="142" rx="205" ry="20" fill="#0b3962" opacity=".24"/>
+   <path d="M4 113q-34 28 7 47h319q41-10 13-42l-29-18H36Z" fill="none" stroke="#f5c64e" stroke-width="13" stroke-linecap="round"/>
+   <path d="M26 60h265q38 0 31 35l-16 48H67Q14 128 26 60Z" fill="#c91632" stroke="#ffd45d" stroke-width="10"/>
+   <path d="M48 75h233q20 0 14 23l-8 22H77Q39 116 48 75Z" fill="#ed3146" stroke="#ff9b65" stroke-width="4"/>
+   <path d="M36 58q-18-33 8-44l34 12 17-27 20 25 35-17 19 27 43-7 16 25" fill="none" stroke="#f7c94d" stroke-width="10" stroke-linecap="round"/>
+   <g transform="translate(95 -8)">
+    <path d="M48 63q-43 7-46 51l22 34h88l23-37q-7-45-50-49Z" fill="#d71935" stroke="#8d1027" stroke-width="5"/>
+    <path d="M34 40q-6-34 25-42 36-7 52 22l-5 35-67 8Z" fill="#f1bd91" stroke="#d58c65" stroke-width="4"/>
+    <path d="M22 40q-19-39 20-58 40-20 69 13l-4 16q-35-15-65 8Z" fill="#d71935" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M39-9q38-23 66 3l-11 11q-25-12-49 5Z" fill="#fff"/>
+    <path d="M37 55q-2 48 31 50 40-1 44-47-17 22-39 17-20 1-36-20Z" fill="#fff" stroke="#dceeff" stroke-width="4"/>
+    <circle cx="54" cy="34" r="6" fill="#fff"/><circle cx="86" cy="34" r="6" fill="#fff"/>
+    <circle cx="56" cy="34" r="3" fill="#26384d"/><circle cx="88" cy="34" r="3" fill="#26384d"/>
+    <path d="M61 49q12 12 24 0" fill="none" stroke="#9b3d39" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10 81q-25-12-19-38 5-17 24-13 18 7 13 27l-5 23Z" fill="#d71935" stroke="#fff" stroke-width="7"/>
+    <path d="M-5 40q-12-26 8-31 15 1 15 17" fill="none" stroke="#d71935" stroke-width="17" stroke-linecap="round"/>
+   </g>
+   <g transform="translate(250 8)">
+    <path d="M0 35h67v60H0Z" fill="#2478d4" stroke="#ffd65b" stroke-width="5"/>
+    <path d="M26 35h15v60H26Z" fill="#ffd65b"/><path d="M0 55h67v12H0Z" fill="#ffd65b"/>
+    <path d="M33 34Q6 17 19 3q16-9 21 21Q55-7 69 7q8 18-36 27Z" fill="#e62c45" stroke="#fff" stroke-width="3"/>
+   </g>
+   <path d="M-6 118q-35-15-43 12 3 28 39 23" fill="none" stroke="#f6ca52" stroke-width="11" stroke-linecap="round"/>
+  </g>
+ </g>
+ <g class="winter-snow-drift" fill="#fff" opacity=".95">
+  <circle cx="420" cy="35" r="4"/><circle cx="530" cy="88" r="3"/><circle cx="680" cy="30" r="4"/>
+  <circle cx="740" cy="102" r="3"/><circle cx="930" cy="34" r="4"/><circle cx="1030" cy="116" r="3"/>
+ </g>
  <g fill="#fff"><path d="M285 45l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="M870 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><circle cx="340" cy="119" r="3"/><circle cx="840" cy="137" r="3"/><circle cx="740" cy="52" r="2.5"/></g>
  </svg>`;
 }
