@@ -3300,6 +3300,58 @@ html[data-season="new-year"] .season-banner{aspect-ratio:16/6.45!important}
   .season-banner-tag{animation:none!important}
 }
 
+
+/* Compact seasonal banners and visible ambient motion across every occasion. */
+.season-banner{
+  min-height:0!important;
+  padding:6px 12px!important;
+  background-size:240% 240%!important;
+  animation:season-background-flow 11s ease-in-out infinite!important;
+}
+.season-banner::before{
+  z-index:0!important;inset:0!important;width:auto!important;height:auto!important;
+  border:0!important;border-radius:inherit!important;
+  background:linear-gradient(112deg,transparent 8%,rgba(255,255,255,.02) 34%,rgba(168,235,255,.25) 48%,rgba(255,255,255,.06) 54%,transparent 76%)!important;
+  transform:translateX(-115%)!important;
+  animation:season-light-sweep 6s ease-in-out infinite!important;
+}
+.season-banner::after{
+  z-index:0!important;inset:-35% -20%!important;width:auto!important;height:auto!important;
+  border:0!important;border-radius:50%!important;
+  background:radial-gradient(ellipse at 20% 50%,rgba(255,255,255,.13),transparent 38%),radial-gradient(ellipse at 80% 45%,rgba(92,211,255,.18),transparent 42%)!important;
+  animation:season-glow-drift 8s ease-in-out infinite alternate!important;
+}
+.season-banner-inner{min-height:78px!important;padding:8px 12px!important;position:relative!important;z-index:1!important}
+.season-banner-inner>*{position:relative;z-index:1}
+.new-year-text-only{position:relative;z-index:1}
+@keyframes season-background-flow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes season-light-sweep{
+  0%{transform:translateX(-115%)}
+  58%,100%{transform:translateX(115%)}
+}
+@keyframes season-glow-drift{
+  from{transform:translate3d(-2%,0,0) scale(.96);opacity:.55}
+  to{transform:translate3d(2%,2%,0) scale(1.05);opacity:1}
+}
+/* Reduce the oversized blue panel further on phones and desktop. */
+html[data-season="new-year"] .season-banner{
+  aspect-ratio:16/7.25!important;
+  padding:7px 10px!important;
+}
+html[data-season="new-year"] .new-year-text-only{gap:3px!important}
+@media(max-width:600px){
+  .season-banner{padding:5px 9px!important}
+  .season-banner-inner{min-height:72px!important;padding:6px 9px!important;gap:7px!important}
+  html[data-season="new-year"] .season-banner{aspect-ratio:16/8.25!important}
+  html[data-season="new-year"] .new-year-text-only{gap:2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .season-banner,.season-banner::before,.season-banner::after{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3483,7 +3535,7 @@ html[data-season="new-year"] .season-banner{aspect-ratio:16/6.45!important}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("./app.js?v=all-seasons-motion-1").then(() => {
+ import("./app.js?v=all-seasons-digital-clock-motion-2").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
