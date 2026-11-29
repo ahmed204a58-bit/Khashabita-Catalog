@@ -480,30 +480,7 @@ function buildSeasonCenterpieceSVG(seasonKey) {
       <path d="M90 27l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff7d3" stroke="#8fcbe8" stroke-width="1.5"/>
       <g fill="#fff"><circle cx="22" cy="35" r="2.5"/><circle cx="160" cy="26" r="2"/><path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
     </svg>`,
-    "new-year": `<svg viewBox="0 0 420 150" role="presentation" aria-hidden="true" class="ny-digital-clock-svg">
-      <defs>
-        <filter id="ny-led-glow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2.2" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <linearGradient id="ny-clock-bezel" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#34302d"/><stop offset=".5" stop-color="#151311"/><stop offset="1" stop-color="#292522"/>
-        </linearGradient>
-      </defs>
-      <rect x="5" y="7" width="410" height="136" rx="12" fill="#071a31" opacity=".22"/>
-      <rect x="8" y="4" width="404" height="136" rx="11" fill="url(#ny-clock-bezel)" stroke="#625c55" stroke-width="1.4"/>
-      <rect x="14" y="10" width="392" height="124" rx="7" fill="#171615" stroke="#080808" stroke-width="1"/>
-      <text x="35" y="59" fill="#f5f2e9" font-size="12" font-family="Arial,sans-serif" font-weight="800" id="ny-clock-period">PM</text>
-      <g filter="url(#ny-led-glow)" fill="#f7f5ed" stroke="#f7f5ed" stroke-linejoin="round">
-        ${[82,126,190,234,298,342].map((x,i)=>buildSevenSegmentDigitMarkup(i,x,25)).join("")}
-      </g>
-      <g fill="#f7f5ed">
-        <circle cx="178" cy="43" r="3.2"/><circle cx="178" cy="66" r="3.2"/>
-        <circle cx="286" cy="43" r="3.2"/><circle cx="286" cy="66" r="3.2"/>
-      </g>
-      <text id="ny-clock-weekday" x="210" y="91" text-anchor="middle" fill="#f3f1e9" font-size="11" font-family="Arial,sans-serif" font-weight="800" letter-spacing="1.4">SUN</text>
-      <text id="ny-clock-date" x="210" y="119" text-anchor="middle" fill="#f3f1e9" font-size="17" font-family="Arial,sans-serif" font-weight="900" letter-spacing="2">29 NOV 2026</text>
-    </svg>`,
+    "new-year": "",
     "eid-fitr": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
       <defs>
         <linearGradient id="ef-crescent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2ad"/><stop offset=".55" stop-color="#e9b84f"/><stop offset="1" stop-color="#b7792e"/></linearGradient>
@@ -904,18 +881,59 @@ function buildSeasonSocialScene(seasonKey) {
     ${extra}`;
 }
 
-let newYearClockTimer = null;
+let siteRgbClockTimer = null;
+function renderSiteRgbClock() {
+  const target = document.getElementById("siteRgbClockScreen");
+  if (!target || target.dataset.ready === "true") return;
+  const xs = [0, 39, 103, 142, 206, 245];
+  const digits = xs.map((x, i) => buildSevenSegmentDigitMarkup(i, x, 0)).join("");
+  const days = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
+  target.innerHTML = `
+    <svg class="site-rgb-clock-svg" viewBox="0 0 760 170" role="img" aria-label="ساعة رقمية بتوقيت القاهرة">
+      <defs>
+        <linearGradient id="siteRgbSpectrum" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ff8a00"/>
+          <stop offset="18%" stop-color="#ffe600"/>
+          <stop offset="38%" stop-color="#56ff32"/>
+          <stop offset="58%" stop-color="#00e9c7"/>
+          <stop offset="78%" stop-color="#00baff"/>
+          <stop offset="100%" stop-color="#d94cff"/>
+        </linearGradient>
+        <filter id="siteRgbGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect x="12" y="8" width="736" height="154" rx="17" fill="#02070c" stroke="#343a40" stroke-width="2"/>
+      <rect x="18" y="14" width="724" height="142" rx="13" fill="#050708"/>
+      <g class="site-rgb-days">
+        ${days.map((day,i)=>`<text data-clock-day="${day}" x="40" y="${36+i*17}" text-anchor="middle">${day}</text>`).join("")}
+      </g>
+      <g transform="translate(177 27) scale(1.58)" fill="url(#siteRgbSpectrum)" stroke="url(#siteRgbSpectrum)" stroke-linejoin="round" filter="url(#siteRgbGlow)">
+        ${digits}
+        <g fill="url(#siteRgbSpectrum)" stroke="none">
+          <circle cx="91" cy="17" r="2.8"/><circle cx="91" cy="43" r="2.8"/>
+          <circle cx="194" cy="17" r="2.8"/><circle cx="194" cy="43" r="2.8"/>
+        </g>
+      </g>
+      <text x="676" y="39" text-anchor="middle" class="site-rgb-clock-city">CAIRO</text>
+      <text x="676" y="66" text-anchor="middle" class="site-rgb-clock-zone">EGYPT</text>
+      <text id="siteRgbClockDate" x="428" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
+      <text x="676" y="119" text-anchor="middle" class="site-rgb-clock-mark">KHS</text>
+    </svg>`;
+  target.dataset.ready = "true";
+}
 function updateNewYearClock() {
-  const clock = document.querySelector(".season-centerpiece-new-year");
+  const clock = document.getElementById("siteRgbClockScreen");
   if (!clock) return;
+  renderSiteRgbClock();
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit",
     day: "2-digit", month: "short", year: "numeric", weekday: "short",
-    hourCycle: "h12"
+    hourCycle: "h23"
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  const digits = ((Number(values.hour) % 12) || 12).toString().padStart(2, "0")
-    + (values.minute || "00") + (values.second || "00");
+  const digits = (values.hour || "00") + (values.minute || "00") + (values.second || "00");
   const lit = {
     "0":"abcdef", "1":"bc", "2":"abged", "3":"abgcd", "4":"fgbc",
     "5":"afgcd", "6":"afgecd", "7":"abc", "8":"abcdefg", "9":"abfgcd"
@@ -925,20 +943,21 @@ function updateNewYearClock() {
     if (!group) continue;
     const active = lit[digits[i]] || "";
     group.querySelectorAll("[data-clock-segment]").forEach(segment => {
-      segment.setAttribute("opacity", active.includes(segment.dataset.clockSegment) ? "1" : ".1");
+      segment.setAttribute("opacity", active.includes(segment.dataset.clockSegment) ? "1" : ".08");
     });
   }
-  const period = clock.querySelector("#ny-clock-period");
-  const weekday = clock.querySelector("#ny-clock-weekday");
-  const date = clock.querySelector("#ny-clock-date");
-  if (period) period.textContent = Number(values.hour) >= 12 ? "PM" : "AM";
-  if (weekday) weekday.textContent = (values.weekday || "").toUpperCase();
+  const weekday = (values.weekday || "").toUpperCase();
+  clock.querySelectorAll("[data-clock-day]").forEach(day => {
+    day.classList.toggle("is-today", day.dataset.clockDay === weekday);
+  });
+  const date = clock.querySelector("#siteRgbClockDate");
   if (date) date.textContent = `${values.day} ${(values.month || "").toUpperCase()} ${values.year}`;
 }
 function startNewYearClock() {
-  if (newYearClockTimer) clearInterval(newYearClockTimer);
+  if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
+  renderSiteRgbClock();
   updateNewYearClock();
-  newYearClockTimer = setInterval(updateNewYearClock, 1000);
+  siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
 }
 
 function renderSeasonDecorations(seasonKey) {
@@ -1066,8 +1085,7 @@ function applySeasonTheme(mode, isPreview = false) {
   const season = seasonKey ? SEASON_OPTIONS[seasonKey] : null;
   document.documentElement.dataset.season = seasonKey || "none";
   renderSeasonDecorations(seasonKey);
-  if (seasonKey === "new-year") startNewYearClock();
-  else if (newYearClockTimer) { clearInterval(newYearClockTimer); newYearClockTimer = null; }
+  // Permanent RGB clock runs independently of seasonal themes.
   document.documentElement.style.setProperty("--season-primary", season?.colors[0] || "#082e70");
   document.documentElement.style.setProperty("--season-secondary", season?.colors[1] || "#0879dc");
   document.documentElement.style.setProperty("--season-soft", season?.colors[2] || "#eaf4ff");
@@ -1994,3 +2012,7 @@ async function updateVisitorCounter() {
     counter.title = "عداد الزيارات غير متاح مؤقتًا";
   }
 }
+
+
+// Permanent site clock: always visible, independent of seasonal banners.
+startNewYearClock(); // permanent site clock
