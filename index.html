@@ -3548,6 +3548,55 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  html[data-season="new-year"] .season-centerpiece svg{max-height:105px!important}
 }
 
+
+/* Permanent RGB seven-segment clock inspired by the supplied wall-clock reference. */
+.site-rgb-clock{
+  position:relative;z-index:3;
+  width:min(100% - 24px,760px);
+  margin:14px auto 16px;
+  padding:7px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#f4f8ff,#cbd9e8 45%,#fff);
+  box-shadow:0 8px 24px rgba(9,35,70,.16),0 0 22px rgba(0,214,255,.13);
+  isolation:isolate;
+}
+.site-rgb-clock::before{
+  content:"";position:absolute;inset:9px 10%;z-index:-1;
+  border-radius:18px;
+  background:linear-gradient(90deg,#ff8a00,#dfff00,#20ff78,#00dfff,#4d73ff,#e34dff);
+  filter:blur(17px);opacity:.34;
+  animation:site-rgb-halo 7s ease-in-out infinite alternate;
+}
+.site-rgb-clock-screen{
+  overflow:hidden;border-radius:15px;
+  background:linear-gradient(180deg,#101112,#030506);
+  border:1px solid #59616a;
+  min-height:132px;
+  display:flex;align-items:center;justify-content:center;
+}
+.site-rgb-clock-svg{display:block;width:100%;height:auto;max-height:170px}
+.site-rgb-days text{
+  fill:#f4f5f6;font:800 10px Arial,sans-serif;letter-spacing:.4px;
+  opacity:.85;transition:fill .25s,filter .25s;
+}
+.site-rgb-days text.is-today{
+  fill:#e35cff;filter:drop-shadow(0 0 4px #df4dff);opacity:1;
+}
+.site-rgb-clock-city{fill:#35dfff;font:900 11px Arial,sans-serif;letter-spacing:1.5px}
+.site-rgb-clock-zone{fill:#ad71ff;font:800 9px Arial,sans-serif;letter-spacing:1.4px}
+.site-rgb-clock-date{fill:#dceaff;font:900 13px Arial,sans-serif;letter-spacing:2px}
+.site-rgb-clock-mark{fill:#62ffd4;font:900 17px Arial,sans-serif;letter-spacing:2px}
+@keyframes site-rgb-halo{
+  from{opacity:.22;transform:scale(.96)}
+  to{opacity:.48;transform:scale(1.04)}
+}
+@media(max-width:600px){
+ .site-rgb-clock{width:calc(100% - 20px);margin:10px auto 12px;padding:5px;border-radius:17px}
+ .site-rgb-clock-screen{min-height:96px;border-radius:12px}
+ .site-rgb-clock-svg{width:100%;max-height:125px}
+}
+@media(prefers-reduced-motion:reduce){.site-rgb-clock::before{animation:none!important}}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -3574,6 +3623,12 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
   <strong id="visitorCount">...</strong>
 </div>
 </div><!-- نهاية شريط أيقونات السوشيال والعداد -->
+<section id="siteRgbClock" class="site-rgb-clock" aria-label="ساعة خشابيتا الرقمية">
+  <div id="siteRgbClockScreen" class="site-rgb-clock-screen" role="timer" aria-live="off">
+    <span class="site-rgb-clock-fallback">K H S</span>
+  </div>
+</section>
+
 
 <section id="seasonBanner" class="season-banner hidden" aria-live="polite" aria-label="مناسبة خشابيتا"></section>
 
@@ -3731,7 +3786,7 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=newyear-lcd-clock-1").then(() => {
+ import("././app.js?v=permanent-rgb-clock-1").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
