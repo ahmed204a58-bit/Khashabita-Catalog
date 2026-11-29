@@ -481,7 +481,15 @@ function buildSeasonCenterpieceSVG(seasonKey) {
       <g stroke="#275b86" stroke-width="2.2" stroke-linecap="round">
         <path d="M90 40v5m0 40v5M65 65h5m40 0h5M72 47l4 4m28 28 4 4m0-36-4 4m-28 28-4 4"/>
       </g>
-      <path d="M90 65V43M90 65l-19 13" stroke="#164b7d" stroke-width="4" stroke-linecap="round"/>
+      <g id="ny-clock-hour-hand" transform="rotate(0 90 65)">
+        <path d="M90 65V49" stroke="#164b7d" stroke-width="4.5" stroke-linecap="round"/>
+      </g>
+      <g id="ny-clock-minute-hand" transform="rotate(0 90 65)">
+        <path d="M90 65V42" stroke="#164b7d" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g id="ny-clock-second-hand" transform="rotate(0 90 65)">
+        <path d="M90 70V38" stroke="#e45c67" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
       <circle cx="90" cy="65" r="4.5" fill="#f9d47e" stroke="#fff" stroke-width="1.5"/>
       <path d="M90 14l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff4bc" stroke="#8abfe0" stroke-width="1.5"/>
       <g fill="#fff"><circle cx="53" cy="18" r="2.5"/><circle cx="131" cy="16" r="2.5"/><circle cx="151" cy="91" r="2"/></g>
@@ -886,6 +894,33 @@ function buildSeasonSocialScene(seasonKey) {
     ${extra}`;
 }
 
+let newYearClockTimer = null;
+function updateNewYearClock() {
+  const hourHand = document.getElementById("ny-clock-hour-hand");
+  const minuteHand = document.getElementById("ny-clock-minute-hand");
+  const secondHand = document.getElementById("ny-clock-second-hand");
+  if (!hourHand || !minuteHand || !secondHand) return;
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
+  const second = values.second || 0;
+  const minute = values.minute || 0;
+  const hour = values.hour || 0;
+  const secondAngle = second * 6;
+  const minuteAngle = minute * 6 + second * 0.1;
+  const hourAngle = (hour % 12) * 30 + minute * 0.5;
+  secondHand.setAttribute("transform", `rotate(${secondAngle} 90 65)`);
+  minuteHand.setAttribute("transform", `rotate(${minuteAngle} 90 65)`);
+  hourHand.setAttribute("transform", `rotate(${hourAngle} 90 65)`);
+}
+function startNewYearClock() {
+  if (newYearClockTimer) clearInterval(newYearClockTimer);
+  updateNewYearClock();
+  newYearClockTimer = setInterval(updateNewYearClock, 1000);
+}
+
 function renderSeasonDecorations(seasonKey) {
   const bannerLayer = $("seasonBannerDecor");
   const fallingLayer = $("seasonFallEffects");
@@ -1011,6 +1046,8 @@ function applySeasonTheme(mode, isPreview = false) {
   const season = seasonKey ? SEASON_OPTIONS[seasonKey] : null;
   document.documentElement.dataset.season = seasonKey || "none";
   renderSeasonDecorations(seasonKey);
+  if (seasonKey === "new-year") startNewYearClock();
+  else if (newYearClockTimer) { clearInterval(newYearClockTimer); newYearClockTimer = null; }
   document.documentElement.style.setProperty("--season-primary", season?.colors[0] || "#082e70");
   document.documentElement.style.setProperty("--season-secondary", season?.colors[1] || "#0879dc");
   document.documentElement.style.setProperty("--season-soft", season?.colors[2] || "#eaf4ff");
