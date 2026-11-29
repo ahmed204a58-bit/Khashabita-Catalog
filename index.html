@@ -1494,6 +1494,148 @@ html[data-season="mothers-day"] .social-strip{
  .season-social-side{animation:none!important}
 }
 
+/* Hand-crafted cartoon scene: richer depth, scale and movement on mobile */
+html[data-season]:not([data-season="none"]) .social-strip{
+ min-height:174px!important;
+ padding:12px 10px 18px!important;
+ background-size:cover;
+}
+.season-social-side{
+ width:clamp(82px,20vw,142px);
+ height:142px;
+ bottom:0;
+ filter:drop-shadow(0 7px 10px #0a315a55);
+ animation:season-character-bob 3.1s ease-in-out infinite alternate;
+}
+.season-social-side>svg{
+ width:100%;height:100%;max-height:142px;overflow:visible;
+}
+.season-social-left{left:1.5%}
+.season-social-right{right:1.5%}
+.season-social-side .scene-mini{position:absolute;bottom:0;width:72px;height:66px}
+.season-social-side .scene-mini svg{width:100%;height:100%;overflow:visible}
+.season-social-side .mosque-mini{left:-25px}
+.season-social-side .cannon-mini{right:-27px;width:82px;height:55px}
+.season-social-scene::after{
+ content:"";position:absolute;inset:auto 0 0;height:36px;pointer-events:none;
+ background:linear-gradient(180deg,transparent,#ffffff38)
+}
+.season-social-scene::before{
+ z-index:1;pointer-events:none
+}
+.social-strip>a,.social-strip>button,.social-strip>.visitor-counter{
+ position:relative;z-index:3!important
+}
+.social-strip>a{
+ width:44px!important;height:44px!important;border-radius:15px!important;
+ border:1px solid #ffffff!important;
+ box-shadow:0 5px 13px #0b315426, inset 0 1px 0 #fff!important;
+}
+.social-strip>button.theme-toggle{
+ min-width:44px;min-height:44px;border-radius:15px;
+ box-shadow:0 5px 13px #0b315426
+}
+.social-strip>.visitor-counter{
+ border:1px solid #c6def1;border-radius:22px;
+ box-shadow:0 5px 15px #0b315420;
+}
+html[data-season="christmas"] .social-strip{
+ background:
+  radial-gradient(circle at 10% 88%,#ffffffc9 0 2px,transparent 3px),
+  radial-gradient(circle at 90% 82%,#ffffffc9 0 3px,transparent 4px),
+  linear-gradient(180deg,#e6f5ff 0%,#b9ddf3 100%)
+}
+html[data-season="christmas"] .season-social-side svg{
+ filter:drop-shadow(0 4px 4px #16436a38)
+}
+html[data-season="christmas"] .season-social-scene::before{
+ content:"✦  ❄  ✧  ❄  ✦";top:3px;color:#4e9ecb;
+ font-size:14px;letter-spacing:11px;opacity:.68
+}
+html[data-season="new-year"] .social-strip{
+ background:
+  radial-gradient(circle at 12% 92%,#ffffffcf 0 3px,transparent 4px),
+  radial-gradient(circle at 89% 88%,#ffffffcf 0 2px,transparent 3px),
+  linear-gradient(180deg,#eaf7ff,#c3e4f7)
+}
+html[data-season="ramadan"] .social-strip{
+ background:
+  radial-gradient(ellipse at 50% 100%,#fff0b955,transparent 48%),
+  linear-gradient(180deg,#e4f6f2,#a9ded6)
+}
+html[data-season="ramadan"] .season-social-side{
+ height:146px;
+ animation-duration:3.8s
+}
+html[data-season="ramadan"] .season-social-side svg{
+ filter:drop-shadow(0 6px 7px #075b6b4d)
+}
+html[data-season="ramadan"] .season-social-scene::before{
+ content:"☾  ✦  ✧  ✦  ☾";top:3px;color:#12847f;
+ font-size:15px;letter-spacing:12px;opacity:.8
+}
+html[data-season="eid-fitr"] .social-strip,
+html[data-season="eid-adha"] .social-strip{
+ background:
+  radial-gradient(ellipse at 50% 100%,#fff0bd55,transparent 50%),
+  linear-gradient(180deg,#ebfaf3,#bfebd9)
+}
+html[data-season="valentines"] .social-strip{
+ background:
+  radial-gradient(circle at 12% 80%,#fff 0 4px,transparent 5px),
+  linear-gradient(180deg,#fff1f7,#f5cbdc)
+}
+html[data-season="mothers-day"] .social-strip{
+ background:
+  radial-gradient(circle at 88% 80%,#fff 0 4px,transparent 5px),
+  linear-gradient(180deg,#fff7fd,#ecd4ed)
+}
+html[data-season="new-year"] .season-banner{
+ border:2px solid #d8f2ff;
+ box-shadow:0 12px 28px #0c5a9b30,inset 0 1px 0 #fff;
+}
+html[data-season="new-year"] .season-banner-inner{
+ background:
+  radial-gradient(circle at 8% 18%,#ffffff26 0 3px,transparent 4px),
+  radial-gradient(circle at 90% 76%,#ffffff22 0 4px,transparent 5px)
+}
+html[data-season="new-year"] .season-banner-eyebrow{
+ background:linear-gradient(90deg,#ffffff25,#dff7ff24);
+ border-color:#cceeffaa
+}
+html[data-season="new-year"] .season-banner-copy strong{
+ text-shadow:0 2px 0 #164a7e,0 5px 0 #082e70,0 9px 17px #001a3caa;
+}
+html[data-season="christmas"] .season-banner{
+ border:2px solid #d4f4e5;
+ box-shadow:0 12px 28px #0a6c5530,inset 0 1px 0 #fff;
+}
+html[data-season="ramadan"] .season-banner{
+ border:2px solid #baf2e4;
+ box-shadow:0 12px 28px #086d7230,inset 0 1px 0 #fff;
+}
+.season-banner-copy strong{
+ letter-spacing:0;
+}
+@media(max-width:600px){
+ html[data-season]:not([data-season="none"]) .social-strip{
+   min-height:166px!important;padding:10px 5px 17px!important;gap:7px
+ }
+ .season-social-side{width:82px;height:112px;bottom:0}
+ .season-social-side>svg{max-height:112px}
+ .season-social-left{left:-2px}
+ .season-social-right{right:-2px}
+ .season-social-side .scene-mini{width:48px;height:46px}
+ .season-social-side .mosque-mini{left:-15px}
+ .season-social-side .cannon-mini{right:-16px;width:56px;height:40px}
+ .social-strip>a{width:37px!important;height:37px!important;border-radius:13px!important}
+ .social-strip>button.theme-toggle{min-width:37px;min-height:37px}
+ .social-strip>.visitor-counter{position:relative;z-index:3}
+}
+@media(prefers-reduced-motion:reduce){
+ .season-social-side{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -1676,7 +1818,7 @@ html[data-season="mothers-day"] .social-strip{
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons12"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons13"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
