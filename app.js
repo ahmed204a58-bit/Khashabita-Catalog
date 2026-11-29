@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 
 
@@ -45,6 +45,134 @@ applySiteTheme(savedSiteTheme);
 $("themeToggle")?.addEventListener("click", () => {
  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
  applySiteTheme(nextTheme, true);
+});
+
+// ===== مواسم خشابيتا =====
+// تُحفظ إعدادات الموسم في مستند خاص داخل products بدون createdAt؛ لذلك لا يظهر كمنتج في الكتالوج.
+const SEASON_SETTINGS_REF = doc(db, "products", "__site_season_settings__");
+const SEASON_OPTIONS = {
+  "new-year": { name: "رأس السنة", symbol: "✦", title: "سنة جديدة.. أفكار جديدة من خشابيتا", subtitle: "كل سنة وأنتم طيبين — خلّوا بداياتكم مليانة إبداع", colors: ["#061c50", "#0c5b9b", "#dceeff"] },
+  "valentines": { name: "عيد الحب", symbol: "♥", title: "خلي هديتك تحكي اللي جواك", subtitle: "اختار هدية مختلفة للي بتحبهم من خشابيتا", colors: ["#5c1534", "#c02d67", "#ffe0ed"] },
+  "mothers-day": { name: "عيد الأم", symbol: "❀", title: "كل سنة وكل أم بخير", subtitle: "هدية من القلب.. بتفاصيل معمولة بحب", colors: ["#65365e", "#b36d9b", "#f8e4f1"] },
+  "ramadan": { name: "رمضان", symbol: "☾", title: "رمضان كريم من خشابيتا", subtitle: "أيام مباركة ولمّة حلوة وذكريات أجمل", colors: ["#071d3d", "#087b83", "#d8f3ec"] },
+  "eid-fitr": { name: "عيد الفطر", symbol: "✧", title: "عيد فطر مبارك", subtitle: "كل سنة وأنتم طيبين.. وعيدكم فرحة", colors: ["#073d63", "#159c9a", "#e0f8ee"] },
+  "eid-adha": { name: "عيد الأضحى", symbol: "✧", title: "عيد أضحى مبارك", subtitle: "أعاده الله عليكم بالخير واليُمن والبركات", colors: ["#123e42", "#258276", "#e2f3e9"] }
+};
+let seasonMode = "auto";
+let seasonPreviewMode = null;
+let unsubscribeSeasonSettings = null;
+
+function getCairoCalendarParts(date, locale, options) {
+  const formatter = new Intl.DateTimeFormat(locale, { ...options, timeZone: "Africa/Cairo" });
+  return Object.fromEntries(formatter.formatToParts(date).filter(part => part.type !== "literal").map(part => [part.type, Number(part.value) || part.value]));
+}
+
+function getAutomaticSeason() {
+  const now = new Date();
+  const gregorian = getCairoCalendarParts(now, "en-GB", { year: "numeric", month: "numeric", day: "numeric" });
+  const month = gregorian.month, day = gregorian.day;
+
+  // المناسبات ذات التاريخ الميلادي الثابت في مصر.
+  if ((month === 12 && day >= 27) || (month === 1 && day <= 4)) return "new-year";
+  if (month === 2 && day >= 12 && day <= 16) return "valentines";
+  if (month === 3 && day >= 19 && day <= 23) return "mothers-day";
+
+  // رمضان والعيدان حسب التقويم الهجري أم القرى على توقيت القاهرة.
+  try {
+    let hijri;
+    try {
+      hijri = getCairoCalendarParts(now, "en-u-ca-islamic-umalqura-nu-latn", { year: "numeric", month: "numeric", day: "numeric" });
+    } catch (_) {
+      hijri = getCairoCalendarParts(now, "en-u-ca-islamic-nu-latn", { year: "numeric", month: "numeric", day: "numeric" });
+    }
+    if (hijri.month === 9) return "ramadan";
+    if (hijri.month === 10 && hijri.day >= 1 && hijri.day <= 4) return "eid-fitr";
+    if (hijri.month === 12 && hijri.day >= 9 && hijri.day <= 13) return "eid-adha";
+  } catch (err) {
+    console.warn("Hijri calendar is not available; fixed-date seasons remain active.", err);
+  }
+  return null;
+}
+
+function applySeasonTheme(mode, isPreview = false) {
+  const resolvedMode = mode === "auto" ? getAutomaticSeason() : mode;
+  const seasonKey = resolvedMode && SEASON_OPTIONS[resolvedMode] ? resolvedMode : null;
+  const season = seasonKey ? SEASON_OPTIONS[seasonKey] : null;
+  document.documentElement.dataset.season = seasonKey || "none";
+  document.documentElement.style.setProperty("--season-primary", season?.colors[0] || "#082e70");
+  document.documentElement.style.setProperty("--season-secondary", season?.colors[1] || "#0879dc");
+  document.documentElement.style.setProperty("--season-soft", season?.colors[2] || "#eaf4ff");
+
+  const banner = $("seasonBanner");
+  if (banner) {
+    banner.classList.toggle("hidden", !season);
+    banner.innerHTML = season ? `
+      <span class="season-banner-symbol" aria-hidden="true">${season.symbol}</span>
+      <span class="season-banner-copy"><strong>${season.title}</strong><small>${season.subtitle}</small></span>
+      <span class="season-banner-tag">${season.name}</span>
+    ` : "";
+  }
+
+  const status = $("seasonAdminStatus");
+  if (status) {
+    const message = mode === "auto"
+      ? (season ? `الوضع التلقائي: ${season.name} مفعّلة حاليًا.` : "الوضع التلقائي: التصميم الأساسي ظاهر حاليًا، وسيتغير في موعد المناسبة التالية.")
+      : mode === "none"
+        ? "تم إيقاف أجواء المناسبات والعودة للتصميم الأساسي."
+        : `معاينة مناسبة: ${season ? season.name : "التصميم الأساسي"}.`;
+    status.textContent = isPreview ? message + " — معاينة على جهازك فقط، اضغط حفظ لتعميمها." : message;
+  }
+}
+
+function startSeasonSettingsListener() {
+  if (unsubscribeSeasonSettings) return;
+  unsubscribeSeasonSettings = onSnapshot(SEASON_SETTINGS_REF, snapshot => {
+    const data = snapshot.exists() ? snapshot.data() : null;
+    const savedMode = data?.mode;
+    seasonMode = savedMode === "auto" || savedMode === "none" || Object.hasOwn(SEASON_OPTIONS, savedMode)
+      ? savedMode
+      : "auto";
+    seasonPreviewMode = null;
+    const selector = $("seasonMode");
+    if (selector) selector.value = seasonMode;
+    applySeasonTheme(seasonMode);
+  }, err => {
+    console.warn("Season settings:", err);
+    seasonMode = "auto";
+    applySeasonTheme("auto");
+    const status = $("seasonAdminStatus");
+    if (status) status.textContent = "تعذر تحميل إعدادات المواسم؛ الموقع يعمل بالوضع التلقائي.";
+  });
+}
+
+$("seasonMode")?.addEventListener("change", () => {
+  if (!isAdmin()) return;
+  seasonPreviewMode = $("seasonMode").value;
+  applySeasonTheme(seasonPreviewMode, true);
+});
+
+$("saveSeasonMode")?.addEventListener("click", async () => {
+  if (!isAdmin()) return alert("غير مصرح.");
+  const mode = $("seasonMode")?.value || "auto";
+  if (!(mode === "auto" || mode === "none" || Object.hasOwn(SEASON_OPTIONS, mode))) {
+    return alert("اختيار المناسبة غير صالح.");
+  }
+  const button = $("saveSeasonMode");
+  button.disabled = true;
+  button.textContent = "جاري الحفظ...";
+  try {
+    await setDoc(SEASON_SETTINGS_REF, { mode, updatedAt: serverTimestamp() }, { merge: true });
+    seasonMode = mode;
+    seasonPreviewMode = null;
+    applySeasonTheme(mode);
+    alert("تم حفظ وضع المناسبات وتطبيقه على زوار الموقع.");
+  } catch (err) {
+    console.error("Save season settings:", err);
+    alert("تعذر حفظ إعدادات المناسبات: " + err.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "حفظ وتطبيق على الموقع";
+  }
 });
 
 let products = [], editingId = null, unsubscribe = null, currentUser = null;
@@ -164,6 +292,8 @@ function renderOffers(){
 
 function resetForm(){editingId=null;$("productForm").reset();$("availabilityStatus").value="available";$("isOffer").checked=false;$("offerPrice").value="";$("offerFields").classList.add("hidden");
                      $("category").value=$("categoryFilter").value;$("material").value="خشب MDF";$("formTitle").textContent="إضافة منتج جديد";$("imagePreviewWrap").classList.add("hidden");$("imagePreviews").innerHTML="";$("uploadStatus").textContent="";}
+startSeasonSettingsListener();
+
 function startListener(){
  if(unsubscribe)unsubscribe();
  const q=query(collection(db,"products"),orderBy("createdAt","desc"));
