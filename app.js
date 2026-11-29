@@ -891,20 +891,30 @@ function renderSiteRgbClock() {
   const days = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
   target.innerHTML = `
     <svg class="site-rgb-clock-svg" viewBox="0 0 760 170" role="img" aria-label="ساعة خشابيتا الرقمية بنظام 12 ساعة بتوقيت القاهرة">
-      <rect x="12" y="8" width="736" height="154" rx="17" fill="#080808" stroke="#303030" stroke-width="2"/>
-      <rect x="18" y="14" width="724" height="142" rx="13" fill="#d5d5d5" stroke="#777" stroke-width="1"/>
+      <defs>
+        <linearGradient id="siteClockGlass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#124b5c"/><stop offset=".52" stop-color="#062b3b"/><stop offset="1" stop-color="#03141f"/>
+        </linearGradient>
+        <clipPath id="siteClockClip"><rect x="18" y="14" width="724" height="142" rx="13"/></clipPath>
+      </defs>
+      <rect x="12" y="8" width="736" height="154" rx="17" fill="#05090d" stroke="#101820" stroke-width="2"/>
+      <rect x="18" y="14" width="724" height="142" rx="13" fill="url(#siteClockGlass)" stroke="#31505a" stroke-width="1"/>
+      <g clip-path="url(#siteClockClip)">
+        <path class="site-clock-glass-wave" d="M-80 22 160 14 310 156 90 156Z" fill="#5ac3d5" opacity=".075"/>
+        <path class="site-clock-glass-wave site-clock-glass-wave-two" d="M340 12 520 12 680 156 510 156Z" fill="#9bdde8" opacity=".055"/>
+        <path d="M20 130 235 14h95L115 156H20Z" fill="#8de6ef" opacity=".035"/>
+      </g>
       <g class="site-rgb-days">
         ${days.map((day,i)=>`<text data-clock-day="${day}" x="42" y="${34+i*18}" text-anchor="middle">${day}</text>`).join("")}
       </g>
       <text id="siteRgbClockPeriod" x="82" y="52" text-anchor="middle" class="site-rgb-clock-period">AM</text>
-      <g transform="translate(105 29) scale(1.72)" fill="#090909" stroke="#090909" stroke-linejoin="round">
+      <g transform="translate(105 29) scale(1.72)" fill="#f5fbff" stroke="#f5fbff" stroke-linejoin="round">
         ${mainDigits}
-        <g fill="#090909" stroke="none">
+        <g fill="#f5fbff" stroke="none">
           <circle cx="91" cy="17" r="2.8"/><circle cx="91" cy="43" r="2.8"/>
         </g>
       </g>
-      <text x="570" y="37" text-anchor="middle" class="site-rgb-clock-label">CAIRO</text>
-      <g transform="translate(620 76) scale(.92)" fill="#090909" stroke="#090909" stroke-linejoin="round">
+      <g transform="translate(620 76) scale(.92)" fill="#ff9a16" stroke="#ff9a16" stroke-linejoin="round">
         ${secondsDigits}
       </g>
       <text x="710" y="112" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
