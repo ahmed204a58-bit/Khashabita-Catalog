@@ -1784,6 +1784,28 @@ html[data-season="ramadan"] .season-social-scene::before{
  html[data-season="ramadan"] .season-social-side{animation:none!important}
 }
 
+
+/* Ramadan centerpiece: original lantern with a tiny mosque skyline, centered below controls */
+.ramadan-center-scene{display:none}
+html[data-season="ramadan"] .ramadan-center-scene{
+ display:block;position:absolute;z-index:1;left:50%;bottom:1px;
+ width:clamp(150px,46vw,208px);height:128px;
+ transform:translateX(-50%);pointer-events:none;
+ filter:drop-shadow(0 5px 8px #07556a30);
+}
+html[data-season="ramadan"] .ramadan-center-scene svg{
+ display:block;width:100%;height:100%;overflow:visible;
+}
+html[data-season="ramadan"] .season-social-side{z-index:2!important}
+@media(max-width:600px){
+ html[data-season="ramadan"] .ramadan-center-scene{
+  width:min(48vw,190px);height:121px;bottom:1px;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-season="ramadan"] .ramadan-center-scene{filter:none}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
@@ -1966,7 +1988,7 @@ html[data-season="ramadan"] .season-social-scene::before{
  </div>
  <div id="productPageContent"></div>
 </section>
-<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons17"></script>
+<footer>خشابيتا CNC © 2026</footer><script type="module" src="app.js?v=seasons18"></script>
 <script>
 (() => {
   // ربط أزرار الأقسام بعد تحميل عناصر الصفحة.
