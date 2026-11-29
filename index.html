@@ -4098,6 +4098,86 @@ html[data-season="none"] #seasonBanner::after {
  #products>.card,.grid>.card,.card,.panel{box-shadow:0 3px 0 rgba(4,35,82,.11),0 8px 16px rgba(4,39,91,.13),inset 0 1px 0 #fff!important}
 }
 
+
+/* DARK MODE RESTORE — keep the original dark palette while retaining 3D depth */
+html[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(28,116,190,.13),transparent 32%),
+  radial-gradient(ellipse at 90% 36%,rgba(7,65,135,.12),transparent 34%),
+  linear-gradient(180deg,#0a1321 0%,#101c2d 55%,#0b1422 100%)!important;
+ background-attachment:fixed!important;color:#e7eef8!important;
+}
+html[data-theme="dark"] .social-strip{
+ background:linear-gradient(180deg,#111f33 0%,#0e192a 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.24)!important;
+}
+html[data-theme="dark"] .searchbar .inner{
+ background:linear-gradient(145deg,#1a2a40 0%,#152338 70%,#122035 100%)!important;
+ border-color:#405773!important;
+ box-shadow:0 4px 0 #0b1728,0 11px 22px rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.07)!important;
+}
+html[data-theme="dark"] .searchbar input,
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="file"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select{
+ background:#172438!important;color:#e7eef8!important;border-color:#405773!important;
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.04)!important;
+}
+html[data-theme="dark"] #products>.card,
+html[data-theme="dark"] .grid>.card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel{
+ background:linear-gradient(150deg,#1b2d44 0%,#152338 62%,#112035 100%)!important;
+ color:#e7eef8!important;border:1px solid #344f6d!important;
+ border-bottom:4px solid #0b1728!important;
+ box-shadow:0 4px 0 rgba(0,0,0,.24),0 12px 25px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+html[data-theme="dark"] .card .content h3,
+html[data-theme="dark"] .content h3,
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] main{color:#e7eef8!important}
+html[data-theme="dark"] .card .content h3,
+html[data-theme="dark"] main .section-title{
+ text-shadow:0 1px 0 rgba(255,255,255,.04),0 3px 8px rgba(0,0,0,.35)!important;
+}
+html[data-theme="dark"] .card .photo,
+html[data-theme="dark"] .card .card-photo,
+html[data-theme="dark"] .photo{
+ background:#101d30!important;box-shadow:inset 0 -3px 8px rgba(0,0,0,.3)!important;
+}
+html[data-theme="dark"] .benefits{
+ background:linear-gradient(145deg,#1b2d44,#142238)!important;color:#b9d9ff!important;
+ border:1px solid #344f6d!important;box-shadow:0 5px 0 #0b1728,0 12px 22px rgba(0,0,0,.3)!important;
+}
+html[data-theme="dark"] .offers-banner{
+ box-shadow:0 5px 0 rgba(0,0,0,.35),0 18px 34px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.10)!important;
+}
+html[data-theme="dark"] footer{
+ color:#a8bbd1!important;text-shadow:0 1px 0 rgba(0,0,0,.4)!important;
+ background:linear-gradient(180deg,transparent,rgba(0,0,0,.16))!important;
+}
+html[data-theme="dark"] .product-page{color:#e7eef8!important}
+html[data-theme="dark"] .product-page-gallery,
+html[data-theme="dark"] .product-page-info{
+ background:linear-gradient(145deg,#1b2d44,#142238)!important;border-color:#344f6d!important;
+}
+html[data-theme="dark"] .product-page-main-image{background:#101d30!important;border-color:#344f6d!important}
+html[data-theme="dark"] .product-page-back{
+ background:#263b55!important;color:#e5effb!important;border-color:#496582!important;
+}
+html[data-theme="dark"] .product-page-breadcrumb,
+html[data-theme="dark"] .product-page-info p{color:#b8c9dc!important}
+html[data-theme="dark"] .social-strip>a,
+html[data-theme="dark"] .social-strip .social-links a{
+ border-color:#526b88!important;
+ box-shadow:0 3px 0 #091525,0 7px 13px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .social-strip>.theme-toggle,
+html[data-theme="dark"] .social-links>.theme-toggle{
+ background:#d9f2ff!important;color:#07305b!important;border-color:#fff!important;
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
