@@ -3176,3 +3176,22 @@ html[data-season]:not([data-season="none"]) .season-banner-art svg{
 </script>
 
 </body></html>
+
+
+/* Winter greeting: keep the existing illustrated scene and animate its 3D-style characters. */
+html[data-season="christmas"] .season-banner-art,
+html[data-season="new-year"] .season-banner-art{overflow:hidden!important}
+html[data-season="christmas"] .season-banner-art svg,
+html[data-season="new-year"] .season-banner-art svg{transform-origin:center center;animation:winter-scene-breathe 9s ease-in-out infinite alternate}
+.winter-reindeer-motion{transform-box:fill-box;transform-origin:center bottom;animation:winter-reindeer-bob 1.8s ease-in-out infinite}
+.winter-sleigh-motion{transform-box:fill-box;transform-origin:center bottom;animation:winter-sleigh-float 2.4s ease-in-out infinite}
+.winter-snow-drift{animation:winter-snow-fall 7s linear infinite}
+@keyframes winter-scene-breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes winter-reindeer-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes winter-sleigh-float{0%,100%{transform:translateY(1px) rotate(0)}50%{transform:translateY(-4px) rotate(-.4deg)}}
+@keyframes winter-snow-fall{from{transform:translateY(-12px);opacity:.25}50%{opacity:1}to{transform:translateY(35px);opacity:.2}}
+@media(prefers-reduced-motion:reduce){
+ html[data-season="christmas"] .season-banner-art svg,
+ html[data-season="new-year"] .season-banner-art svg,
+ .winter-reindeer-motion,.winter-sleigh-motion,.winter-snow-drift{animation:none!important}
+}
