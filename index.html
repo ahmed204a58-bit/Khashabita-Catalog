@@ -4055,6 +4055,49 @@ footer{
  #categoryTiles .cat:hover,.card:hover,.social-strip>a:hover,button:hover,.btn:hover{transform:none!important;}
 }
 
+
+/* FIX: occasion banner must fully collapse when seasons are disabled.
+   Earlier html[data-season] rules also matched data-season="none" and
+   forced display:flex, overriding the .hidden utility. */
+html[data-season="none"] #seasonBanner,
+html[data-season="none"] .season-banner.hidden,
+#seasonBanner.hidden {
+  display:none!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  overflow:hidden!important;
+  box-shadow:none!important;
+}
+html[data-season="none"] #seasonBanner::before,
+html[data-season="none"] #seasonBanner::after {
+  display:none!important;
+  content:none!important;
+}
+
+/* Make the 3D visual language more noticeable on the actual catalog UI. */
+#categoryTiles .cat {
+  border-bottom:5px solid rgba(2,24,61,.34)!important;
+  box-shadow:0 5px 0 rgba(2,24,61,.22),0 12px 20px rgba(2,43,98,.20),
+    inset 0 2px 0 rgba(255,255,255,.62),inset 0 -5px 9px rgba(0,14,42,.18)!important;
+}
+#products>.card,.grid>.card,.card,.panel {
+  border-bottom:4px solid rgba(8,48,101,.15)!important;
+  box-shadow:0 4px 0 rgba(4,35,82,.12),0 12px 25px rgba(4,39,91,.16),
+    inset 0 1px 0 #fff!important;
+}
+.searchbar .inner {
+  box-shadow:0 4px 0 #c5dcf3,0 12px 22px rgba(5,54,112,.19),inset 0 2px 0 #fff!important;
+}
+@media(max-width:600px){
+ #categoryTiles .cat{border-bottom-width:4px!important}
+ #products>.card,.grid>.card,.card,.panel{box-shadow:0 3px 0 rgba(4,35,82,.11),0 8px 16px rgba(4,39,91,.13),inset 0 1px 0 #fff!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
