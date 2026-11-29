@@ -3027,6 +3027,57 @@ html[data-season="new-year"] .season-banner-art::after{
   html[data-season="new-year"] .season-banner-art::after{animation:none!important}
 }
 
+
+/* New Year 2027: use the complete generated artwork, without a text card or frame. */
+html[data-season="new-year"] .season-banner{
+  display:block!important;position:relative!important;isolation:isolate!important;
+  width:calc(100% - 24px)!important;max-width:1240px!important;
+  aspect-ratio:16/9!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:10px auto 16px!important;padding:0!important;gap:0!important;
+  overflow:hidden!important;border:0!important;border-radius:14px!important;
+  background:#073b70!important;box-shadow:0 8px 24px #07528b38!important;
+}
+html[data-season="new-year"] .season-banner-full-image{
+  position:absolute!important;inset:0!important;overflow:hidden!important;
+}
+html[data-season="new-year"] .season-banner-full-image img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+  animation:new-year-artwork-drift 18s ease-in-out infinite alternate!important;
+  transform-origin:center center!important;
+}
+html[data-season="new-year"] .season-banner-snow{
+  position:absolute!important;inset:-35% 0 0!important;z-index:2!important;
+  pointer-events:none!important;opacity:.68!important;
+  background-image:
+    radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 21% 42%,#eafaff 98%,transparent),
+    radial-gradient(3px 3px at 37% 18%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 53% 54%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 71% 22%,#eafaff 98%,transparent),
+    radial-gradient(3px 3px at 88% 46%,#fff 98%,transparent);
+  background-size:230px 190px!important;
+  animation:new-year-artwork-snow 9s linear infinite!important;
+}
+@keyframes new-year-artwork-drift{
+  from{transform:scale(1)}to{transform:scale(1.055)}
+}
+@keyframes new-year-artwork-snow{
+  from{transform:translateY(-5%);background-position:0 0,35px 20px,70px 0,100px 25px,140px 0,180px 30px}
+  to{transform:translateY(25%);background-position:0 190px,35px 210px,70px 190px,100px 215px,140px 190px,180px 220px}
+}
+@media(max-width:560px){
+  html[data-season="new-year"] .season-banner{
+    width:calc(100% - 24px)!important;aspect-ratio:16/9!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:10px auto 14px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-season="new-year"] .season-banner-full-image img,
+  html[data-season="new-year"] .season-banner-snow{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
