@@ -183,10 +183,10 @@ function buildSeasonBannerOrnaments(seasonKey) {
     return `${lights}${buildSeasonBranches()}${buildHangingLanterns("eid-lanterns")}<div class="season-geometric-stars">✧　✦　◇　✦　✧</div><div class="season-side-ornament season-side-ornament-left">۞</div><div class="season-side-ornament season-side-ornament-right">۞</div>`;
   }
   if (seasonKey === "valentines") {
-    return `<div class="season-heart-garland">♡　♥　♡　♥　♡　♥　♡</div><div class="season-floral-vine season-floral-left">♡　♥　♡　♥</div><div class="season-floral-vine season-floral-right">♥　♡　♥　♡</div>`;
+    return `${buildSeason3DTopTrim(seasonKey)}<div class="season-heart-garland">♡　♥　♡　♥　♡　♥　♡</div><div class="season-floral-vine season-floral-left">♡　♥　♡　♥</div><div class="season-floral-vine season-floral-right">♥　♡　♥　♡</div>`;
   }
   if (seasonKey === "mothers-day") {
-    return `<div class="season-floral-vine season-floral-left">❀　✿　❀　✿　❀</div><div class="season-floral-vine season-floral-right">✿　❀　✿　❀　✿</div>`;
+    return `${buildSeason3DTopTrim(seasonKey)}<div class="season-floral-vine season-floral-left">❀　✿　❀　✿　❀</div><div class="season-floral-vine season-floral-right">✿　❀　✿　❀　✿</div>`;
   }
   return "";
 }
@@ -534,14 +534,300 @@ function buildSeasonCenterpieceSVG(seasonKey) {
   return artwork ? `<div class="season-centerpiece season-centerpiece-${seasonKey}" aria-hidden="true">${artwork}</div>` : "";
 }
 
+function buildEidSheepSocialSVG() {
+ return `<svg viewBox="0 0 190 205" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="eid-sheep-wool" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#f6fffb"/><stop offset=".76" stop-color="#c8e7dd"/><stop offset="1" stop-color="#8fb8ac"/></linearGradient>
+  <linearGradient id="eid-sheep-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7c49b"/><stop offset=".55" stop-color="#d88e67"/><stop offset="1" stop-color="#975b4d"/></linearGradient>
+  <linearGradient id="eid-sheep-hoof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#76504a"/><stop offset="1" stop-color="#2e2b3c"/></linearGradient>
+  <linearGradient id="eid-sheep-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a5"/><stop offset=".45" stop-color="#d9a83d"/><stop offset="1" stop-color="#825522"/></linearGradient>
+  <filter id="eid-sheep-shadow" x="-35%" y="-25%" width="170%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
+ </defs>
+ <ellipse cx="94" cy="194" rx="69" ry="7" fill="#174d4b" opacity=".22" filter="url(#eid-sheep-shadow)"/>
+ <!-- curled wool silhouette -->
+ <path d="M28 103q-15-18 4-34 1-24 26-23 13-24 36-10 22-17 38 2 27-2 29 25 23 13 7 36 9 23-18 31-12 23-37 14-19 18-39 2-27 12-37-13-27 4-29-21-19 4-17-9Z" fill="url(#eid-sheep-wool)" stroke="#91b9ad" stroke-width="3"/>
+ <g fill="#fff" opacity=".82"><circle cx="47" cy="67" r="15"/><circle cx="75" cy="55" r="16"/><circle cx="105" cy="52" r="16"/><circle cx="132" cy="70" r="16"/><circle cx="42" cy="101" r="16"/><circle cx="73" cy="91" r="17"/><circle cx="106" cy="91" r="16"/><circle cx="137" cy="105" r="15"/><circle cx="65" cy="126" r="14"/><circle cx="101" cy="128" r="15"/></g>
+ <g fill="#d9eee7" opacity=".7"><ellipse cx="52" cy="75" rx="7" ry="5"/><ellipse cx="85" cy="62" rx="8" ry="5"/><ellipse cx="119" cy="76" rx="8" ry="5"/><ellipse cx="75" cy="105" rx="9" ry="5"/></g>
+ <!-- legs and hooves -->
+ <path d="M49 132l-1 39q-2 10-1 15h20q5-9-1-17l5-38Zm74 1 4 38q-3 11 0 16h20q3-10-4-18l-3-40Z" fill="url(#eid-sheep-face)" stroke="#8e5b4e" stroke-width="2.4"/>
+ <path d="M42 180h27q7 1 8 10-2 8-19 8-17 0-19-8 0-6 3-10Zm78 0h27q7 1 8 10-2 8-19 8-17 0-19-8 0-6 3-10Z" fill="url(#eid-sheep-hoof)" stroke="#fff0cf" stroke-width="1.8"/>
+ <path d="M48 187q12 4 23 0m76 0q-12 4-23 0" stroke="#b4a7ae" stroke-width="2" fill="none"/>
+ <!-- head -->
+ <path d="M123 78q16-25 37-14 17 8 15 33-2 28-25 36-18 3-31-13-10-22 4-42Z" fill="url(#eid-sheep-face)" stroke="#8c584a" stroke-width="2.8"/>
+ <path d="M127 83q-17-18-29-7-8 10 9 24l18 4m42-19q15-21 26-8 5 12-9 24l-14 3" fill="#c98b68" stroke="#895642" stroke-width="2.5"/>
+ <path d="M130 71q-5-27 15-31 23 4 20 33" fill="url(#eid-sheep-gold)" stroke="#a57837" stroke-width="3"/>
+ <path d="M138 67q-1-18 12-19 12 2 12 19" fill="none" stroke="#fff0b0" stroke-width="3"/>
+ <ellipse cx="143" cy="94" rx="4" ry="6" fill="#263647"/><ellipse cx="166" cy="94" rx="4" ry="6" fill="#263647"/>
+ <circle cx="144" cy="92" r="1.5" fill="#fff"/><circle cx="167" cy="92" r="1.5" fill="#fff"/>
+ <ellipse cx="155" cy="109" rx="13" ry="9" fill="#edb092" stroke="#a76d5a" stroke-width="2"/>
+ <ellipse cx="155" cy="106" rx="5" ry="3.5" fill="#533c42"/>
+ <path d="M148 117q8 7 16 0" fill="none" stroke="#874b4b" stroke-width="2" stroke-linecap="round"/>
+ <ellipse cx="132" cy="107" rx="6" ry="4" fill="#ee8290" opacity=".5"/><ellipse cx="174" cy="107" rx="6" ry="4" fill="#ee8290" opacity=".5"/>
+ <!-- gold collar and bell -->
+ <path d="M119 123q20 15 50 0l-3 13q-24 17-45 0Z" fill="url(#eid-sheep-gold)" stroke="#fff0b2" stroke-width="2"/>
+ <path d="M143 135q10-3 14 5l-5 13-10-1-4-10Z" fill="url(#eid-sheep-gold)" stroke="#7d5424" stroke-width="2"/>
+ <circle cx="148" cy="146" r="2" fill="#fff8ce"/>
+ <g fill="#fff"><path d="M31 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="M96 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="30" cy="143" r="2.3"/></g>
+ </svg>`;
+}
+
+function buildGlossyHeartSocialSVG() {
+ return `<svg viewBox="0 0 190 200" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="heart-3d-main" x1=".08" y1="0" x2=".92" y2="1"><stop stop-color="#ffb8cc"/><stop offset=".28" stop-color="#ff6b9a"/><stop offset=".62" stop-color="#df286a"/><stop offset="1" stop-color="#7d124e"/></linearGradient>
+  <linearGradient id="heart-3d-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#ffd6e3"/><stop offset="1" stop-color="#d78eae"/></linearGradient>
+  <filter id="heart-3d-shadow" x="-35%" y="-25%" width="170%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
+ </defs>
+ <ellipse cx="94" cy="186" rx="65" ry="7" fill="#72244d" opacity=".2" filter="url(#heart-3d-shadow)"/>
+ <path d="M72 78Q38 35 13 66 0 92 52 127l35 21 4-41Z" fill="url(#heart-3d-wing)" stroke="#fff" stroke-width="3"/>
+ <path d="M116 78q34-43 59-12 13 26-39 61l-35 21-4-41Z" fill="url(#heart-3d-wing)" stroke="#fff" stroke-width="3"/>
+ <g fill="#fff" opacity=".75"><path d="M35 74q18 9 33 31M155 74q-18 9-33 31" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="88" r="3"/><circle cx="163" cy="88" r="3"/></g>
+ <path d="M95 165Q17 116 31 67 43 22 94 55q48-36 66 10 18 50-65 100Z" fill="#6f1648" opacity=".42" transform="translate(0 6)"/>
+ <path d="M95 158Q17 111 31 64 43 19 94 52q48-36 66 10 18 50-65 96Z" fill="url(#heart-3d-main)" stroke="#fff0f5" stroke-width="3"/>
+ <path d="M46 67q8-22 32-15 14 4 18 19" fill="none" stroke="#ffd8e4" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+ <path d="M54 82q-6 18 5 28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+ <ellipse cx="72" cy="98" rx="6" ry="8" fill="#51223c"/><ellipse cx="116" cy="98" rx="6" ry="8" fill="#51223c"/>
+ <circle cx="74" cy="95" r="2.3" fill="#fff"/><circle cx="118" cy="95" r="2.3" fill="#fff"/>
+ <path d="M77 118q17 17 34 0" fill="none" stroke="#7a1d45" stroke-width="4" stroke-linecap="round"/>
+ <path d="M81 124q14 8 26 0" fill="none" stroke="#fff1f5" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="54" cy="111" rx="9" ry="5" fill="#ffb6c9" opacity=".6"/><ellipse cx="136" cy="111" rx="9" ry="5" fill="#ffb6c9" opacity=".6"/>
+ <path d="M77 156l-9 18m42-18 9 18" stroke="#8e2854" stroke-width="5" stroke-linecap="round"/>
+ <path d="M58 178h19m36 0h19" stroke="#7b214c" stroke-width="6" stroke-linecap="round"/>
+ <g fill="#fff"><path d="M22 35l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M164 36l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+ </svg>`;
+}
+
+function build3DRoseBouquetSVG() {
+ return `<svg viewBox="0 0 190 196" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="bouquet-wrap-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c6"/><stop offset=".45" stop-color="#eeb4cf"/><stop offset="1" stop-color="#8e5c98"/></linearGradient>
+  <linearGradient id="bouquet-leaf-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b3f0b5"/><stop offset=".5" stop-color="#348d61"/><stop offset="1" stop-color="#14503f"/></linearGradient>
+  <linearGradient id="bouquet-petal-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd4e4"/><stop offset=".5" stop-color="#ed5c94"/><stop offset="1" stop-color="#9c245f"/></linearGradient>
+  <linearGradient id="bouquet-petal-light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b7"/><stop offset=".5" stop-color="#ffb94e"/><stop offset="1" stop-color="#ca6327"/></linearGradient>
+  <filter id="bouquet-shadow-3d" x="-30%" y="-25%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>
+ <ellipse cx="95" cy="187" rx="55" ry="6" fill="#572e61" opacity=".2" filter="url(#bouquet-shadow-3d)"/>
+ <!-- leaves fan -->
+ <g fill="url(#bouquet-leaf-3d)" stroke="#e2ffe4" stroke-width="1.3">
+  <path d="M92 143Q20 91 35 56q48 2 61 86Z"/><path d="M92 141Q35 58 66 30q39 21 36 110Z"/>
+  <path d="M95 140Q79 44 116 24q27 29-9 118Z"/><path d="M98 143q22-89 58-81 15 44-46 92Z"/>
+  <path d="M96 145q55-48 71-19-18 36-70 36Z"/>
+ </g>
+ <g stroke="#c2edc6" stroke-width="2" fill="none"><path d="M90 150Q55 86 43 64m53 83Q82 70 77 39m19 109q-1-74 22-111m-15 114q31-74 61-78m-65 80q53-35 75-24"/></g>
+ <!-- rose flowers built with layered petals -->
+ <g transform="translate(46 42)">
+  <circle cx="0" cy="0" r="20" fill="#a72d65" opacity=".5"/>
+  <g fill="url(#bouquet-petal-3d)" stroke="#ffe1eb" stroke-width="1.3"><ellipse cx="0" cy="-10" rx="11" ry="17"/><ellipse cx="10" cy="-3" rx="11" ry="17" transform="rotate(55 10 -3)"/><ellipse cx="7" cy="10" rx="11" ry="17" transform="rotate(125 7 10)"/><ellipse cx="-8" cy="9" rx="11" ry="17" transform="rotate(225 -8 9)"/><ellipse cx="-10" cy="-4" rx="11" ry="17" transform="rotate(300 -10 -4)"/></g>
+  <circle r="8" fill="#f7a1c2"/><path d="M-5 1q4-12 11-5-2 10-11 5Z" fill="#9d255c"/>
+ </g>
+ <g transform="translate(99 28)">
+  <circle r="20" fill="#b35c26" opacity=".45"/>
+  <g fill="url(#bouquet-petal-light)" stroke="#fff0bd" stroke-width="1.3"><ellipse cx="0" cy="-10" rx="10" ry="16"/><ellipse cx="10" cy="-2" rx="10" ry="16" transform="rotate(60 10 -2)"/><ellipse cx="6" cy="10" rx="10" ry="16" transform="rotate(130 6 10)"/><ellipse cx="-8" cy="9" rx="10" ry="16" transform="rotate(230 -8 9)"/><ellipse cx="-10" cy="-3" rx="10" ry="16" transform="rotate(300 -10 -3)"/></g>
+  <circle r="7" fill="#fff0a2"/><circle r="3" fill="#ad5428"/>
+ </g>
+ <g transform="translate(145 64)">
+  <circle r="18" fill="#9b275c" opacity=".45"/>
+  <g fill="url(#bouquet-petal-3d)" stroke="#ffe1eb" stroke-width="1.2"><ellipse cx="0" cy="-9" rx="9" ry="15"/><ellipse cx="9" cy="-1" rx="9" ry="15" transform="rotate(60 9 -1)"/><ellipse cx="5" cy="9" rx="9" ry="15" transform="rotate(130 5 9)"/><ellipse cx="-8" cy="8" rx="9" ry="15" transform="rotate(230 -8 8)"/><ellipse cx="-9" cy="-3" rx="9" ry="15" transform="rotate(300 -9 -3)"/></g>
+  <circle r="6" fill="#ffe9a9"/>
+ </g>
+ <!-- wrapped stems -->
+ <path d="M41 87Q73 129 92 145m7-114Q95 102 95 145m50-81q-28 47-49 82" stroke="#397b54" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M37 90 64 166q29 15 66 0l29-76q-60 23-122 0Z" fill="url(#bouquet-wrap-3d)" stroke="#fff1f1" stroke-width="2.5"/>
+ <path d="M37 90q60 21 122 0" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+ <path d="M84 151q10-12 20 0-5 12-10 14-6-2-10-14Z" fill="#f4d277" stroke="#fff4d5" stroke-width="1.5"/>
+ <path d="M94 151q-22-8-17-21 11-6 18 13 8-21 20-13 5 13-21 21Z" fill="#da4d84" stroke="#ffe7ee" stroke-width="1.5"/>
+ <g fill="#fff"><path d="M27 29l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><circle cx="167" cy="28" r="2.2"/></g>
+ </svg>`;
+}
+
+function build3DPresentSocialSVG() {
+ return `<svg viewBox="0 0 190 190" role="presentation" aria-hidden="true">
+ <defs>
+  <linearGradient id="gift-box-pink-3d" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#ffc6dc"/><stop offset=".45" stop-color="#d8458c"/><stop offset="1" stop-color="#76235e"/></linearGradient>
+  <linearGradient id="gift-ribbon-gold-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7c0"/><stop offset=".48" stop-color="#e8b94c"/><stop offset="1" stop-color="#9e6827"/></linearGradient>
+  <filter id="gift-shadow-3d" x="-30%" y="-20%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+ </defs>
+ <ellipse cx="95" cy="174" rx="64" ry="7" fill="#51234f" opacity=".22" filter="url(#gift-shadow-3d)"/>
+ <path d="M31 73h130v94H31Z" fill="#7e245d" opacity=".3" transform="translate(0 5)"/>
+ <path d="M30 68h130v96H30Z" rx="8" fill="url(#gift-box-pink-3d)" stroke="#ffe5f1" stroke-width="3"/>
+ <path d="M80 68h28v96H80Z" fill="url(#gift-ribbon-gold-3d)" stroke="#fff6d5" stroke-width="1.3"/>
+ <path d="M30 100h130v20H30Z" fill="url(#gift-ribbon-gold-3d)" stroke="#fff5cd" stroke-width="1.5"/>
+ <path d="M43 79q31 14 27 56M150 80q-28 25-20 74" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/>
+ <path d="M92 70Q26 37 50 12q26-11 48 44 16-58 49-40 24 29-48 56Z" fill="url(#gift-ribbon-gold-3d)" stroke="#fff3c5" stroke-width="3"/>
+ <path d="M93 70Q73 13 92 7q26-7 17 57" fill="none" stroke="#fff9d6" stroke-width="3" opacity=".8"/>
+ <ellipse cx="94" cy="68" rx="15" ry="12" fill="#d54b8b" stroke="#ffe8f1" stroke-width="2"/>
+ <circle cx="94" cy="68" r="5" fill="url(#gift-ribbon-gold-3d)"/>
+ <path d="M43 143h105" stroke="#fff" stroke-width="2" opacity=".25"/>
+ <g fill="#fff"><path d="M20 33l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M166 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+ </svg>`;
+}
+
+function buildSeasonBannerArtworkSVG(seasonKey) {
+ if (seasonKey === "christmas" || seasonKey === "new-year") return `<div class="season-banner-art" aria-hidden="true">${buildWinterBannerArtworkSVG()}</div>`;
+ const art = {
+  ramadan: `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-rm-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4b2"/><stop offset=".45" stop-color="#e8b94e"/><stop offset="1" stop-color="#815126"/></linearGradient>
+    <linearGradient id="b-rm-teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ae5d2"/><stop offset=".52" stop-color="#128e92"/><stop offset="1" stop-color="#07455f"/></linearGradient>
+    <radialGradient id="b-rm-glow"><stop stop-color="#ffe7a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+    <filter id="b-rm-shadow" x="-40%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <circle cx="1050" cy="96" r="92" fill="url(#b-rm-glow)"/>
+   <path d="M1045 15a75 75 0 1 0 101 97 84 84 0 1 1-101-97Z" fill="url(#b-rm-gold)" stroke="#fff3c4" stroke-width="5"/>
+   <path d="M940 218q-24-45 17-72 37-23 72 5 27-45 72-16 37 25 15 83Z" fill="#0b9d91" opacity=".55"/>
+   <path d="M0 226h1200v44H0Z" fill="#063d58" opacity=".46"/>
+   <g fill="url(#b-rm-teal)" stroke="#b7fff0" stroke-width="4">
+    <path d="M46 225V134h138v91Z"/><path d="M57 135q58-80 116 0Z"/>
+    <path d="M80 225v-55q34-43 68 0v55Z" fill="#063f58"/>
+    <path d="M220 225V155h74v70Z"/><path d="M225 156q32-48 64 0Z"/>
+    <path d="M1000 225v-66h77v66Z"/><path d="M1004 160q34-56 69 0Z"/>
+   </g>
+   <g fill="url(#b-rm-gold)" stroke="#fff0b8" stroke-width="3">
+    <path d="M188 18v16m-13 0h26l-4 12h-18Z"/><path d="M174 46h28l11 21v81l-25 30-25-30V67Z"/>
+    <path d="M106 61v15m-11 0h22l-4 9h-14Z"/><path d="M100 85h34l-3 74-14 16-14-16Z"/>
+    <path d="M1042 31v15m-13 0h26l-4 10h-18Z"/><path d="M1025 56h30l10 22v73l-25 27-25-27V78Z"/>
+   </g>
+   <g fill="#fff1b7" opacity=".85"><path d="M360 38l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/><path d="M780 32l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><circle cx="900" cy="178" r="3"/></g>
+   <path d="M0 244q125-38 248 0 126-32 250 0 130-37 252 0 120-30 245 0 110-30 205 0v26H0Z" fill="#0c8e85" opacity=".42"/>
+  </svg>`,
+  "eid-fitr": `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-ef-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4ad"/><stop offset=".45" stop-color="#e6b746"/><stop offset="1" stop-color="#86511d"/></linearGradient>
+    <linearGradient id="b-ef-turq" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75e7ce"/><stop offset=".45" stop-color="#159d91"/><stop offset="1" stop-color="#07536b"/></linearGradient>
+    <linearGradient id="b-ef-box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb0a7"/><stop offset=".55" stop-color="#df456d"/><stop offset="1" stop-color="#84264e"/></linearGradient>
+    <filter id="b-ef-shadow" x="-40%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <ellipse cx="165" cy="210" rx="135" ry="44" fill="#ffd879" opacity=".2" filter="url(#b-ef-shadow)"/>
+   <path d="M150 28a77 77 0 1 0 98 103 85 85 0 1 1-98-103Z" fill="url(#b-ef-gold)" stroke="#fff4c8" stroke-width="4"/>
+   <g transform="translate(52 82)" fill="url(#b-ef-gold)" stroke="#fff3c2" stroke-width="3">
+    <path d="M57 0v20m-17 0h34l-5 16H45Z"/><path d="M34 36h46l15 29v84l-38 35-38-35V65Z"/><path d="M48 52h18v115H48Z" fill="#fff4c6" opacity=".45"/><path d="M25 96h65M28 132h59"/>
+   </g>
+   <g transform="translate(910 139)">
+    <path d="M0 43h180v85H0Z" fill="url(#b-ef-box)" stroke="#fff0ef" stroke-width="4"/>
+    <path d="M73 43h34v85H73Z" fill="url(#b-ef-gold)" stroke="#fff6d6" stroke-width="2"/>
+    <path d="M0 73h180v18H0Z" fill="#f7d78c"/>
+    <path d="M90 43Q30 7 48-14q26-16 48 35 20-56 53-36 21 29-54 61Z" fill="url(#b-ef-turq)" stroke="#d7fff5" stroke-width="3"/>
+   </g>
+   <path d="M0 231q135-38 265-3 125-40 250-4 125-36 250-1 120-37 235-1 105-35 200 0v48H0Z" fill="#fff1ca" opacity=".28"/>
+   <g fill="#fff"><path d="M330 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M765 35l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><circle cx="820" cy="174" r="3"/></g>
+  </svg>`,
+  "eid-adha": `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-ea-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9de3ba"/><stop offset=".48" stop-color="#238c72"/><stop offset="1" stop-color="#07443f"/></linearGradient>
+    <linearGradient id="b-ea-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3ad"/><stop offset=".5" stop-color="#d6a84d"/><stop offset="1" stop-color="#8a5b25"/></linearGradient>
+    <linearGradient id="b-ea-wool" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e8f7ee"/><stop offset="1" stop-color="#9fc8b3"/></linearGradient>
+    <filter id="b-ea-shadow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <path d="M0 220q120-40 248 0 125-33 244 0 125-35 254 0 115-34 235 0 116-32 219 0v50H0Z" fill="#0a6254" opacity=".48"/>
+   <g transform="translate(70 65)" fill="url(#b-ea-green)" stroke="#d8fff0" stroke-width="4">
+    <path d="M0 163V64q95-90 190 0v99Z"/><path d="M32 163V90q63-67 126 0v73Z" fill="#0a4c4a"/>
+    <path d="M53 163v-48q42-48 84 0v48Z" fill="url(#b-ea-gold)" stroke="#fff0b8" stroke-width="3"/>
+    <path d="M82 60q13-38 31 0m-31-8q15-30 31 0" fill="none" stroke="#fff0ad" stroke-width="4"/>
+   </g>
+   <g transform="translate(876 96)">
+    <ellipse cx="122" cy="79" rx="112" ry="68" fill="#5b956e" opacity=".22" filter="url(#b-ea-shadow)"/>
+    <path d="M24 82q-19-27 8-45 14-34 49-23 30-21 51 7 34-13 49 23 35 9 23 43 9 30-25 40-27 18-51 1-28 15-50-5-39 14-49-24-32 5-28-17Z" fill="url(#b-ea-wool)" stroke="#b1d4c0" stroke-width="4"/>
+    <path d="M152 51q36-28 58 7l3 31q-12 35-47 26-33-17-14-64Z" fill="#d79b73" stroke="#855740" stroke-width="4"/>
+    <path d="M160 49q-14-35 5-39 22-1 20 33m8 8q20-29 33-10 7 19-11 28" fill="none" stroke="url(#b-ea-gold)" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="170" cy="76" rx="4" ry="5" fill="#243849"/><ellipse cx="204" cy="76" rx="4" ry="5" fill="#243849"/>
+    <path d="M174 94q13 10 26 0" fill="none" stroke="#8b5045" stroke-width="4" stroke-linecap="round"/>
+    <path d="M45 126v35m52-34v36" stroke="#c38763" stroke-width="10" stroke-linecap="round"/>
+    <path d="M35 155h25m27 1h25" stroke="#554047" stroke-width="12" stroke-linecap="round"/>
+    <path d="M145 110q31 18 65 0" stroke="url(#b-ea-gold)" stroke-width="13" fill="none"/>
+    <circle cx="177" cy="124" r="9" fill="url(#b-ea-gold)" stroke="#fff2bc" stroke-width="3"/>
+   </g>
+   <g fill="url(#b-ea-gold)"><path d="M530 35l7 17 17 7-17 7-7 17-7-17-17-7 17-7Z"/><path d="M755 56l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/></g>
+  </svg>`,
+  valentines: `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-vh-pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc0d7"/><stop offset=".42" stop-color="#ee639d"/><stop offset="1" stop-color="#8d245e"/></linearGradient>
+    <linearGradient id="b-vh-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5e6aa"/><stop offset=".5" stop-color="#388c62"/><stop offset="1" stop-color="#165239"/></linearGradient>
+    <filter id="b-vh-shadow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+   </defs>
+   <ellipse cx="180" cy="212" rx="138" ry="28" fill="#571b49" opacity=".2" filter="url(#b-vh-shadow)"/>
+   <g transform="translate(102 48)">
+    <path d="M35 153q-12-75 23-118m-12 63q-39-37-53-14 8 34 54 35m-35-57q-6-34 22-38 22 14 11 43" fill="none" stroke="#2a754d" stroke-width="8" stroke-linecap="round"/>
+    <g fill="url(#b-vh-pink)" stroke="#ffe6ef" stroke-width="3"><circle cx="58" cy="30" r="29"/><circle cx="15" cy="68" r="27"/><circle cx="86" cy="84" r="31"/></g>
+    <g fill="#ffdb83"><circle cx="58" cy="30" r="9"/><circle cx="15" cy="68" r="8"/><circle cx="86" cy="84" r="9"/></g>
+    <g fill="url(#b-vh-leaf)"><path d="M34 104q-46-20-39 10 24 27 39-10Zm59-48q34-25 39 4-19 24-39-4Z"/></g>
+   </g>
+   <g transform="translate(885 30)">
+    <path d="M130 202Q8 124 33 56q25-55 97-12 75-48 107 13 31 68-107 145Z" fill="#6f1c50" opacity=".35" transform="translate(0 7)"/>
+    <path d="M130 195Q8 117 33 49q25-55 97-12 75-48 107 13 31 68-107 145Z" fill="url(#b-vh-pink)" stroke="#ffe4ef" stroke-width="5"/>
+    <path d="M53 62q18-35 50-15 15 9 20 27" fill="none" stroke="#fff1f7" stroke-width="11" stroke-linecap="round" opacity=".75"/>
+    <path d="M155 104l7 16 16 7-16 7-7 16-7-16-16-7 16-7Z" fill="#fff"/>
+   </g>
+   <g fill="#fff2f7"><path d="M480 36l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/><path d="M724 65l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></g>
+  </svg>`,
+  "mothers-day": `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-md-petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6f1"/><stop offset=".45" stop-color="#e980b0"/><stop offset="1" stop-color="#8e4c90"/></linearGradient>
+    <linearGradient id="b-md-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b2edc0"/><stop offset=".5" stop-color="#438d69"/><stop offset="1" stop-color="#1c574a"/></linearGradient>
+    <linearGradient id="b-md-vase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d0"/><stop offset=".5" stop-color="#c58abf"/><stop offset="1" stop-color="#744978"/></linearGradient>
+    <filter id="b-md-shadow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <ellipse cx="150" cy="222" rx="132" ry="24" fill="#4a2e61" opacity=".18" filter="url(#b-md-shadow)"/>
+   <g transform="translate(40 26)">
+    <path d="M103 176Q48 93 53 44m54 132Q98 87 121 37m-14 141q42-93 80-109" fill="none" stroke="#347753" stroke-width="7" stroke-linecap="round"/>
+    <g fill="url(#b-md-leaf)" stroke="#e3ffe9" stroke-width="2"><path d="M64 107Q8 50 20 31q50 0 64 68Zm54-33q0-60 29-69 26 43-13 86Zm27 54q40-47 63-26-6 45-59 44Z"/></g>
+    <g fill="url(#b-md-petal)" stroke="#fff0f8" stroke-width="2.5">
+     <g transform="translate(48 42)"><ellipse cy="-16" rx="13" ry="23"/><ellipse cx="16" cy="-3" rx="13" ry="23" transform="rotate(65 16 -3)"/><ellipse cx="9" cy="14" rx="13" ry="23" transform="rotate(140 9 14)"/><ellipse cx="-12" cy="12" rx="13" ry="23" transform="rotate(230 -12 12)"/><ellipse cx="-17" cy="-4" rx="13" ry="23" transform="rotate(300 -17 -4)"/></g>
+     <g transform="translate(121 34)"><ellipse cy="-14" rx="12" ry="21"/><ellipse cx="14" cy="-2" rx="12" ry="21" transform="rotate(65 14 -2)"/><ellipse cx="8" cy="13" rx="12" ry="21" transform="rotate(140 8 13)"/><ellipse cx="-11" cy="11" rx="12" ry="21" transform="rotate(230 -11 11)"/><ellipse cx="-15" cy="-4" rx="12" ry="21" transform="rotate(300 -15 -4)"/></g>
+     <g transform="translate(187 77)"><ellipse cy="-13" rx="11" ry="19"/><ellipse cx="13" cy="-2" rx="11" ry="19" transform="rotate(65 13 -2)"/><ellipse cx="7" cy="12" rx="11" ry="19" transform="rotate(140 7 12)"/><ellipse cx="-10" cy="10" rx="11" ry="19" transform="rotate(230 -10 10)"/><ellipse cx="-14" cy="-4" rx="11" ry="19" transform="rotate(300 -14 -4)"/></g>
+    </g>
+    <g fill="#ffd77a" stroke="#fff2c3" stroke-width="2"><circle cx="48" cy="42" r="8"/><circle cx="121" cy="34" r="8"/><circle cx="187" cy="77" r="7"/></g>
+    <path d="M49 147q71 25 145-4l-20 82q-55 24-104 0Z" fill="url(#b-md-vase)" stroke="#fff0f6" stroke-width="4"/>
+    <path d="M60 155q60 18 124 0" stroke="#fff" stroke-width="5" fill="none" opacity=".65"/>
+    <path d="M104 176q18-13 35 0-10 16-18 19-10-4-17-19Z" fill="#f5d78c" stroke="#fff3c9" stroke-width="2"/>
+   </g>
+   <g transform="translate(940 132)">
+    <path d="M0 39h142v91H0Z" fill="#7a4287" opacity=".35" transform="translate(0 5)"/>
+    <path d="M0 35h142v94H0Z" fill="url(#b-md-vase)" stroke="#fff2fb" stroke-width="4"/>
+    <path d="M55 35h32v94H55Z" fill="#f0c36c" stroke="#fff4cf" stroke-width="2"/>
+    <path d="M0 66h142v16H0Z" fill="#f4d48a"/>
+    <path d="M72 35Q18 5 35-13q23-12 37 34 22-43 47-24 17 25-47 45Z" fill="url(#b-md-petal)" stroke="#fff0f7" stroke-width="3"/>
+    <ellipse cx="72" cy="35" rx="13" ry="10" fill="#e8b65b" stroke="#fff6d4" stroke-width="2"/>
+   </g>
+   <g fill="#fff"><path d="M488 42l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M730 78l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
+  </svg>`
+ };
+ const svg = art[seasonKey];
+ return svg ? `<div class="season-banner-art" aria-hidden="true">${svg}</div>` : "";
+}
+
+function buildSeason3DTopTrim(seasonKey) {
+ if (seasonKey === "valentines") return `<div class="season-3d-top-trim season-3d-top-trim-hearts" aria-hidden="true">
+  <svg viewBox="0 0 1200 130" preserveAspectRatio="none">
+   <defs><linearGradient id="top-heart-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd5e5"/><stop offset=".5" stop-color="#e84e91"/><stop offset="1" stop-color="#85234f"/></linearGradient></defs>
+   <path d="M0 12Q270 115 600 74T1200 12" fill="none" stroke="#8f315c" stroke-width="10"/>
+   <g fill="url(#top-heart-3d)" stroke="#fff0f7" stroke-width="3">
+    <path d="M150 53Q112 24 95 47q-21 31 55 77 77-46 55-77-17-23-55 6Z"/>
+    <path d="M390 71Q360 47 345 66q-16 24 45 60 61-36 45-60-15-19-45 5Z"/>
+    <path d="M810 71Q780 47 765 66q-16 24 45 60 61-36 45-60-15-19-45 5Z"/>
+    <path d="M1050 53Q1012 24 995 47q-21 31 55 77 77-46 55-77-17-23-55 6Z"/>
+   </g>
+   <g fill="#fff"><circle cx="270" cy="65" r="4"/><circle cx="600" cy="75" r="5"/><circle cx="930" cy="65" r="4"/></g>
+  </svg></div>`;
+ if (seasonKey === "mothers-day") return `<div class="season-3d-top-trim season-3d-top-trim-flowers" aria-hidden="true">
+  <svg viewBox="0 0 1200 130" preserveAspectRatio="none">
+   <defs><linearGradient id="top-flower-petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1fa"/><stop offset=".52" stop-color="#e78dc4"/><stop offset="1" stop-color="#8a4a91"/></linearGradient><linearGradient id="top-flower-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4edbe"/><stop offset="1" stop-color="#297154"/></linearGradient></defs>
+   <path d="M0 16Q260 122 600 77T1200 14" fill="none" stroke="#39794f" stroke-width="9"/>
+   <g fill="url(#top-flower-leaf)"><path d="M125 61q-40-45-55-18 16 45 55 18Zm1010 2q40-45 55-18-16 45-55 18Z"/></g>
+   <g fill="url(#top-flower-petal)" stroke="#fff2fa" stroke-width="2.5">
+    <g transform="translate(120 58)"><ellipse cy="-18" rx="12" ry="22"/><ellipse cx="17" cy="-3" rx="12" ry="22" transform="rotate(60 17 -3)"/><ellipse cx="10" cy="17" rx="12" ry="22" transform="rotate(130 10 17)"/><ellipse cx="-12" cy="15" rx="12" ry="22" transform="rotate(230 -12 15)"/><ellipse cx="-18" cy="-4" rx="12" ry="22" transform="rotate(300 -18 -4)"/></g>
+    <g transform="translate(390 79)"><ellipse cy="-14" rx="10" ry="18"/><ellipse cx="14" cy="-2" rx="10" ry="18" transform="rotate(60 14 -2)"/><ellipse cx="8" cy="13" rx="10" ry="18" transform="rotate(130 8 13)"/><ellipse cx="-10" cy="11" rx="10" ry="18" transform="rotate(230 -10 11)"/><ellipse cx="-14" cy="-3" rx="10" ry="18" transform="rotate(300 -14 -3)"/></g>
+    <g transform="translate(810 79)"><ellipse cy="-14" rx="10" ry="18"/><ellipse cx="14" cy="-2" rx="10" ry="18" transform="rotate(60 14 -2)"/><ellipse cx="8" cy="13" rx="10" ry="18" transform="rotate(130 8 13)"/><ellipse cx="-10" cy="11" rx="10" ry="18" transform="rotate(230 -10 11)"/><ellipse cx="-14" cy="-3" rx="10" ry="18" transform="rotate(300 -14 -3)"/></g>
+    <g transform="translate(1080 58)"><ellipse cy="-18" rx="12" ry="22"/><ellipse cx="17" cy="-3" rx="12" ry="22" transform="rotate(60 17 -3)"/><ellipse cx="10" cy="17" rx="12" ry="22" transform="rotate(130 10 17)"/><ellipse cx="-12" cy="15" rx="12" ry="22" transform="rotate(230 -12 15)"/><ellipse cx="-18" cy="-4" rx="12" ry="22" transform="rotate(300 -18 -4)"/></g>
+   </g>
+   <g fill="#ffd879" stroke="#fff4c8" stroke-width="2"><circle cx="120" cy="58" r="8"/><circle cx="390" cy="79" r="7"/><circle cx="810" cy="79" r="7"/><circle cx="1080" cy="58" r="8"/></g>
+  </svg></div>`;
+ return "";
+}
+
 function buildSeasonSocialScene(seasonKey) {
   let leftArt = "", rightArt = "", extra = "";
 
-  if (seasonKey === "christmas") {
-    leftArt = buildSantaSocialSVG();
-    rightArt = buildSnowmanSocialSVG();
-    extra = buildSeasonCenterpieceSVG(seasonKey);
-  } else if (seasonKey === "new-year") {
+  if (seasonKey === "christmas" || seasonKey === "new-year") {
     leftArt = buildSantaSocialSVG();
     rightArt = buildSnowmanSocialSVG();
     extra = buildSeasonCenterpieceSVG(seasonKey);
@@ -550,20 +836,20 @@ function buildSeasonSocialScene(seasonKey) {
     rightArt = buildRamadanPuppetSVG("girl") + `<span class="scene-mini cannon-mini">${buildRamadanCannonSVG()}</span>`;
     extra = buildRamadanCenterSceneSVG();
   } else if (seasonKey === "eid-fitr") {
-    leftArt = buildRamadanMosqueSocialSVG();
+    leftArt = buildRamadanPuppetSVG("boy");
     rightArt = buildRamadanPuppetSVG("girl");
     extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "eid-adha") {
-    leftArt = buildRamadanMosqueSocialSVG();
-    rightArt = '<span class="season-social-sheep">🐑</span>';
+    leftArt = buildRamadanPuppetSVG("boy");
+    rightArt = buildEidSheepSocialSVG();
     extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "valentines") {
-    leftArt = '<span class="season-social-bouquet">💐</span>';
-    rightArt = '<span class="season-social-heart">💝</span>';
+    leftArt = build3DRoseBouquetSVG();
+    rightArt = buildGlossyHeartSocialSVG();
     extra = buildSeasonCenterpieceSVG(seasonKey);
   } else if (seasonKey === "mothers-day") {
-    leftArt = '<span class="season-social-bouquet">💐</span>';
-    rightArt = '<span class="season-social-gift">🎁</span>';
+    leftArt = build3DRoseBouquetSVG();
+    rightArt = build3DPresentSocialSVG();
     extra = buildSeasonCenterpieceSVG(seasonKey);
   }
 
@@ -641,6 +927,139 @@ function buildWinterBannerArtworkSVG() {
  </svg>`;
 }
 
+function buildSeasonBannerArtworkSVG(seasonKey) {
+ if (seasonKey === "christmas" || seasonKey === "new-year") return `<div class="season-banner-art" aria-hidden="true">${buildWinterBannerArtworkSVG()}</div>`;
+ const art = {
+  ramadan: `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-rm-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4b2"/><stop offset=".45" stop-color="#e8b94e"/><stop offset="1" stop-color="#815126"/></linearGradient>
+    <linearGradient id="b-rm-teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ae5d2"/><stop offset=".52" stop-color="#128e92"/><stop offset="1" stop-color="#07455f"/></linearGradient>
+    <radialGradient id="b-rm-glow"><stop stop-color="#ffe7a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+    <filter id="b-rm-shadow" x="-40%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <circle cx="1050" cy="96" r="92" fill="url(#b-rm-glow)"/>
+   <path d="M1045 15a75 75 0 1 0 101 97 84 84 0 1 1-101-97Z" fill="url(#b-rm-gold)" stroke="#fff3c4" stroke-width="5"/>
+   <path d="M940 218q-24-45 17-72 37-23 72 5 27-45 72-16 37 25 15 83Z" fill="#0b9d91" opacity=".55"/>
+   <path d="M0 226h1200v44H0Z" fill="#063d58" opacity=".46"/>
+   <g fill="url(#b-rm-teal)" stroke="#b7fff0" stroke-width="4">
+    <path d="M46 225V134h138v91Z"/><path d="M57 135q58-80 116 0Z"/>
+    <path d="M80 225v-55q34-43 68 0v55Z" fill="#063f58"/>
+    <path d="M220 225V155h74v70Z"/><path d="M225 156q32-48 64 0Z"/>
+    <path d="M1000 225v-66h77v66Z"/><path d="M1004 160q34-56 69 0Z"/>
+   </g>
+   <g fill="url(#b-rm-gold)" stroke="#fff0b8" stroke-width="3">
+    <path d="M188 18v16m-13 0h26l-4 12h-18Z"/><path d="M174 46h28l11 21v81l-25 30-25-30V67Z"/>
+    <path d="M106 61v15m-11 0h22l-4 9h-14Z"/><path d="M100 85h34l-3 74-14 16-14-16Z"/>
+    <path d="M1042 31v15m-13 0h26l-4 10h-18Z"/><path d="M1025 56h30l10 22v73l-25 27-25-27V78Z"/>
+   </g>
+   <g fill="#fff1b7" opacity=".85"><path d="M360 38l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/><path d="M780 32l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><circle cx="900" cy="178" r="3"/></g>
+   <path d="M0 244q125-38 248 0 126-32 250 0 130-37 252 0 120-30 245 0 110-30 205 0v26H0Z" fill="#0c8e85" opacity=".42"/>
+  </svg>`,
+  "eid-fitr": `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-ef-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4ad"/><stop offset=".45" stop-color="#e6b746"/><stop offset="1" stop-color="#86511d"/></linearGradient>
+    <linearGradient id="b-ef-turq" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75e7ce"/><stop offset=".45" stop-color="#159d91"/><stop offset="1" stop-color="#07536b"/></linearGradient>
+    <linearGradient id="b-ef-box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb0a7"/><stop offset=".55" stop-color="#df456d"/><stop offset="1" stop-color="#84264e"/></linearGradient>
+    <filter id="b-ef-shadow" x="-40%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <ellipse cx="165" cy="210" rx="135" ry="44" fill="#ffd879" opacity=".2" filter="url(#b-ef-shadow)"/>
+   <path d="M150 28a77 77 0 1 0 98 103 85 85 0 1 1-98-103Z" fill="url(#b-ef-gold)" stroke="#fff4c8" stroke-width="4"/>
+   <g transform="translate(52 82)" fill="url(#b-ef-gold)" stroke="#fff3c2" stroke-width="3">
+    <path d="M57 0v20m-17 0h34l-5 16H45Z"/><path d="M34 36h46l15 29v84l-38 35-38-35V65Z"/><path d="M48 52h18v115H48Z" fill="#fff4c6" opacity=".45"/><path d="M25 96h65M28 132h59"/>
+   </g>
+   <g transform="translate(910 139)">
+    <path d="M0 43h180v85H0Z" fill="url(#b-ef-box)" stroke="#fff0ef" stroke-width="4"/>
+    <path d="M73 43h34v85H73Z" fill="url(#b-ef-gold)" stroke="#fff6d6" stroke-width="2"/>
+    <path d="M0 73h180v18H0Z" fill="#f7d78c"/>
+    <path d="M90 43Q30 7 48-14q26-16 48 35 20-56 53-36 21 29-54 61Z" fill="url(#b-ef-turq)" stroke="#d7fff5" stroke-width="3"/>
+   </g>
+   <path d="M0 231q135-38 265-3 125-40 250-4 125-36 250-1 120-37 235-1 105-35 200 0v48H0Z" fill="#fff1ca" opacity=".28"/>
+   <g fill="#fff"><path d="M330 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M765 35l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><circle cx="820" cy="174" r="3"/></g>
+  </svg>`,
+  "eid-adha": `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-ea-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9de3ba"/><stop offset=".48" stop-color="#238c72"/><stop offset="1" stop-color="#07443f"/></linearGradient>
+    <linearGradient id="b-ea-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3ad"/><stop offset=".5" stop-color="#d6a84d"/><stop offset="1" stop-color="#8a5b25"/></linearGradient>
+    <linearGradient id="b-ea-wool" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e8f7ee"/><stop offset="1" stop-color="#9fc8b3"/></linearGradient>
+    <filter id="b-ea-shadow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <path d="M0 220q120-40 248 0 125-33 244 0 125-35 254 0 115-34 235 0 116-32 219 0v50H0Z" fill="#0a6254" opacity=".48"/>
+   <g transform="translate(70 65)" fill="url(#b-ea-green)" stroke="#d8fff0" stroke-width="4">
+    <path d="M0 163V64q95-90 190 0v99Z"/><path d="M32 163V90q63-67 126 0v73Z" fill="#0a4c4a"/>
+    <path d="M53 163v-48q42-48 84 0v48Z" fill="url(#b-ea-gold)" stroke="#fff0b8" stroke-width="3"/>
+    <path d="M82 60q13-38 31 0m-31-8q15-30 31 0" fill="none" stroke="#fff0ad" stroke-width="4"/>
+   </g>
+   <g transform="translate(876 96)">
+    <ellipse cx="122" cy="79" rx="112" ry="68" fill="#5b956e" opacity=".22" filter="url(#b-ea-shadow)"/>
+    <path d="M24 82q-19-27 8-45 14-34 49-23 30-21 51 7 34-13 49 23 35 9 23 43 9 30-25 40-27 18-51 1-28 15-50-5-39 14-49-24-32 5-28-17Z" fill="url(#b-ea-wool)" stroke="#b1d4c0" stroke-width="4"/>
+    <path d="M152 51q36-28 58 7l3 31q-12 35-47 26-33-17-14-64Z" fill="#d79b73" stroke="#855740" stroke-width="4"/>
+    <path d="M160 49q-14-35 5-39 22-1 20 33m8 8q20-29 33-10 7 19-11 28" fill="none" stroke="url(#b-ea-gold)" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="170" cy="76" rx="4" ry="5" fill="#243849"/><ellipse cx="204" cy="76" rx="4" ry="5" fill="#243849"/>
+    <path d="M174 94q13 10 26 0" fill="none" stroke="#8b5045" stroke-width="4" stroke-linecap="round"/>
+    <path d="M45 126v35m52-34v36" stroke="#c38763" stroke-width="10" stroke-linecap="round"/>
+    <path d="M35 155h25m27 1h25" stroke="#554047" stroke-width="12" stroke-linecap="round"/>
+    <path d="M145 110q31 18 65 0" stroke="url(#b-ea-gold)" stroke-width="13" fill="none"/>
+    <circle cx="177" cy="124" r="9" fill="url(#b-ea-gold)" stroke="#fff2bc" stroke-width="3"/>
+   </g>
+   <g fill="url(#b-ea-gold)"><path d="M530 35l7 17 17 7-17 7-7 17-7-17-17-7 17-7Z"/><path d="M755 56l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/></g>
+  </svg>`,
+  valentines: `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-vh-pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc0d7"/><stop offset=".42" stop-color="#ee639d"/><stop offset="1" stop-color="#8d245e"/></linearGradient>
+    <linearGradient id="b-vh-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5e6aa"/><stop offset=".5" stop-color="#388c62"/><stop offset="1" stop-color="#165239"/></linearGradient>
+    <filter id="b-vh-shadow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+   </defs>
+   <ellipse cx="180" cy="212" rx="138" ry="28" fill="#571b49" opacity=".2" filter="url(#b-vh-shadow)"/>
+   <g transform="translate(102 48)">
+    <path d="M35 153q-12-75 23-118m-12 63q-39-37-53-14 8 34 54 35m-35-57q-6-34 22-38 22 14 11 43" fill="none" stroke="#2a754d" stroke-width="8" stroke-linecap="round"/>
+    <g fill="url(#b-vh-pink)" stroke="#ffe6ef" stroke-width="3"><circle cx="58" cy="30" r="29"/><circle cx="15" cy="68" r="27"/><circle cx="86" cy="84" r="31"/></g>
+    <g fill="#ffdb83"><circle cx="58" cy="30" r="9"/><circle cx="15" cy="68" r="8"/><circle cx="86" cy="84" r="9"/></g>
+    <g fill="url(#b-vh-leaf)"><path d="M34 104q-46-20-39 10 24 27 39-10Zm59-48q34-25 39 4-19 24-39-4Z"/></g>
+   </g>
+   <g transform="translate(885 30)">
+    <path d="M130 202Q8 124 33 56q25-55 97-12 75-48 107 13 31 68-107 145Z" fill="#6f1c50" opacity=".35" transform="translate(0 7)"/>
+    <path d="M130 195Q8 117 33 49q25-55 97-12 75-48 107 13 31 68-107 145Z" fill="url(#b-vh-pink)" stroke="#ffe4ef" stroke-width="5"/>
+    <path d="M53 62q18-35 50-15 15 9 20 27" fill="none" stroke="#fff1f7" stroke-width="11" stroke-linecap="round" opacity=".75"/>
+    <path d="M155 104l7 16 16 7-16 7-7 16-7-16-16-7 16-7Z" fill="#fff"/>
+   </g>
+   <g fill="#fff2f7"><path d="M480 36l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/><path d="M724 65l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/></g>
+  </svg>`,
+  "mothers-day": `<svg viewBox="0 0 1200 270" role="presentation" aria-hidden="true">
+   <defs>
+    <linearGradient id="b-md-petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6f1"/><stop offset=".45" stop-color="#e980b0"/><stop offset="1" stop-color="#8e4c90"/></linearGradient>
+    <linearGradient id="b-md-leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b2edc0"/><stop offset=".5" stop-color="#438d69"/><stop offset="1" stop-color="#1c574a"/></linearGradient>
+    <linearGradient id="b-md-vase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d0"/><stop offset=".5" stop-color="#c58abf"/><stop offset="1" stop-color="#744978"/></linearGradient>
+    <filter id="b-md-shadow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="8"/></filter>
+   </defs>
+   <ellipse cx="150" cy="222" rx="132" ry="24" fill="#4a2e61" opacity=".18" filter="url(#b-md-shadow)"/>
+   <g transform="translate(40 26)">
+    <path d="M103 176Q48 93 53 44m54 132Q98 87 121 37m-14 141q42-93 80-109" fill="none" stroke="#347753" stroke-width="7" stroke-linecap="round"/>
+    <g fill="url(#b-md-leaf)" stroke="#e3ffe9" stroke-width="2"><path d="M64 107Q8 50 20 31q50 0 64 68Zm54-33q0-60 29-69 26 43-13 86Zm27 54q40-47 63-26-6 45-59 44Z"/></g>
+    <g fill="url(#b-md-petal)" stroke="#fff0f8" stroke-width="2.5">
+     <g transform="translate(48 42)"><ellipse cy="-16" rx="13" ry="23"/><ellipse cx="16" cy="-3" rx="13" ry="23" transform="rotate(65 16 -3)"/><ellipse cx="9" cy="14" rx="13" ry="23" transform="rotate(140 9 14)"/><ellipse cx="-12" cy="12" rx="13" ry="23" transform="rotate(230 -12 12)"/><ellipse cx="-17" cy="-4" rx="13" ry="23" transform="rotate(300 -17 -4)"/></g>
+     <g transform="translate(121 34)"><ellipse cy="-14" rx="12" ry="21"/><ellipse cx="14" cy="-2" rx="12" ry="21" transform="rotate(65 14 -2)"/><ellipse cx="8" cy="13" rx="12" ry="21" transform="rotate(140 8 13)"/><ellipse cx="-11" cy="11" rx="12" ry="21" transform="rotate(230 -11 11)"/><ellipse cx="-15" cy="-4" rx="12" ry="21" transform="rotate(300 -15 -4)"/></g>
+     <g transform="translate(187 77)"><ellipse cy="-13" rx="11" ry="19"/><ellipse cx="13" cy="-2" rx="11" ry="19" transform="rotate(65 13 -2)"/><ellipse cx="7" cy="12" rx="11" ry="19" transform="rotate(140 7 12)"/><ellipse cx="-10" cy="10" rx="11" ry="19" transform="rotate(230 -10 10)"/><ellipse cx="-14" cy="-4" rx="11" ry="19" transform="rotate(300 -14 -4)"/></g>
+    </g>
+    <g fill="#ffd77a" stroke="#fff2c3" stroke-width="2"><circle cx="48" cy="42" r="8"/><circle cx="121" cy="34" r="8"/><circle cx="187" cy="77" r="7"/></g>
+    <path d="M49 147q71 25 145-4l-20 82q-55 24-104 0Z" fill="url(#b-md-vase)" stroke="#fff0f6" stroke-width="4"/>
+    <path d="M60 155q60 18 124 0" stroke="#fff" stroke-width="5" fill="none" opacity=".65"/>
+    <path d="M104 176q18-13 35 0-10 16-18 19-10-4-17-19Z" fill="#f5d78c" stroke="#fff3c9" stroke-width="2"/>
+   </g>
+   <g transform="translate(940 132)">
+    <path d="M0 39h142v91H0Z" fill="#7a4287" opacity=".35" transform="translate(0 5)"/>
+    <path d="M0 35h142v94H0Z" fill="url(#b-md-vase)" stroke="#fff2fb" stroke-width="4"/>
+    <path d="M55 35h32v94H55Z" fill="#f0c36c" stroke="#fff4cf" stroke-width="2"/>
+    <path d="M0 66h142v16H0Z" fill="#f4d48a"/>
+    <path d="M72 35Q18 5 35-13q23-12 37 34 22-43 47-24 17 25-47 45Z" fill="url(#b-md-petal)" stroke="#fff0f7" stroke-width="3"/>
+    <ellipse cx="72" cy="35" rx="13" ry="10" fill="#e8b65b" stroke="#fff6d4" stroke-width="2"/>
+   </g>
+   <g fill="#fff"><path d="M488 42l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M730 78l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/></g>
+  </svg>`
+ };
+ const svg = art[seasonKey];
+ return svg ? `<div class="season-banner-art" aria-hidden="true">${svg}</div>` : "";
+}
+
 function applySeasonTheme(mode, isPreview = false) {
   const resolvedMode = mode === "auto" ? getAutomaticSeason() : mode;
   const seasonKey = resolvedMode && SEASON_OPTIONS[resolvedMode] ? resolvedMode : null;
@@ -655,9 +1074,9 @@ function applySeasonTheme(mode, isPreview = false) {
   if (banner) {
     banner.classList.toggle("hidden", !season);
     const winterSeason = seasonKey === "christmas" || seasonKey === "new-year";
-    const winterArt = winterSeason ? `<div class="season-banner-art" aria-hidden="true">${buildWinterBannerArtworkSVG()}</div>` : "";
+    const bannerArtwork = seasonKey ? buildSeasonBannerArtworkSVG(seasonKey) : "";
     banner.innerHTML = season ? `
-      ${winterArt}
+      ${bannerArtwork}
       <div class="season-banner-inner">
         <span class="season-banner-symbol" aria-hidden="true">${season.symbol}</span>
         <div class="season-banner-copy">
