@@ -447,6 +447,20 @@ function buildRamadanCenterSceneSVG() {
  </div>`;
 }
 
+function buildSevenSegmentDigitMarkup(index, x, y) {
+  const segments = {
+    a: `M${x+5} ${y}h22l-4 5H${x+9}Z`,
+    b: `M${x+28} ${y+3}l4 4v16l-4 4-4-4V${y+11}Z`,
+    c: `M${x+28} ${y+27}l4 4v15l-4 5-4-5V${y+35}Z`,
+    d: `M${x+5} ${y+49}h22l-4 5H${x+9}Z`,
+    e: `M${x+1} ${y+27}l4 4v15l-4 5-4-5V${y+35}Z`,
+    f: `M${x+1} ${y+3}l4 4v16l-4 4-4-4V${y+11}Z`,
+    g: `M${x+5} ${y+24}h22l-4 5H${x+9}Z`
+  };
+  return `<g data-clock-digit-group="${index}">${Object.entries(segments).map(([name,path]) =>
+    `<path data-clock-digit="${index}" data-clock-segment="${name}" d="${path}" opacity=".12"/>`
+  ).join("")}</g>`;
+}
 function buildSeasonCenterpieceSVG(seasonKey) {
   const scenes = {
     christmas: `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
@@ -466,25 +480,30 @@ function buildSeasonCenterpieceSVG(seasonKey) {
       <path d="M90 27l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff7d3" stroke="#8fcbe8" stroke-width="1.5"/>
       <g fill="#fff"><circle cx="22" cy="35" r="2.5"/><circle cx="160" cy="26" r="2"/><path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
     </svg>`,
-    "new-year": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
+    "new-year": `<svg viewBox="0 0 420 150" role="presentation" aria-hidden="true" class="ny-digital-clock-svg">
       <defs>
-        <linearGradient id="ny-clock" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eafaff"/><stop offset=".55" stop-color="#a9d9f2"/><stop offset="1" stop-color="#3779aa"/></linearGradient>
-        <linearGradient id="ny-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#92cbe8"/><stop offset="1" stop-color="#245b92"/></linearGradient>
+        <filter id="ny-led-glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="ny-clock-bezel" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#34302d"/><stop offset=".5" stop-color="#151311"/><stop offset="1" stop-color="#292522"/>
+        </linearGradient>
       </defs>
-      <g fill="none" stroke-linecap="round">
-        <path d="M31 54l-9-17m9 17 18-8m-18 8-17 9m18-9 4 20M148 43l8-20m-8 20 20-7m-20 7 15 13m-15-13-2 22" stroke="#72c9f1" stroke-width="3"/>
-        <path d="M31 54l-3-14m3 14 13-6M148 43l2-15m-2 15 13-5" stroke="#fff" stroke-width="2"/>
+      <rect x="5" y="7" width="410" height="136" rx="12" fill="#071a31" opacity=".22"/>
+      <rect x="8" y="4" width="404" height="136" rx="11" fill="url(#ny-clock-bezel)" stroke="#625c55" stroke-width="1.4"/>
+      <rect x="14" y="10" width="392" height="124" rx="7" fill="#171615" stroke="#080808" stroke-width="1"/>
+      <text x="35" y="59" fill="#f5f2e9" font-size="12" font-family="Arial,sans-serif" font-weight="800" id="ny-clock-period">PM</text>
+      <g filter="url(#ny-led-glow)" fill="#f7f5ed" stroke="#f7f5ed" stroke-linejoin="round">
+        ${[82,126,190,234,298,342].map((x,i)=>buildSevenSegmentDigitMarkup(i,x,25)).join("")}
       </g>
-      <rect x="42" y="42" width="96" height="47" rx="13" fill="#164c7c" opacity=".22"/>
-      <rect x="39" y="35" width="102" height="49" rx="12" fill="#f3fcff" stroke="#fff" stroke-width="3"/>
-      <rect x="44" y="40" width="92" height="39" rx="8" fill="#123d68" stroke="#8edcff" stroke-width="1.5"/>
-      <text id="ny-clock-digital" x="90" y="66" text-anchor="middle" dominant-baseline="middle"
-        fill="#c8f5ff" font-family="Arial,sans-serif" font-size="17" font-weight="900"
-        letter-spacing="1.2" style="filter:drop-shadow(0 0 5px #65dfff)">00:00:00</text>
-      <path d="M90 14l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff4bc" stroke="#8abfe0" stroke-width="1.5"/>
-      <path d="M90 14l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff4bc" stroke="#8abfe0" stroke-width="1.5"/>
-      <g fill="#fff"><circle cx="53" cy="18" r="2.5"/><circle cx="131" cy="16" r="2.5"/><circle cx="151" cy="91" r="2"/></g>
-    </svg>`,
+      <g fill="#f7f5ed">
+        <circle cx="178" cy="43" r="3.2"/><circle cx="178" cy="66" r="3.2"/>
+        <circle cx="286" cy="43" r="3.2"/><circle cx="286" cy="66" r="3.2"/>
+      </g>
+      <text id="ny-clock-weekday" x="210" y="91" text-anchor="middle" fill="#f3f1e9" font-size="11" font-family="Arial,sans-serif" font-weight="800" letter-spacing="1.4">SUN</text>
+      <text id="ny-clock-date" x="210" y="119" text-anchor="middle" fill="#f3f1e9" font-size="17" font-family="Arial,sans-serif" font-weight="900" letter-spacing="2">29 NOV 2026</text>
+    </svg>`,,
     "eid-fitr": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
       <defs>
         <linearGradient id="ef-crescent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2ad"/><stop offset=".55" stop-color="#e9b84f"/><stop offset="1" stop-color="#b7792e"/></linearGradient>
@@ -887,12 +906,34 @@ function buildSeasonSocialScene(seasonKey) {
 
 let newYearClockTimer = null;
 function updateNewYearClock() {
-  const digitalClock = document.getElementById("ny-clock-digital");
-  if (!digitalClock) return;
-  digitalClock.textContent = new Intl.DateTimeFormat("en-GB", {
+  const clock = document.querySelector(".season-centerpiece-new-year");
+  if (!clock) return;
+  const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit",
-    hourCycle: "h23"
-  }).format(new Date());
+    day: "2-digit", month: "short", year: "numeric", weekday: "short",
+    hourCycle: "h12"
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  const digits = ((Number(values.hour) % 12) || 12).toString().padStart(2, "0")
+    + (values.minute || "00") + (values.second || "00");
+  const lit = {
+    "0":"abcdef", "1":"bc", "2":"abged", "3":"abgcd", "4":"fgbc",
+    "5":"afgcd", "6":"afgecd", "7":"abc", "8":"abcdefg", "9":"abfgcd"
+  };
+  for (let i = 0; i < 6; i++) {
+    const group = clock.querySelector(`[data-clock-digit-group="${i}"]`);
+    if (!group) continue;
+    const active = lit[digits[i]] || "";
+    group.querySelectorAll("[data-clock-segment]").forEach(segment => {
+      segment.setAttribute("opacity", active.includes(segment.dataset.clockSegment) ? "1" : ".1");
+    });
+  }
+  const period = clock.querySelector("#ny-clock-period");
+  const weekday = clock.querySelector("#ny-clock-weekday");
+  const date = clock.querySelector("#ny-clock-date");
+  if (period) period.textContent = Number(values.hour) >= 12 ? "PM" : "AM";
+  if (weekday) weekday.textContent = (values.weekday || "").toUpperCase();
+  if (date) date.textContent = `${values.day} ${(values.month || "").toUpperCase()} ${values.year}`;
 }
 function startNewYearClock() {
   if (newYearClockTimer) clearInterval(newYearClockTimer);
