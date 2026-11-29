@@ -500,7 +500,7 @@ function buildSeasonCenterpieceSVG(seasonKey) {
 }
 
 function buildSeasonSocialScene(seasonKey) {
-  let leftArt = "", rightArt = "", extra = buildSeasonCenterpieceSVG(seasonKey);
+  let leftArt = "", rightArt = "", extra = "";
 
   if (seasonKey === "christmas") {
     leftArt = buildSantaSocialSVG();
