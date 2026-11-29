@@ -2968,6 +2968,65 @@ html[data-season="new-year"] .winter-sleigh-motion{animation:winter-sleigh-float
 }
 @media(prefers-reduced-motion:reduce){html[data-season="new-year"] .season-banner-art::after,html[data-season="new-year"] .winter-reindeer-motion,html[data-season="new-year"] .winter-sleigh-motion{animation:none!important}}
 
+
+/* Final New Year banner layout correction: compact height, readable copy, no empty blue tail. */
+html[data-season="new-year"] .season-banner{
+  height:245px!important;min-height:245px!important;max-height:245px!important;
+  padding:0!important;margin:10px 12px 16px!important;
+  overflow:hidden!important;position:relative!important;
+}
+html[data-season="new-year"] .season-banner-art{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  overflow:hidden!important;z-index:0!important;
+}
+html[data-season="new-year"] .season-banner-art svg{
+  display:block!important;width:100%!important;height:100%!important;
+  preserveAspectRatio:xMidYMid slice;
+}
+html[data-season="new-year"] .season-banner-inner{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  padding:10px 10px 0!important;margin:0!important;
+}
+html[data-season="new-year"] .season-banner-copy{
+  width:auto!important;max-width:min(92%,430px)!important;
+  align-items:center!important;gap:3px!important;
+  padding:7px 16px 9px!important;margin:0!important;
+  border:1px solid #d9efff99!important;border-radius:13px!important;
+  background:linear-gradient(180deg,#052b58ed,#073b70d9)!important;
+  box-shadow:0 5px 18px #00162c66,inset 0 1px 0 #ffffff35!important;
+  text-align:center!important;
+}
+html[data-season="new-year"] .season-banner-eyebrow{
+  min-width:0!important;margin:0!important;padding:4px 15px!important;
+  font-size:clamp(11px,2.5vw,15px)!important;line-height:1.2!important;
+}
+html[data-season="new-year"] .season-banner-copy strong{
+  padding:0!important;font-size:clamp(23px,5vw,34px)!important;
+  line-height:1.15!important;white-space:normal!important;
+}
+html[data-season="new-year"] .season-banner-subtitle{
+  font-size:clamp(10px,2.1vw,13px)!important;line-height:1.35!important;
+}
+html[data-season="new-year"] .season-banner-art::after{
+  z-index:1!important;opacity:.65!important;
+}
+@media(max-width:760px){
+  html[data-season="new-year"] .season-banner{
+    height:225px!important;min-height:225px!important;max-height:225px!important;
+  }
+  html[data-season="new-year"] .season-banner-inner{padding:8px 7px 0!important}
+  html[data-season="new-year"] .season-banner-copy{
+    max-width:94%!important;padding:6px 10px 7px!important;
+  }
+  html[data-season="new-year"] .season-banner-copy strong{font-size:clamp(22px,5.5vw,30px)!important}
+  html[data-season="new-year"] .season-banner-subtitle{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-season="new-year"] .season-banner-art::after{animation:none!important}
+}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
