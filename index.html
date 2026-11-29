@@ -2941,6 +2941,33 @@ html[data-season="new-year"] .season-banner-art svg{transform-origin:center cent
  html[data-season="new-year"] .season-banner-art svg,
  .winter-reindeer-motion,.winter-sleigh-motion,.winter-snow-drift{animation:none!important}
 }
+
+/* New Year 2027: show the winter scene and keep the greeting clear. */
+html[data-season="new-year"] .season-banner{min-height:300px!important;height:300px!important;position:relative!important;isolation:isolate}
+html[data-season="new-year"] .season-banner-art{position:absolute!important;inset:0!important;overflow:hidden!important}
+html[data-season="new-year"] .season-banner-art svg{width:100%!important;height:100%!important;display:block!important;transform-origin:center center;animation:winter-scene-breathe 9s ease-in-out infinite alternate}
+html[data-season="new-year"] .season-banner-art::after{
+ content:"";position:absolute;inset:-30% 0 0;pointer-events:none;
+ background-image:radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),radial-gradient(2px 2px at 21% 42%,#eafaff 98%,transparent),radial-gradient(3px 3px at 37% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 53% 54%,#fff 98%,transparent),radial-gradient(2px 2px at 71% 22%,#eafaff 98%,transparent),radial-gradient(3px 3px at 88% 46%,#fff 98%,transparent);
+ background-size:230px 190px;opacity:.78;animation:winter-banner-snow 7s linear infinite
+}
+html[data-season="new-year"] .season-banner-inner{min-height:300px!important;height:300px;box-sizing:border-box;position:relative;z-index:2;align-content:start!important;padding:13px 12px 0!important}
+html[data-season="new-year"] .season-banner-copy{padding:5px 14px 8px;border-radius:16px;background:linear-gradient(180deg,#062a58d9,#062a5870 78%,transparent);text-shadow:0 2px 8px #00152dcc}
+html[data-season="new-year"] .season-banner-eyebrow{margin-bottom:2px!important}
+html[data-season="new-year"] .season-banner-copy strong{line-height:1.12!important}
+html[data-season="new-year"] .winter-reindeer-motion{animation:winter-reindeer-bob 1.55s ease-in-out infinite}
+html[data-season="new-year"] .winter-sleigh-motion{animation:winter-sleigh-float 2.1s ease-in-out infinite}
+@keyframes winter-banner-snow{from{transform:translateY(-8%);background-position:0 0,35px 20px,70px 0,100px 25px,140px 0,180px 30px}to{transform:translateY(24%);background-position:0 190px,35px 210px,70px 190px,100px 215px,140px 190px,180px 220px}}
+@media(max-width:560px){
+ html[data-season="new-year"] .season-banner,html[data-season="new-year"] .season-banner-inner{min-height:270px!important;height:270px!important}
+ html[data-season="new-year"] .season-banner-inner{padding:9px 8px 0!important}
+ html[data-season="new-year"] .season-banner-copy{padding:4px 8px 6px}
+ html[data-season="new-year"] .season-banner-eyebrow{font-size:12px!important}
+ html[data-season="new-year"] .season-banner-copy strong{font-size:clamp(24px,6.5vw,36px)!important}
+ html[data-season="new-year"] .season-banner-subtitle{font-size:clamp(10px,2.6vw,13px)!important}
+}
+@media(prefers-reduced-motion:reduce){html[data-season="new-year"] .season-banner-art::after,html[data-season="new-year"] .winter-reindeer-motion,html[data-season="new-year"] .winter-sleigh-motion{animation:none!important}}
+
 </style></head>
 <body>
 <header class="hero" aria-label="بنر خشابيتا CNC">
