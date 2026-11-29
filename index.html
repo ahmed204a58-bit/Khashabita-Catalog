@@ -3631,27 +3631,32 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
 }
 
 
-/* Compact monochrome LCD clock, like the user's reference; retain its position between characters. */
+/* Compact glossy dark digital clock with a subtle moving glass reflection. */
 .site-rgb-clock{
   width:clamp(190px,52vw,410px)!important;
   max-width:calc(100% - 122px)!important;
   padding:3px!important;border-radius:10px!important;
-  background:#171717!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.22)!important;
+  background:#080e13!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.3),0 0 10px rgba(28,153,185,.12)!important;
 }
 .site-rgb-clock::before{display:none!important;animation:none!important}
 .site-rgb-clock-screen{
-  background:#d5d5d5!important;border:1px solid #555!important;
+  position:relative!important;overflow:hidden!important;
+  background:#062536!important;border:1px solid #264b5b!important;
   border-radius:7px!important;min-height:0!important;
 }
-.site-rgb-clock-svg{width:100%!important;height:auto!important;max-height:none!important}
-.site-rgb-days text{fill:#111!important;font:800 10px Arial,sans-serif!important;opacity:.8!important}
-.site-rgb-days text.is-today{fill:#000!important;filter:none!important;font-weight:900!important}
-.site-rgb-clock-period,.site-rgb-clock-label{
-  fill:#111!important;font:900 12px Arial,sans-serif!important;letter-spacing:.4px!important
+.site-rgb-clock-svg{display:block!important;width:100%!important;height:auto!important;max-height:none!important}
+.site-clock-glass-wave{animation:site-clock-glass-drift 14s ease-in-out infinite alternate;transform-origin:center}
+.site-clock-glass-wave-two{animation-duration:18s;animation-direction:alternate-reverse}
+.site-rgb-days text{fill:#f3f7fa!important;font:800 10px Arial,sans-serif!important;opacity:.88!important;letter-spacing:.5px!important}
+.site-rgb-days text.is-today{fill:#ff9a16!important;filter:drop-shadow(0 0 3px rgba(255,154,22,.4))!important;font-weight:900!important}
+.site-rgb-clock-period{fill:#f5fbff!important;font:900 12px Arial,sans-serif!important;letter-spacing:.4px!important}
+.site-rgb-clock-seconds{fill:#ff9a16!important;font:900 10px Arial,sans-serif!important;letter-spacing:.5px!important}
+.site-rgb-clock-date{fill:#ff9a16!important;font:900 13px Arial,sans-serif!important;letter-spacing:1.5px!important}
+@keyframes site-clock-glass-drift{
+  from{transform:translateX(-12px);opacity:.045}
+  to{transform:translateX(24px);opacity:.13}
 }
-.site-rgb-clock-seconds{fill:#111!important;font:900 10px Arial,sans-serif!important;letter-spacing:.5px!important}
-.site-rgb-clock-date{fill:#111!important;font:900 13px Arial,sans-serif!important;letter-spacing:1.5px!important}
 @media(max-width:600px){
  .site-rgb-clock{
   width:clamp(188px,52vw,300px)!important;max-width:calc(100% - 116px)!important;
@@ -3660,6 +3665,7 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  .site-rgb-clock-screen{border-radius:5px!important}
  .site-rgb-clock-date{font-size:12px!important}
 }
+@media(prefers-reduced-motion:reduce){.site-clock-glass-wave{animation:none!important}}
 
 </style></head>
 <body>
@@ -3848,7 +3854,7 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=compact-monochrome-clock-12h-1").then(() => {
+ import("././app.js?v=dark-glass-clock-12h-2").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
