@@ -1243,6 +1243,12 @@ function startVisitorCounterAfterAuth(){
 }
 function validImage(u){return /^https:\/\//i.test(u) || (/^(?:\.\/|products\/)[\w./-]+\.(?:png|jpe?g|webp|gif)$/i.test(u) && !u.includes(".."));}
 function productImages(p){return (Array.isArray(p.imageUrls)?p.imageUrls:(p.imageUrl?[p.imageUrl]:[])).filter(validImage);}
+function optimizedImageUrl(url,width=800){
+ if(!url||!/^https:\/\/res\.cloudinary\.com\//i.test(url))return url;
+ const marker="/image/upload/";
+ if(!url.includes(marker)||/\/image\/upload\/(?:[^/]*,)*(?:f_auto|q_auto|w_\d+)/.test(url))return url;
+ return url.replace(marker,marker+`f_auto,q_auto,w_${Math.max(160,Math.min(1600,Number(width)||800))},c_limit/`);
+}
 function showAdmin(on){$("catalog").classList.toggle("hidden",on);$("admin").classList.toggle("hidden",!on);$("adminBtn").textContent=on?"عرض الكتالوج":"دخول الإدارة";if(on)loadAdminStats();}function waLink(p){const amount=isOfferProduct(p)?p.offerPrice:p.price;const priceText=isOfferProduct(p)?("السعر بعد الخصم "+amount+" جنيه بدل "+p.price+" جنيه"):("السعر "+(amount||"")+" جنيه");const orderNote=productAvailability(p)==="made-to-order"?" - المنتج بيتنفذ حسب الطلب":"";return "https://wa.me/201116026022?text="+encodeURIComponent("السلام عليكم، عايز أطلب "+p.name+" - الكود "+(p.sku||"")+" - "+priceText+orderNote);}
 
 function render(){
@@ -1269,7 +1275,7 @@ const cats=[...new Set(["هدايا مخصصة","شبكة وخطوبة","أدو�
    const isNew=products.indexOf(p)>=0 && products.indexOf(p)<5;
    return `<article class="card">
      <button class="card-photo" data-open="${safe(p.id)}" aria-label="عرض تفاصيل ${safe(p.name)}">
-       ${cover?`<img src="${safe(cover)}" alt="${safe(p.name)}" loading="lazy">`:`<span class="photo-placeholder" aria-hidden="true">▧</span>`}
+       ${cover?`<img src="${safe(optimizedImageUrl(cover,520))}" alt="${safe(p.name)}" loading="lazy" decoding="async">`:`<span class="photo-placeholder" aria-hidden="true">▧</span>`}
        ${isNew?`<span class="new-product-badge" aria-label="منتج جديد" style="position:absolute;top:9px;left:12px;right:auto;z-index:50;display:block;width:108px;height:74px;opacity:1;visibility:visible;pointer-events:none;filter:drop-shadow(0 5px 8px rgba(0,10,32,.48))">
  <span aria-hidden="true" style="position:absolute;top:0;left:0;display:block;width:108px;height:14px;background:linear-gradient(90deg,#071b36 0%,#4d9acb 15%,#d8f5ff 45%,#4d9acb 82%,#071b36 100%);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)"></span>
  <span aria-hidden="true" style="position:absolute;top:8px;left:11px;display:flex;align-items:center;justify-content:center;width:86px;height:59px;background:linear-gradient(145deg,#174d7c 0%,#0a2e56 48%,#04172f 100%);border:1px solid #70d4ff;border-top:0;border-radius:0 0 21px 21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -8px 14px rgba(0,0,0,.24)">
@@ -1418,7 +1424,7 @@ function updateImagePreview(){
 
   $("imagePreviews").innerHTML=urls.map((u,i)=>`
     <div style="display:inline-flex;flex-direction:column;align-items:center;gap:5px;margin:5px">
-      <img src="${safe(u)}" alt="معاينة صورة المنتج" style="width:90px;height:90px;object-fit:cover;border-radius:8px">
+      <img src="${safe(optimizedImageUrl(u,180))}" alt="معاينة صورة المنتج" loading="lazy" decoding="async" style="width:90px;height:90px;object-fit:cover;border-radius:8px">
       <button type="button" data-remove-image="${i}" style="background:#dc3545;color:white;border:0;border-radius:6px;padding:5px 12px;cursor:pointer">حذف الصورة</button>
     </div>
   `).join("");
@@ -1567,7 +1573,7 @@ function renderDetails(){
   <div class="product-page-layout">
    <div class="product-page-gallery">
     <div class="product-page-main-image ${imageChangeDirection>0?"slide-from-right":"slide-from-left"}">
-     ${current?`<img src="${safe(current)}" alt="${safe(p.name)}">`:`<span class="product-page-placeholder" aria-hidden="true">▧</span>`}
+     ${current?`<img src="${safe(optimizedImageUrl(current,1400))}" alt="${safe(p.name)}" decoding="async">`:`<span class="product-page-placeholder" aria-hidden="true">▧</span>`}
      ${imgs.length>1?`<button class="gallery-arrow prev" id="productGalleryPrev" aria-label="الصورة السابقة">‹</button><button class="gallery-arrow next" id="productGalleryNext" aria-label="الصورة التالية">›</button>`:""}
      ${imgs.length?`<span class="product-page-image-position">${activeImageIndex+1} / ${imgs.length}</span>`:""}
     </div>
