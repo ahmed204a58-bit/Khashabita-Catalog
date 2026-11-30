@@ -1361,7 +1361,7 @@ function startListener(){
 startListener();
 $("adminBtn").onclick=async()=>{if(isAdmin()){showAdmin($("catalog").classList.contains("hidden"));return;}try{const result=await signInWithPopup(auth,provider);if(result.user.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){await signOut(auth);alert("هذا الحساب غير مصرح له بإدارة الكتالوج.");}}catch(e){alert("تعذر تسجيل الدخول باستخدام Google: "+e.message);}};
 $("logout").onclick=()=>signOut(auth);
-$("search").oninput=render;$("categoryFilter").onchange=render;$("availabilityFilter").onchange=render;
+let searchRenderTimer; $("search").oninput=()=>{window.clearTimeout(searchRenderTimer);searchRenderTimer=window.setTimeout(render,140);};$("categoryFilter").onchange=render;$("availabilityFilter").onchange=render;
 $("homeButton")?.addEventListener("click",()=>{
  $("categoryFilter").value="";
  $("availabilityFilter").value="";
@@ -1577,7 +1577,7 @@ function renderDetails(){
      ${imgs.length>1?`<button class="gallery-arrow prev" id="productGalleryPrev" aria-label="الصورة السابقة">‹</button><button class="gallery-arrow next" id="productGalleryNext" aria-label="الصورة التالية">›</button>`:""}
      ${imgs.length?`<span class="product-page-image-position">${activeImageIndex+1} / ${imgs.length}</span>`:""}
     </div>
-    ${imgs.length>1?`<div class="product-page-thumbs">${imgs.map((u,i)=>`<button type="button" class="${i===activeImageIndex?"selected":""}" data-image-index="${i}" aria-label="عرض الصورة ${i+1}"><img src="${safe(u)}" alt=""></button>`).join("")}</div>`:""}
+    ${imgs.length>1?`<div class="product-page-thumbs">${imgs.map((u,i)=>`<button type="button" class="${i===activeImageIndex?"selected":""}" data-image-index="${i}" aria-label="عرض الصورة ${i+1}"><img src="${safe(optimizedImageUrl(u,180))}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`:""}
    </div>
    <article class="product-page-info">
     <span class="product-category">${safe(p.category||"منتج خشبي")}</span>
