@@ -884,30 +884,17 @@ function buildSeasonSocialScene(seasonKey) {
 let siteRgbClockTimer = null;
 function renderSiteRgbClock() {
   const target = document.getElementById("siteRgbClockScreen");
-  if (!target || target.dataset.ready === "true") return;
-  const xs = [4, 41, 94, 131, 184, 221];
-  const digits = xs.map((x,i)=>buildSevenSegmentDigitMarkup(i,x,4)).join("");
+  if (!target) return;
   target.innerHTML = `
-    <svg class="site-rgb-clock-svg" viewBox="0 0 300 66" role="img" aria-label="ساعة رقمية بنظام 12 ساعة">
-      <g fill="#101820" stroke="#101820" stroke-linejoin="round">${digits}</g>
-      <g fill="#101820">
-        <circle cx="86" cy="23" r="2.2"/><circle cx="86" cy="43" r="2.2"/>
-        <circle cx="176" cy="23" r="2.2"/><circle cx="176" cy="43" r="2.2"/>
-      </g>
-      <text id="siteRgbClockPeriod" x="270" y="38" text-anchor="middle" class="site-rgb-clock-period">AM</text>
-    </svg>`;
-  target.dataset.ready = "true";
+    <span id="siteRgbClockDigits" class="site-rgb-clock-digits">--:--:--</span>
+    <span id="siteRgbClockPeriod" class="site-rgb-clock-period">AM</span>`;
 }
 function updateNewYearClock() {
-  const target = document.getElementById("siteRgbClockScreen");
-  if (!target) return;
-
-  // Rebuild the SVG if another render removed its digit elements.
-  if (!target.querySelector('[data-clock-digit="0"]')) {
-    target.dataset.ready = "false";
+  const digits = document.getElementById("siteRgbClockDigits");
+  const period = document.getElementById("siteRgbClockPeriod");
+  if (!digits || !period) {
     renderSiteRgbClock();
   }
-
   const now = new Date();
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Africa/Cairo",
@@ -915,35 +902,18 @@ function updateNewYearClock() {
     hourCycle: "h12"
   }).formatToParts(now);
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  const digits = [
-    ...String((Number(values.hour) % 12) || 12).padStart(2, "0"),
-    ...(values.minute || "00"),
-    ...(values.second || "00")
-  ];
-  const active = {
-    "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg", "4":"bcfg",
-    "5":"acdfg", "6":"acdefg", "7":"abc", "8":"abcdefg", "9":"abcdfg"
-  };
-
-  digits.forEach((digit, index) => {
-    const paths = target.querySelectorAll('[data-clock-digit="' + index + '"]');
-    paths.forEach(path => {
-      const on = active[digit].includes(path.dataset.clockSegment);
-      path.style.opacity = on ? "1" : ".10";
-      path.style.fill = on ? "#101820" : "#aebbc2";
-    });
-  });
-
-  const period = target.querySelector("#siteRgbClockPeriod");
-  if (period) period.textContent = (values.dayPeriod || "AM").toUpperCase();
-  target.setAttribute("aria-label",
-    "الساعة " + values.hour + ":" + values.minute + ":" + values.second + " " + (values.dayPeriod || "AM"));
+  const hh = String((Number(values.hour) % 12) || 12).padStart(2, "0");
+  const mm = values.minute || "00";
+  const ss = values.second || "00";
+  const digitNode = document.getElementById("siteRgbClockDigits");
+  const periodNode = document.getElementById("siteRgbClockPeriod");
+  if (digitNode) digitNode.textContent = `${hh}:${mm}:${ss}`;
+  if (periodNode) periodNode.textContent = (values.dayPeriod || "AM").toUpperCase();
 }
 function startNewYearClock() {
   if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
   renderSiteRgbClock();
   updateNewYearClock();
-
   if (!siteRgbClockVisibilityBound) {
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
@@ -951,15 +921,12 @@ function startNewYearClock() {
         siteRgbClockTimer = null;
       } else {
         updateNewYearClock();
-        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
+        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 250);
       }
     });
     siteRgbClockVisibilityBound = true;
   }
-
-  if (!document.hidden) {
-    siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
-  }
+  if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 250);
 }
 function renderSeasonDecorations(seasonKey) {
   const bannerLayer = $("seasonBannerDecor");
