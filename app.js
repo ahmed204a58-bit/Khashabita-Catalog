@@ -931,8 +931,12 @@ function updateNewYearClock() {
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
   const hour12 = String((Number(values.hour) % 12) || 12).padStart(2, "0");
-  const text = clock.querySelector("#siteRgbClockText");
-  if (text) text.textContent = `${hour12}:${values.minute || "00"}:${values.second || "00"} ${(values.dayPeriod || "AM").toUpperCase()}`;
+  const main = clock.querySelector(".clock-time-main");
+  const seconds = clock.querySelector(".clock-time-seconds");
+  const period = clock.querySelector(".clock-time-period");
+  if (main) main.textContent = `${hour12}:${values.minute || "00"}`;
+  if (seconds) seconds.textContent = `:${values.second || "00"}`;
+  if (period) period.textContent = ` ${(values.dayPeriod || "AM").toUpperCase()}`;
 }
 function startNewYearClock() {
   if (siteRgbClockTimer) {
