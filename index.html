@@ -4277,6 +4277,23 @@ html[data-theme="dark"] .social-links>.theme-toggle{
  .site-rgb-clock-text{font-size:13px!important;letter-spacing:0!important}
 }
 
+
+/* Final visible compact digital clock: clear elegant digits and live seconds */
+.social-strip>.site-rgb-clock{display:flex!important;visibility:visible!important;opacity:1!important;flex:0 1 120px!important;width:120px!important;min-width:95px!important;max-width:120px!important}
+.social-strip .site-rgb-clock-screen{display:flex!important;visibility:visible!important;opacity:1!important;min-height:0!important;width:100%!important;background:transparent!important;border:0!important;overflow:visible!important}
+.social-strip .site-rgb-clock-svg{display:none!important}
+#siteRgbClockText{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#071b32!important;font-family:"Segoe UI",Roboto,Arial,sans-serif!important;
+ font-size:clamp(17px,1.8vw,22px)!important;font-weight:900!important;
+ letter-spacing:1.1px!important;line-height:1!important;white-space:nowrap!important;
+ font-variant-numeric:tabular-nums!important;text-align:center!important;
+}
+@media(max-width:600px){
+ .social-strip>.site-rgb-clock{flex:0 1 88px!important;width:88px!important;min-width:78px!important;max-width:88px!important}
+ #siteRgbClockText{font-size:14px!important;letter-spacing:.2px!important}
+}
+
 </style>
 </head>
 <body>
