@@ -1232,7 +1232,7 @@ const cats=[...new Set(["هدايا مخصصة","شبكة وخطوبة","أدو�
 
  const displayNote=$("productDisplayNote");
  if(displayNote){
-   if(isHomeView) displayNote.textContent=`أحدث ${visible.length} من ${products.length} منتجًا • تصفّح الأقسام لباقي المنتجات`;
+   if(isHomeView) displayNote.textContent=`أحدث ${visible.length} منتج من اجمالي ${products.length} منتجًا • تصفّح الأقسام لباقي المنتجات`;
    else if($("categoryFilter").value) displayNote.textContent=`يعرض قسم «${$("categoryFilter").value}» عدد ${visible.length} منتجًا.`;
    else if(selectedAvailability) displayNote.textContent=`المنتجات المصنفة «${availabilityLabel({availabilityStatus:selectedAvailability})}»: ${visible.length}.`;
    else displayNote.textContent=`نتائج البحث: ${visible.length} منتجًا.`;
