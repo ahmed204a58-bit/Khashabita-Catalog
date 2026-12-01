@@ -882,6 +882,7 @@ function buildSeasonSocialScene(seasonKey) {
 }
 
 let siteRgbClockTimer = null;
+let siteRgbClockVisibilityBound = false;
 function renderSiteRgbClock() {
   const target = document.getElementById("siteRgbClockScreen");
   if (!target) return;
