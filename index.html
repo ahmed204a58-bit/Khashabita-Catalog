@@ -4584,7 +4584,7 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 }
 
 
-/* Truly transparent square glass category buttons */
+/* Remove the large outer category tile; keep only the small glass emoji square */
 #categoryTiles .cat,
 #categoryTiles .cat.cat-gifts,#categoryTiles .cat.cat-awards,
 #categoryTiles .cat.cat-toys,#categoryTiles .cat.cat-ramadan,
@@ -4592,24 +4592,18 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 #categoryTiles .cat.cat-cars,#categoryTiles .cat.cat-engagement,
 #categoryTiles .cat.cat-office,#categoryTiles .cat.cat-antiques,
 #categoryTiles .cat.cat-education,#categoryTiles .cat.cat-misc{
- background:rgba(255,255,255,.10)!important;
+ background:transparent!important;
+ border:0!important;border-bottom:0!important;border-radius:0!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ min-height:76px!important;height:76px!important;padding:2px!important;gap:5px!important;
  color:#17324b!important;
- border:1px solid rgba(255,255,255,.88)!important;
- border-bottom:1px solid rgba(255,255,255,.88)!important;
- border-radius:13px!important;
- box-shadow:0 5px 16px rgba(40,65,85,.10),inset 0 1px 0 rgba(255,255,255,.72)!important;
- backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
 }
-#categoryTiles .cat::before{
- inset:3px!important;border:1px solid rgba(255,255,255,.42)!important;
- border-radius:10px!important;background:transparent!important;
-}
-#categoryTiles .cat::after{display:none!important}
+#categoryTiles .cat::before,#categoryTiles .cat::after{display:none!important;content:none!important}
 #categoryTiles .cat-icon,#categoryTiles .cat>span:not(.cat-icon){
  width:52px!important;height:52px!important;min-height:52px!important;
  display:grid!important;place-items:center!important;border-radius:12px!important;
- background:rgba(255,255,255,.12)!important;
- border:1px solid rgba(255,255,255,.9)!important;
+ background:rgba(255,255,255,.10)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
  box-shadow:0 3px 12px rgba(40,65,85,.08),inset 0 1px 0 rgba(255,255,255,.75)!important;
  backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
@@ -4621,14 +4615,15 @@ html[data-theme="dark"] .social-links>.theme-toggle{
  font-weight:800!important
 }
 #categoryTiles .cat.active{
- outline:2px solid rgba(255,255,255,.95)!important;outline-offset:2px!important;
- box-shadow:0 6px 18px rgba(40,65,85,.15),inset 0 1px 0 #fff!important;
+ outline:none!important;transform:translateY(-2px)!important;
+ box-shadow:none!important;
 }
 @media(max-width:520px){
  #categoryTiles .cat-icon,#categoryTiles .cat>span:not(.cat-icon){
   width:48px!important;height:48px!important;min-height:48px!important;font-size:29px!important;border-radius:11px!important
  }
- #categoryTiles .cat{height:88px!important;min-height:88px!important}
+ #categoryTiles .cat{height:74px!important;min-height:74px!important}
+ #categoryTiles{row-gap:10px!important}
 }
 
 </style>
