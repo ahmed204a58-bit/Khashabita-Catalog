@@ -923,30 +923,20 @@ function renderSiteRgbClock() {
   target.dataset.ready = "true";
 }
 function updateNewYearClock() {
-  const clock = document.getElementById("siteRgbClock");
-  if (!clock) return;
+  const clockText = document.getElementById("siteRgbClockText");
+  if (!clockText) return;
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit",
+    timeZone: "Africa/Cairo",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
     hourCycle: "h12"
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  const hour12 = String((Number(values.hour) % 12) || 12).padStart(2, "0");
-  const main = clock.querySelector(".clock-time-main");
-  const seconds = clock.querySelector(".clock-time-seconds");
-  const period = clock.querySelector(".clock-time-period");
-  if (main) main.textContent = `${hour12}:${values.minute || "00"}`;
-  if (seconds) seconds.textContent = `:${values.second || "00"}`;
-  if (period) period.textContent = ` ${(values.dayPeriod || "AM").toUpperCase()}`;
+  const hour = String((Number(values.hour) % 12) || 12).padStart(2, "0");
+  clockText.textContent = `${hour}:${values.minute || "00"}:${values.second || "00"}`;
 }
 function startNewYearClock() {
-  if (siteRgbClockTimer) {
-    clearInterval(siteRgbClockTimer);
-    siteRgbClockTimer = null;
-  }
-  // الساعة النصية البسيطة لا تحتاج إلى إعادة بناء SVG؛ حدّث الأرقام فقط.
+  if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
   updateNewYearClock();
-
-  // شغّل تحديث الساعة فقط أثناء ظهور الصفحة للمستخدم.
   if (!siteRgbClockVisibilityBound) {
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
@@ -961,7 +951,6 @@ function startNewYearClock() {
   }
   if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
 }
-
 function renderSeasonDecorations(seasonKey) {
   const bannerLayer = $("seasonBannerDecor");
   const fallingLayer = $("seasonFallEffects");
