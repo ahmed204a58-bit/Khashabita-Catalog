@@ -4195,6 +4195,64 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 
 
 
+
+/* Compact single-row social strip with a clean black digital clock */
+.social-strip{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:center!important;gap:clamp(4px,1vw,10px)!important;
+ min-height:0!important;height:auto!important;padding:9px 8px!important;
+ overflow:visible!important;position:relative!important;
+}
+.social-strip>.site-rgb-clock{
+ display:flex!important;position:relative!important;inset:auto!important;
+ left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ transform:none!important;flex:0 1 142px!important;width:142px!important;
+ max-width:142px!important;min-width:78px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;isolation:auto!important;z-index:4!important;
+}
+.social-strip>.site-rgb-clock::before{display:none!important;content:none!important}
+.social-strip .site-rgb-clock-screen{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:0!important;height:auto!important;padding:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;
+}
+.social-strip .site-rgb-clock-svg{display:none!important}
+.site-rgb-clock-text{
+ display:block!important;color:#071b32!important;font:900 clamp(14px,1.6vw,20px)/1 Arial,sans-serif!important;
+ letter-spacing:1px!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;
+ text-shadow:0 1px 0 #fff!important;
+}
+.social-strip>a{
+ flex:0 0 36px!important;width:36px!important;height:36px!important;
+ min-width:36px!important;margin:0!important;border-radius:11px!important;
+}
+.social-strip> #themeToggle{
+ flex:0 0 36px!important;width:36px!important;height:36px!important;
+ min-width:36px!important;margin:0!important;padding:0!important;
+}
+.social-strip>.visitor-counter{
+ flex:0 1 auto!important;min-width:0!important;min-height:36px!important;
+ padding:4px 8px!important;gap:5px!important;border-radius:20px!important;
+ white-space:nowrap!important;
+}
+.social-strip .visitor-counter .visitor-icon svg{width:21px;height:21px;stroke:#0879dc;fill:#dff3ff}
+.social-strip .visitor-counter .visitor-label{font-size:10px!important}
+.social-strip .visitor-counter strong{font-size:14px!important}
+@media(max-width:600px){
+ .social-strip{gap:4px!important;padding:8px 5px!important}
+ .social-strip>.site-rgb-clock{flex-basis:86px!important;width:86px!important;min-width:68px!important}
+ .site-rgb-clock-text{font-size:13px!important;letter-spacing:.2px!important}
+ .social-strip>a{flex-basis:30px!important;width:30px!important;height:30px!important;min-width:30px!important;border-radius:9px!important}
+ .social-strip>a svg{width:18px!important;height:18px!important}
+ .social-strip>#themeToggle{flex-basis:30px!important;width:30px!important;height:30px!important;min-width:30px!important}
+ .social-strip>.visitor-counter{padding:3px 5px!important;gap:3px!important;min-height:30px!important}
+ .social-strip .visitor-counter .visitor-label{font-size:8px!important}
+ .social-strip .visitor-counter strong{font-size:12px!important}
+ .social-strip .visitor-counter .visitor-icon svg{width:17px;height:17px}
+}
+
 </style>
 </head>
 <body>
@@ -4208,7 +4266,7 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 <div id="seasonSocialScene" class="season-social-scene hidden" aria-hidden="true"></div>
 <section id="siteRgbClock" class="site-rgb-clock" aria-label="ساعة خشابيتا الرقمية">
   <div id="siteRgbClockScreen" class="site-rgb-clock-screen" role="timer" aria-live="off">
-    <span class="site-rgb-clock-fallback">K H S</span>
+    <span id="siteRgbClockText" class="site-rgb-clock-text">--:--:--</span>
   </div>
 </section>
 <a href="https://www.facebook.com/share/1DUHTuDPca/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
@@ -4377,7 +4435,7 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 
 </main><section id="productPage" class="product-page hidden" aria-label="صفحة تفاصيل المنتج">
  <div class="product-page-toolbar">
-  <button type="button" id="productBack" class="product-page-back">→ الرجوع للكتالوج</button>
+  <button type="button" id="productBack" class="product-page-back">⌂ الصفحة الرئيسية</button>
   <div class="product-page-breadcrumb"><span>الرئيسية</span><span> / </span><strong id="productBreadcrumbName">تفاصيل المنتج</strong></div>
  </div>
  <div id="productPageContent"></div>
