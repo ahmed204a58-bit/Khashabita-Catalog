@@ -939,7 +939,7 @@ function startNewYearClock() {
     clearInterval(siteRgbClockTimer);
     siteRgbClockTimer = null;
   }
-  renderSiteRgbClock();
+  // الساعة النصية البسيطة لا تحتاج إلى إعادة بناء SVG؛ حدّث الأرقام فقط.
   updateNewYearClock();
 
   // شغّل تحديث الساعة فقط أثناء ظهور الصفحة للمستخدم.
