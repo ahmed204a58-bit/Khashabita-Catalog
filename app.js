@@ -1258,9 +1258,9 @@ const cats=[...new Set(["هدايا مخصصة","شبكة وخطوبة","أدو�
  const term=$("search").value.trim().toLowerCase();
  const selectedAvailability=$("availabilityFilter")?.value||"";
  const filtered=products.filter(p=>(!$("categoryFilter").value||p.category===$("categoryFilter").value)&&(!selectedAvailability||productAvailability(p)===selectedAvailability)&&(!term||[p.name,p.sku,p.category,p.description].join(" ").toLowerCase().includes(term)));
- // الصفحة الرئيسية تعرض أحدث 30 منتجًا فقط؛ الأقسام والبحث يعرضان كل النتائج المطابقة.
+ // الصفحة الرئيسية تعرض أحدث 20 منتجًا فقط؛ الأقسام والبحث يعرضان كل النتائج المطابقة.
  const isHomeView=!$("categoryFilter").value&&!term&&!selectedAvailability;
- const visible=isHomeView?filtered.slice(0,30):filtered;
+ const visible=isHomeView?filtered.slice(0,20):filtered;
  // products مرتبة حسب createdAt تنازليًا؛ الشارة تخص أحدث خمسة في الكتالوج كله، لا نتائج الفلتر فقط.
 
  const displayNote=$("productDisplayNote");
