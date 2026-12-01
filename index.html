@@ -3669,6 +3669,21 @@ html[data-season="new-year"] .season-centerpiece-new-year{pointer-events:none}
 
 
 
+/* Desktop + mobile clock visibility and stable social-strip space */
+.social-strip{min-height:230px!important;padding-bottom:112px!important}
+.site-rgb-clock{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;left:50%!important;right:auto!important;
+ top:auto!important;bottom:15px!important;transform:translateX(-50%)!important;
+ width:clamp(220px,34vw,360px)!important;max-width:calc(100% - 150px)!important;
+ z-index:8!important;
+}
+@media(max-width:600px){
+ .social-strip{min-height:218px!important;padding-bottom:104px!important}
+ .site-rgb-clock{width:clamp(165px,43vw,230px)!important;max-width:calc(100% - 136px)!important;bottom:13px!important}
+}
+
+
 /* Permanent clock: smaller footprint, always centered above the social links and between seasonal characters. */
 .site-rgb-clock{
  position:absolute!important;
@@ -4207,7 +4222,7 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 </a>
 <button type="button" id="themeToggle" class="theme-toggle" aria-label="التبديل إلى الوضع الداكن" aria-pressed="false" title="تغيير مظهر الموقع">☾</button>
 <div class="visitor-counter" role="status" aria-live="polite" title="إجمالي زيارات الموقع منذ تشغيل العداد">
-  <span class="visitor-icon" aria-hidden="true">👁</span>
+  <span class="visitor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
   <span class="visitor-label">زيارات الموقع</span>
   <strong id="visitorCount">...</strong>
 </div>
