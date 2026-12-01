@@ -905,9 +905,10 @@ function updateNewYearClock() {
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
   const hh = String((Number(values.hour) % 12) || 12).padStart(2, "0");
   const mm = values.minute || "00";
+  const ss = values.second || "00";
   const digitNode = document.getElementById("siteRgbClockDigits");
   const periodNode = document.getElementById("siteRgbClockPeriod");
-  if (digitNode) digitNode.textContent = `${hh}:${mm}`;
+  if (digitNode) digitNode.textContent = `${hh}:${mm}:${ss}`;
   if (periodNode) periodNode.textContent = (values.dayPeriod || "AM").toUpperCase();
 }
 function startNewYearClock() {
@@ -921,12 +922,12 @@ function startNewYearClock() {
         siteRgbClockTimer = null;
       } else {
         updateNewYearClock();
-        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 60000);
+        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
       }
     });
     siteRgbClockVisibilityBound = true;
   }
-  if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 250);
+  if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
 }
 function renderSeasonDecorations(seasonKey) {
   const bannerLayer = $("seasonBannerDecor");
