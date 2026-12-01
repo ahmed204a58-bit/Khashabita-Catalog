@@ -449,13 +449,13 @@ function buildRamadanCenterSceneSVG() {
 
 function buildSevenSegmentDigitMarkup(index, x, y) {
   const segments = {
-    a: `M${x+5} ${y}h22l-4 5H${x+9}Z`,
-    b: `M${x+28} ${y+3}l4 4v16l-4 4-4-4V${y+11}Z`,
-    c: `M${x+28} ${y+27}l4 4v15l-4 5-4-5V${y+35}Z`,
-    d: `M${x+5} ${y+49}h22l-4 5H${x+9}Z`,
-    e: `M${x+1} ${y+27}l4 4v15l-4 5-4-5V${y+35}Z`,
-    f: `M${x+1} ${y+3}l4 4v16l-4 4-4-4V${y+11}Z`,
-    g: `M${x+5} ${y+24}h22l-4 5H${x+9}Z`
+    a: `M${x+7} ${y+1}h18l-3 3H${x+10}Z`,
+    b: `M${x+27} ${y+4}l3 3v15l-3 3-3-3V${y+11}Z`,
+    c: `M${x+27} ${y+29}l3 3v13l-3 3-3-3V${y+35}Z`,
+    d: `M${x+7} ${y+50}h18l-3 3H${x+10}Z`,
+    e: `M${x+2} ${y+29}l3 3v13l-3 3-3-3V${y+35}Z`,
+    f: `M${x+2} ${y+4}l3 3v15l-3 3-3-3V${y+11}Z`,
+    g: `M${x+7} ${y+25}h18l-3 3H${x+10}Z`
   };
   return `<g data-clock-digit-group="${index}">${Object.entries(segments).map(([name,path]) =>
     `<path data-clock-digit="${index}" data-clock-segment="${name}" d="${path}" opacity=".12"/>`
