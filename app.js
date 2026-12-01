@@ -1573,7 +1573,7 @@ function renderDetails(){
   <div class="product-page-layout">
    <div class="product-page-gallery">
     <div class="product-page-main-image ${imageChangeDirection>0?"slide-from-right":"slide-from-left"}">
-     ${current?`<img src="${safe(optimizedImageUrl(current,1400))}" alt="${safe(p.name)}" decoding="async">`:`<span class="product-page-placeholder" aria-hidden="true">▧</span>`}
+     ${current?`<img src="${safe(current)}" alt="${safe(p.name)}" decoding="async">`:`<span class="product-page-placeholder" aria-hidden="true">▧</span>`}
      ${imgs.length>1?`<button class="gallery-arrow prev" id="productGalleryPrev" aria-label="الصورة السابقة">‹</button><button class="gallery-arrow next" id="productGalleryNext" aria-label="الصورة التالية">›</button>`:""}
      ${imgs.length?`<span class="product-page-image-position">${activeImageIndex+1} / ${imgs.length}</span>`:""}
     </div>
