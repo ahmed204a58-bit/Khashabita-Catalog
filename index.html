@@ -4253,6 +4253,30 @@ html[data-theme="dark"] .social-links>.theme-toggle{
  .social-strip .visitor-counter .visitor-icon svg{width:17px;height:17px}
 }
 
+
+/* Elegant typography for the compact digital clock */
+.site-rgb-clock-text{
+ display:inline-flex!important;align-items:baseline!important;justify-content:center!important;
+ gap:0!important;color:#071b32!important;
+ font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif!important;
+ font-size:clamp(15px,1.7vw,21px)!important;font-weight:900!important;
+ line-height:1!important;letter-spacing:.35px!important;
+ font-variant-numeric:tabular-nums lining-nums!important;
+ white-space:nowrap!important;text-shadow:0 1px 0 #fff!important;
+}
+.site-rgb-clock-text .clock-time-main{letter-spacing:.7px!important}
+.site-rgb-clock-text .clock-time-seconds{
+ color:#0879dc!important;font-size:.72em!important;font-weight:900!important;
+ letter-spacing:0!important;margin-left:1px!important;
+}
+.site-rgb-clock-text .clock-time-period{
+ color:#52677f!important;font-size:.48em!important;font-weight:800!important;
+ margin-left:2px!important;letter-spacing:.1px!important;
+}
+@media(max-width:600px){
+ .site-rgb-clock-text{font-size:13px!important;letter-spacing:0!important}
+}
+
 </style>
 </head>
 <body>
@@ -4266,7 +4290,7 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 <div id="seasonSocialScene" class="season-social-scene hidden" aria-hidden="true"></div>
 <section id="siteRgbClock" class="site-rgb-clock" aria-label="ساعة خشابيتا الرقمية">
   <div id="siteRgbClockScreen" class="site-rgb-clock-screen" role="timer" aria-live="off">
-    <span id="siteRgbClockText" class="site-rgb-clock-text">--:--:--</span>
+    <span id="siteRgbClockText" class="site-rgb-clock-text"><span class="clock-time-main">--:--</span><span class="clock-time-seconds">:--</span><span class="clock-time-period"> AM</span></span>
   </div>
 </section>
 <a href="https://www.facebook.com/share/1DUHTuDPca/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
