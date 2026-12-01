@@ -885,57 +885,44 @@ let siteRgbClockTimer = null;
 function renderSiteRgbClock() {
   const target = document.getElementById("siteRgbClockScreen");
   if (!target || target.dataset.ready === "true") return;
-  const mainXs = [0, 39, 103, 142];
-  const mainDigits = mainXs.map((x, i) => buildSevenSegmentDigitMarkup(i, x, 0)).join("");
-  const secondsDigits = [0, 39].map((x, i) => buildSevenSegmentDigitMarkup(i + 4, x, 0)).join("");
-  const days = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
+  const xs = [8, 42, 88, 122, 168, 202];
+  const digits = xs.map((x,i)=>buildSevenSegmentDigitMarkup(i,x,4)).join("");
   target.innerHTML = `
-    <svg class="site-rgb-clock-svg" viewBox="0 0 520 170" role="img" aria-label="ساعة خشابيتا الرقمية بنظام 12 ساعة بتوقيت القاهرة">
-      <defs>
-        <linearGradient id="siteClockGlass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#124b5c"/><stop offset=".52" stop-color="#062b3b"/><stop offset="1" stop-color="#03141f"/>
-        </linearGradient>
-        <clipPath id="siteClockClip"><rect x="18" y="14" width="484" height="142" rx="13"/></clipPath>
-      </defs>
-      <rect x="12" y="8" width="496" height="154" rx="17" fill="#05090d" stroke="#101820" stroke-width="2"/>
-      <rect x="18" y="14" width="484" height="142" rx="13" fill="url(#siteClockGlass)" stroke="#31505a" stroke-width="1"/>
-      <g clip-path="url(#siteClockClip)">
-        <path class="site-clock-glass-wave" d="M-80 22 160 14 310 156 90 156Z" fill="#5ac3d5" opacity=".075"/>
-        <path class="site-clock-glass-wave site-clock-glass-wave-two" d="M340 12 520 12 680 156 510 156Z" fill="#9bdde8" opacity=".055"/>
-        <path d="M20 130 235 14h95L115 156H20Z" fill="#8de6ef" opacity=".035"/>
+    <svg class="site-rgb-clock-svg" viewBox="0 0 240 66" role="img" aria-label="ساعة رقمية">
+      <g fill="#101820" stroke="#101820" stroke-linejoin="round">
+        ${digits}
       </g>
-      <g class="site-rgb-days">
-        ${days.map((day,i)=>`<text data-clock-day="${day}" x="32" y="${34+i*18}" text-anchor="middle">${day}</text>`).join("")}
+      <g fill="#101820">
+        <circle cx="79" cy="23" r="2.4"/><circle cx="79" cy="43" r="2.4"/>
+        <circle cx="159" cy="23" r="2.4"/><circle cx="159" cy="43" r="2.4"/>
       </g>
-      <text id="siteRgbClockPeriod" x="70" y="52" text-anchor="middle" class="site-rgb-clock-period">AM</text>
-      <g transform="translate(88 29) scale(1.55)" fill="#f5fbff" stroke="#f5fbff" stroke-linejoin="round">
-        ${mainDigits}
-        <g fill="#f5fbff" stroke="none">
-          <circle cx="91" cy="17" r="2.8"/><circle cx="91" cy="43" r="2.8"/>
-        </g>
-      </g>
-      <g transform="translate(390 76) scale(.8)" fill="#ff9a16" stroke="#ff9a16" stroke-linejoin="round">
-        ${secondsDigits}
-      </g>
-      <text x="470" y="120" text-anchor="middle" class="site-rgb-clock-seconds">SEC</text>
-      <text id="siteRgbClockDate" x="260" y="145" text-anchor="middle" class="site-rgb-clock-date">29 NOV 2026</text>
     </svg>`;
   target.dataset.ready = "true";
 }
 function updateNewYearClock() {
-  const clockText = document.getElementById("siteRgbClockText");
-  if (!clockText) return;
+  const target = document.getElementById("siteRgbClockScreen");
+  if (!target) return;
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Cairo",
-    hour: "2-digit", minute: "2-digit", second: "2-digit",
-    hourCycle: "h12"
+    timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit",
+    second: "2-digit", hourCycle: "h23"
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  const hour = String((Number(values.hour) % 12) || 12).padStart(2, "0");
-  clockText.textContent = `${hour}:${values.minute || "00"}:${values.second || "00"}`;
+  const digits = `${values.hour || "00"}${values.minute || "00"}${values.second || "00"}`;
+  const active = {
+    "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg", "4":"bcfg",
+    "5":"acdfg", "6":"acdefg", "7":"abc", "8":"abcdefg", "9":"abcdfg"
+  };
+  [...digits].forEach((digit,index) => {
+    target.querySelectorAll(`[data-clock-digit="${index}"]`).forEach(path => {
+      const on = active[digit]?.includes(path.dataset.clockSegment);
+      path.style.opacity = on ? "1" : ".09";
+      path.style.fill = on ? "#101820" : "#8b9ba5";
+    });
+  });
 }
 function startNewYearClock() {
   if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
+  renderSiteRgbClock();
   updateNewYearClock();
   if (!siteRgbClockVisibilityBound) {
     document.addEventListener("visibilitychange", () => {
