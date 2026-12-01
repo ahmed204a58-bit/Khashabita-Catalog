@@ -923,39 +923,17 @@ function renderSiteRgbClock() {
   target.dataset.ready = "true";
 }
 function updateNewYearClock() {
-  const clock = document.getElementById("siteRgbClockScreen");
+  const clock = document.getElementById("siteRgbClock");
   if (!clock) return;
-  renderSiteRgbClock();
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit",
-    day: "2-digit", month: "short", year: "numeric", weekday: "short",
     hourCycle: "h12"
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
   const hour12 = String((Number(values.hour) % 12) || 12).padStart(2, "0");
-  const digits = hour12 + (values.minute || "00") + (values.second || "00");
-  const period = clock.querySelector("#siteRgbClockPeriod");
-  if (period) period.textContent = (values.dayPeriod || "AM").toUpperCase();
-  const lit = {
-    "0":"abcdef", "1":"bc", "2":"abged", "3":"abgcd", "4":"fgbc",
-    "5":"afgcd", "6":"afgecd", "7":"abc", "8":"abcdefg", "9":"abfgcd"
-  };
-  for (let i = 0; i < 6; i++) {
-    const group = clock.querySelector(`[data-clock-digit-group="${i}"]`);
-    if (!group) continue;
-    const active = lit[digits[i]] || "";
-    group.querySelectorAll("[data-clock-segment]").forEach(segment => {
-      segment.setAttribute("opacity", active.includes(segment.dataset.clockSegment) ? "1" : ".08");
-    });
-  }
-  const weekday = (values.weekday || "").toUpperCase();
-  clock.querySelectorAll("[data-clock-day]").forEach(day => {
-    day.classList.toggle("is-today", day.dataset.clockDay === weekday);
-  });
-  const date = clock.querySelector("#siteRgbClockDate");
-  if (date) date.textContent = `${values.day} ${(values.month || "").toUpperCase()} ${values.year}`;
+  const text = clock.querySelector("#siteRgbClockText");
+  if (text) text.textContent = `${hour12}:${values.minute || "00"}:${values.second || "00"} ${(values.dayPeriod || "AM").toUpperCase()}`;
 }
-let siteRgbClockVisibilityBound = false;
 function startNewYearClock() {
   if (siteRgbClockTimer) {
     clearInterval(siteRgbClockTimer);
@@ -1647,7 +1625,13 @@ function changeImage(delta){
  activeImageIndex=(activeImageIndex+delta+count)%count;
  renderDetails();
 }
-$("productBack").addEventListener("click",closeDetails);
+$("productBack").addEventListener("click",()=>{
+ $("categoryFilter").value="";
+ $("search").value="";
+ $("availabilityFilter").value="";
+ render();
+ showCatalogPage();
+});
 function handleProductOpen(e){
  const button=e.target.closest("[data-open]");
  if(button)openDetails(button.dataset.open);
