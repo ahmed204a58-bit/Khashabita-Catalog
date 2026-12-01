@@ -901,30 +901,49 @@ function renderSiteRgbClock() {
 function updateNewYearClock() {
   const target = document.getElementById("siteRgbClockScreen");
   if (!target) return;
+
+  // Rebuild the SVG if another render removed its digit elements.
+  if (!target.querySelector('[data-clock-digit="0"]')) {
+    target.dataset.ready = "false";
+    renderSiteRgbClock();
+  }
+
+  const now = new Date();
   const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit",
-    second: "2-digit", hourCycle: "h12"
-  }).formatToParts(new Date());
+    timeZone: "Africa/Cairo",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hourCycle: "h12"
+  }).formatToParts(now);
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  const digits = `${String((Number(values.hour)%12)||12).padStart(2,"0")}${values.minute||"00"}${values.second||"00"}`;
+  const digits = [
+    ...String((Number(values.hour) % 12) || 12).padStart(2, "0"),
+    ...(values.minute || "00"),
+    ...(values.second || "00")
+  ];
   const active = {
     "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg", "4":"bcfg",
     "5":"acdfg", "6":"acdefg", "7":"abc", "8":"abcdefg", "9":"abcdfg"
   };
-  [...digits].forEach((digit,index) => {
-    target.querySelectorAll(`[data-clock-digit="${index}"]`).forEach(path => {
-      const on = active[digit]?.includes(path.dataset.clockSegment);
+
+  digits.forEach((digit, index) => {
+    const paths = target.querySelectorAll('[data-clock-digit="' + index + '"]');
+    paths.forEach(path => {
+      const on = active[digit].includes(path.dataset.clockSegment);
       path.style.opacity = on ? "1" : ".10";
       path.style.fill = on ? "#101820" : "#aebbc2";
     });
   });
+
   const period = target.querySelector("#siteRgbClockPeriod");
   if (period) period.textContent = (values.dayPeriod || "AM").toUpperCase();
+  target.setAttribute("aria-label",
+    "الساعة " + values.hour + ":" + values.minute + ":" + values.second + " " + (values.dayPeriod || "AM"));
 }
 function startNewYearClock() {
   if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
   renderSiteRgbClock();
   updateNewYearClock();
+
   if (!siteRgbClockVisibilityBound) {
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
@@ -932,12 +951,15 @@ function startNewYearClock() {
         siteRgbClockTimer = null;
       } else {
         updateNewYearClock();
-        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 200);
+        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
       }
     });
     siteRgbClockVisibilityBound = true;
   }
-  if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 200);
+
+  if (!document.hidden) {
+    siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
+  }
 }
 function renderSeasonDecorations(seasonKey) {
   const bannerLayer = $("seasonBannerDecor");
