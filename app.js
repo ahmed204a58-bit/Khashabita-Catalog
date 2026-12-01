@@ -885,29 +885,28 @@ let siteRgbClockTimer = null;
 function renderSiteRgbClock() {
   const target = document.getElementById("siteRgbClockScreen");
   if (!target || target.dataset.ready === "true") return;
-  const xs = [8, 42, 88, 122, 168, 202];
+  const xs = [4, 41, 94, 131, 184, 221];
   const digits = xs.map((x,i)=>buildSevenSegmentDigitMarkup(i,x,4)).join("");
   target.innerHTML = `
-    <svg class="site-rgb-clock-svg" viewBox="0 0 240 66" role="img" aria-label="ساعة رقمية">
-      <g fill="#101820" stroke="#101820" stroke-linejoin="round">
-        ${digits}
-      </g>
+    <svg class="site-rgb-clock-svg" viewBox="0 0 300 66" role="img" aria-label="ساعة رقمية بنظام 12 ساعة">
+      <g fill="#101820" stroke="#101820" stroke-linejoin="round">${digits}</g>
       <g fill="#101820">
-        <circle cx="79" cy="23" r="2.4"/><circle cx="79" cy="43" r="2.4"/>
-        <circle cx="159" cy="23" r="2.4"/><circle cx="159" cy="43" r="2.4"/>
+        <circle cx="86" cy="23" r="2.2"/><circle cx="86" cy="43" r="2.2"/>
+        <circle cx="176" cy="23" r="2.2"/><circle cx="176" cy="43" r="2.2"/>
       </g>
+      <text id="siteRgbClockPeriod" x="270" y="38" text-anchor="middle" class="site-rgb-clock-period">AM</text>
     </svg>`;
   target.dataset.ready = "true";
 }
 function updateNewYearClock() {
   const target = document.getElementById("siteRgbClockScreen");
   if (!target) return;
-  const parts = new Intl.DateTimeFormat("en-GB", {
+  const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit",
-    second: "2-digit", hourCycle: "h23"
+    second: "2-digit", hourCycle: "h12"
   }).formatToParts(new Date());
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-  const digits = `${values.hour || "00"}${values.minute || "00"}${values.second || "00"}`;
+  const digits = `${String((Number(values.hour)%12)||12).padStart(2,"0")}${values.minute||"00"}${values.second||"00"}`;
   const active = {
     "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg", "4":"bcfg",
     "5":"acdfg", "6":"acdefg", "7":"abc", "8":"abcdefg", "9":"abcdfg"
@@ -915,10 +914,12 @@ function updateNewYearClock() {
   [...digits].forEach((digit,index) => {
     target.querySelectorAll(`[data-clock-digit="${index}"]`).forEach(path => {
       const on = active[digit]?.includes(path.dataset.clockSegment);
-      path.style.opacity = on ? "1" : ".09";
-      path.style.fill = on ? "#101820" : "#8b9ba5";
+      path.style.opacity = on ? "1" : ".10";
+      path.style.fill = on ? "#101820" : "#aebbc2";
     });
   });
+  const period = target.querySelector("#siteRgbClockPeriod");
+  if (period) period.textContent = (values.dayPeriod || "AM").toUpperCase();
 }
 function startNewYearClock() {
   if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
@@ -931,12 +932,12 @@ function startNewYearClock() {
         siteRgbClockTimer = null;
       } else {
         updateNewYearClock();
-        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
+        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 200);
       }
     });
     siteRgbClockVisibilityBound = true;
   }
-  if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
+  if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 200);
 }
 function renderSeasonDecorations(seasonKey) {
   const bannerLayer = $("seasonBannerDecor");
