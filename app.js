@@ -957,6 +957,7 @@ function updateNewYearClock() {
 }
 let siteRgbClockVisibilityBound = false;
 function startNewYearClock() {
+  if (document.getElementById("siteRgbClock")?.hidden) return;
   if (siteRgbClockTimer) {
     clearInterval(siteRgbClockTimer);
     siteRgbClockTimer = null;
