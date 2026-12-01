@@ -955,11 +955,29 @@ function updateNewYearClock() {
   const date = clock.querySelector("#siteRgbClockDate");
   if (date) date.textContent = `${values.day} ${(values.month || "").toUpperCase()} ${values.year}`;
 }
+let siteRgbClockVisibilityBound = false;
 function startNewYearClock() {
-  if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
+  if (siteRgbClockTimer) {
+    clearInterval(siteRgbClockTimer);
+    siteRgbClockTimer = null;
+  }
   renderSiteRgbClock();
   updateNewYearClock();
-  siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
+
+  // شغّل تحديث الساعة فقط أثناء ظهور الصفحة للمستخدم.
+  if (!siteRgbClockVisibilityBound) {
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (siteRgbClockTimer) clearInterval(siteRgbClockTimer);
+        siteRgbClockTimer = null;
+      } else {
+        updateNewYearClock();
+        if (!siteRgbClockTimer) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
+      }
+    });
+    siteRgbClockVisibilityBound = true;
+  }
+  if (!document.hidden) siteRgbClockTimer = setInterval(updateNewYearClock, 1000);
 }
 
 function renderSeasonDecorations(seasonKey) {
