@@ -4382,6 +4382,87 @@ html[data-theme="dark"] .social-links>.theme-toggle{
  .site-rgb-clock-period{font-size:7px!important}
 }
 
+
+/* Khashabita compact offers preview — expanded view keeps the full product cards */
+.offers-section{margin:8px auto 16px!important;padding:0 16px!important}
+.offers-banner:not(.is-expanded){
+ display:grid!important;grid-template-columns:minmax(180px,.72fr) minmax(0,1.55fr)!important;
+ align-items:center!important;gap:12px!important;min-height:0!important;
+ height:auto!important;padding:12px 14px!important;border-radius:19px!important;
+}
+.offers-banner:not(.is-expanded):before{inset:-55% auto auto 35%;width:260px;height:260px}
+.offers-banner:not(.is-expanded):after{top:12px!important;bottom:12px!important}
+.offers-banner:not(.is-expanded) .offers-copy{
+ align-self:center!important;padding:2px 5px!important;min-width:0!important
+}
+.offers-banner:not(.is-expanded) .offers-kicker{
+ margin:0 0 5px!important;padding:4px 9px!important;font-size:9px!important
+}
+.offers-banner:not(.is-expanded) .offers-copy h2{
+ margin:0!important;font-size:clamp(16px,2vw,21px)!important;line-height:1.35!important
+}
+.offers-banner:not(.is-expanded) .offers-copy p{display:none!important}
+.offers-banner:not(.is-expanded) .offers-action{
+ min-height:32px!important;margin-top:7px!important;padding:6px 10px!important;
+ font-size:10px!important;border-radius:9px!important
+}
+.offers-banner:not(.is-expanded) .offers-products{
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;
+ gap:8px!important;min-width:0!important;margin:0!important;padding:2px 1px 5px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important
+}
+.offers-banner:not(.is-expanded) .offer-mini-card{
+ display:flex!important;flex:0 0 126px!important;width:126px!important;min-width:126px!important;
+ min-height:0!important;height:auto!important;padding:6px!important;border-radius:12px!important;
+ gap:0!important
+}
+.offers-banner:not(.is-expanded) .offer-mini-image{
+ flex:0 0 70px!important;height:70px!important;min-height:70px!important;
+ border-radius:8px!important
+}
+.offers-banner:not(.is-expanded) .offer-mini-ribbon{
+ top:4px!important;right:4px!important;padding:3px 5px!important;font-size:8px!important
+}
+.offers-banner:not(.is-expanded) .offer-mini-info{
+ gap:3px!important;padding:5px 1px 1px!important
+}
+.offers-banner:not(.is-expanded) .offer-mini-info h3{
+ min-height:0!important;font-size:10px!important;line-height:1.35!important;
+ -webkit-line-clamp:1!important;white-space:nowrap!important;text-overflow:ellipsis!important
+}
+.offers-banner:not(.is-expanded) .offer-mini-prices{gap:5px!important;flex-wrap:nowrap!important}
+.offers-banner:not(.is-expanded) .offer-mini-prices del{font-size:8px!important}
+.offers-banner:not(.is-expanded) .offer-mini-prices strong{font-size:11px!important}
+.offers-banner:not(.is-expanded) .offer-mini-actions{display:none!important}
+.offers-banner:not(.is-expanded) .offers-empty{
+ min-height:48px!important;padding:8px!important;font-size:10px!important;border-radius:10px!important
+}
+@media(max-width:700px){
+ .offers-section{margin:7px auto 13px!important;padding:0 10px!important}
+ .offers-banner:not(.is-expanded){
+  grid-template-columns:minmax(0,1fr)!important;gap:7px!important;
+  padding:10px!important;border-radius:16px!important
+ }
+ .offers-banner:not(.is-expanded):after{display:none!important}
+ .offers-banner:not(.is-expanded) .offers-copy{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;column-gap:8px!important;row-gap:2px!important;padding:0 2px!important
+ }
+ .offers-banner:not(.is-expanded) .offers-kicker{grid-column:1/-1!important;width:max-content!important}
+ .offers-banner:not(.is-expanded) .offers-copy h2{font-size:16px!important}
+ .offers-banner:not(.is-expanded) .offers-action{
+  grid-column:2!important;grid-row:2!important;margin:0!important;
+  min-height:29px!important;padding:5px 8px!important;font-size:9px!important;white-space:nowrap!important
+ }
+ .offers-banner:not(.is-expanded) .offers-products{gap:7px!important;padding:1px 0 3px!important}
+ .offers-banner:not(.is-expanded) .offer-mini-card{
+  flex-basis:112px!important;width:112px!important;min-width:112px!important;padding:5px!important
+ }
+ .offers-banner:not(.is-expanded) .offer-mini-image{flex-basis:62px!important;height:62px!important;min-height:62px!important}
+ .offers-banner:not(.is-expanded) .offer-mini-info h3{font-size:9px!important}
+ .offers-banner:not(.is-expanded) .offer-mini-prices strong{font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
