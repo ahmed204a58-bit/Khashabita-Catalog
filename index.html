@@ -4583,6 +4583,31 @@ html[data-theme="dark"] .social-links>.theme-toggle{
  .offers-banner:not(.is-expanded) .offers-copy h2{font-size:15px!important}
 }
 
+
+/* Joyful emoji category buttons inspired by the approved reference */
+#categoryTiles .cat{
+ background:linear-gradient(155deg,#245887 0%,#123b68 48%,#082747 100%)!important;
+ border:1px solid #d9efff!important;border-bottom:5px solid #7da8ca!important;
+ box-shadow:0 4px 0 #09213d,0 8px 15px rgba(0,54,105,.24),inset 0 2px 5px #ffffff45,inset 0 -8px 13px #031b35a8,0 0 12px #22baff45!important;
+}
+#categoryTiles .cat::before{inset:4px!important;border:1px solid #d7f2ff38!important;border-radius:12px!important}
+#categoryTiles .cat-icon,#categoryTiles .cat>span:not(.cat-icon){
+ width:54px!important;height:52px!important;min-height:52px!important;
+ display:grid!important;place-items:center!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#f4c98c 0%,#b8793f 48%,#75451f 100%)!important;
+ border:1px solid #ffe2b4!important;
+ box-shadow:0 3px 0 #583719,0 5px 10px #001b3c66,inset 0 2px 4px #fff9!important;
+ font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
+ font-size:31px!important;line-height:1!important;
+}
+#categoryTiles .cat-icon svg{display:none!important}
+#categoryTiles .cat b{color:#fff!important;text-shadow:0 1px 3px #00172f!important;font-weight:800!important}
+#categoryTiles .cat.active{border-color:#fff!important;outline:3px solid #26caff!important;outline-offset:2px!important}
+@media(max-width:520px){
+ #categoryTiles .cat-icon,#categoryTiles .cat>span:not(.cat-icon){width:48px!important;height:46px!important;min-height:46px!important;font-size:28px!important;border-radius:13px!important}
+ #categoryTiles .cat{height:88px!important;min-height:88px!important}
+}
+
 </style>
 </head>
 <body>
@@ -4620,13 +4645,13 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 
 <div class="searchbar"><div class="inner"><input id="search" placeholder="ابحث عن منتجك هنا..."><button onclick="document.getElementById('search').focus()">بحث</button></div></div>
 <nav class="categories" id="categoryTiles">
-<button class="cat cat-gifts" data-cat="هدايا مخصصة"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5C10 6 12 7 12 7Zm0 0h4.5A2.5 2.5 0 1 0 14 4.5C14 6 12 7 12 7Z"/></svg></span><b>هدايا مخصصة</b></button>
-<button class="cat cat-awards" data-cat="دروع وتكريم"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4a4 4 0 0 1-8 0V3ZM8 5H4v2a5 5 0 0 0 5 5M16 5h4v2a5 5 0 0 1-5 5M12 11v6m-4 4h8m-7-4h6l2 4H7z"/></svg></span><b>دروع وتكريم</b></button>
-<button class="cat cat-toys" data-cat="ألعاب وبازل"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H4v6h3a2 2 0 1 1 0 4H4v8h7v-3a2 2 0 1 1 4 0v3h5v-7h-3a2 2 0 1 1 0-4h3V3h-7v3a2 2 0 1 1-4 0V3Z"/></svg></span><b>ألعاب وبازل</b></button>
-<button class="cat cat-ramadan" data-cat="رمضان والأعياد"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0 0 14 7 7 0 0 0 0-14Zm0 0a5 5 0 0 1 0 10M5 21h14M7 18h10M12 16v5"/></svg></span><b>رمضان والأعياد</b></button>
-<button class="cat cat-models" data-cat="مجسمات معمارية"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h2m4 0h2"/></svg></span><b>مجسمات معمارية</b></button>
-<button class="cat cat-home" data-cat="ديكورات منزلية"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg></span><b>ديكورات منزلية</b></button>
-<button class="cat cat-cars" data-cat="مركبات"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 2-5h10l2 5 2 2v5h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3v-5l2-2Zm2 0h10M5 14h2m10 0h2"/></svg></span><b>مركبات</b></button>
+<button class="cat cat-gifts" data-cat="هدايا مخصصة"><span class="cat-icon">🎁</span><b>هدايا مخصصة</b></button>
+<button class="cat cat-awards" data-cat="دروع وتكريم"><span class="cat-icon">🏆</span><b>دروع وتكريم</b></button>
+<button class="cat cat-toys" data-cat="ألعاب وبازل"><span class="cat-icon">🧩</span><b>ألعاب وبازل</b></button>
+<button class="cat cat-ramadan" data-cat="رمضان والأعياد"><span class="cat-icon">🌙</span><b>رمضان والأعياد</b></button>
+<button class="cat cat-models" data-cat="مجسمات معمارية"><span class="cat-icon">🏛️</span><b>مجسمات معمارية</b></button>
+<button class="cat cat-home" data-cat="ديكورات منزلية"><span class="cat-icon">🏠</span><b>ديكورات منزلية</b></button>
+<button class="cat cat-cars" data-cat="مركبات"><span class="cat-icon">🚗</span><b>مركبات</b></button>
 <button class="cat cat-engagement" data-cat="شبكة وخطوبة">
   <span>💍</span><b>شبكة وخطوبة</b>
 </button>
@@ -4634,7 +4659,7 @@ html[data-theme="dark"] .social-links>.theme-toggle{
   <span>✏️</span><b>أدوات مكتبية</b>
 </button>
 <button class="cat cat-antiques" data-cat="أنتيكات">
-<span class="cat-icon">🌳</span>
+<span class="cat-icon">🏺</span>
 <b>أنتيكات</b>
 </button>
 <button class="cat cat-education" data-cat="أدوات مدرسية وتعليمية">
