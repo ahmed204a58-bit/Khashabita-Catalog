@@ -1738,6 +1738,17 @@ function countryFlag(code) {
   );
 }
 
+function countryNameArabic(code, fallbackName) {
+  const regionCode = String(code || "").trim().toUpperCase();
+  if (/^[A-Z]{2}$/.test(regionCode) && typeof Intl !== "undefined" && Intl.DisplayNames) {
+    try {
+      const name = new Intl.DisplayNames(["ar"], { type: "region" }).of(regionCode);
+      if (name && name !== regionCode) return name;
+    } catch (_) {}
+  }
+  return String(fallbackName || "دولة غير محددة");
+}
+
 function renderCountryStats(items) {
   const target = $("countryStats");
   if (!target) return;
@@ -1748,7 +1759,7 @@ function renderCountryStats(items) {
 
   const rows = items.map(item => ({
     code: /^[A-Z]{2}$/.test(String(item.country_code || "").toUpperCase()) ? String(item.country_code).toUpperCase() : "",
-    name: String(item.country_name || "دولة غير محددة"),
+    name: countryNameArabic(item.country_code, item.country_name),
     visits: Math.max(0, Number(item.visits ?? item.visit_count ?? item.count ?? 0))
   })).filter(item => item.visits > 0).sort((a,b) => b.visits-a.visits);
   const maxVisits = Math.max(1, ...rows.map(item => item.visits));
