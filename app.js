@@ -480,7 +480,44 @@ function buildSeasonCenterpieceSVG(seasonKey) {
       <path d="M90 27l4 9 10 3-10 4-4 10-4-10-10-4 10-3Z" fill="#fff7d3" stroke="#8fcbe8" stroke-width="1.5"/>
       <g fill="#fff"><circle cx="22" cy="35" r="2.5"/><circle cx="160" cy="26" r="2"/><path d="M30 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
     </svg>`,
-    "new-year": "",
+    "new-year": `<svg viewBox="0 0 420 126" role="presentation" aria-hidden="true">
+      <defs>
+        <linearGradient id="ny-gold-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7c9"/><stop offset=".32" stop-color="#ffd65c"/><stop offset=".68" stop-color="#e99a27"/><stop offset="1" stop-color="#8b4a18"/></linearGradient>
+        <linearGradient id="ny-blue-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ceaff"/><stop offset=".5" stop-color="#248bd0"/><stop offset="1" stop-color="#123c83"/></linearGradient>
+        <linearGradient id="ny-red-3d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb4b4"/><stop offset=".5" stop-color="#e83c58"/><stop offset="1" stop-color="#8e2044"/></linearGradient>
+        <filter id="ny-shadow-3d" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="210" cy="116" rx="190" ry="6" fill="#17466e" opacity=".2"/>
+      <g filter="url(#ny-shadow-3d)">
+        <g transform="translate(18 55)">
+          <path d="M0 28h52v39H0Z" fill="url(#ny-red-3d)" stroke="#fff0d2" stroke-width="2"/>
+          <path d="M20 28h11v39H20Z" fill="url(#ny-gold-3d)"/><path d="M0 40h52v7H0Z" fill="#ffd978"/>
+          <path d="M25 29Q-2 12 9 2q13-5 21 22Q42-5 55 7q8 14-27 26Z" fill="url(#ny-gold-3d)" stroke="#fff5c9" stroke-width="2"/>
+        </g>
+        <g transform="translate(342 52)">
+          <path d="M0 30h55v37H0Z" fill="url(#ny-blue-3d)" stroke="#e8faff" stroke-width="2"/>
+          <path d="M22 30h11v37H22Z" fill="url(#ny-gold-3d)"/><path d="M0 42h55v7H0Z" fill="#fff0b5"/>
+          <path d="M27 31Q1 13 12 3q13-5 21 23Q43-4 57 8q8 14-30 26Z" fill="url(#ny-red-3d)" stroke="#fff" stroke-width="2"/>
+        </g>
+        <g transform="translate(93 15)">
+          <path d="M0 72 25 0l25 72Z" fill="url(#ny-blue-3d)" stroke="#dff8ff" stroke-width="2"/>
+          <path d="M10 48h30M16 31h18" stroke="#fff4c2" stroke-width="4" stroke-linecap="round"/>
+          <path d="M25-8l5 12 13 5-13 5-5 13-5-13L7 9l13-5Z" fill="url(#ny-gold-3d)" stroke="#fff7d5" stroke-width="2"/>
+        </g>
+        <g transform="translate(296 18)">
+          <path d="M0 68 24 0l25 68Z" fill="url(#ny-red-3d)" stroke="#ffe9ef" stroke-width="2"/>
+          <path d="M9 47h31M15 30h18" stroke="#fff0b7" stroke-width="4" stroke-linecap="round"/>
+          <path d="M24-8l5 12 13 5-13 5-5 13-5-13L6 9l13-5Z" fill="url(#ny-gold-3d)" stroke="#fff7d5" stroke-width="2"/>
+        </g>
+        <rect x="145" y="46" width="130" height="58" rx="13" fill="url(#ny-blue-3d)" stroke="#e7faff" stroke-width="3"/>
+        <rect x="151" y="51" width="118" height="47" rx="9" fill="none" stroke="#8edbff" stroke-width="1.5" opacity=".8"/>
+        <text x="210" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" fill="url(#ny-gold-3d)" stroke="#fff3c8" stroke-width="1.2" paint-order="stroke">2027</text>
+      </g>
+      <g fill="none" stroke="url(#ny-gold-3d)" stroke-width="3" stroke-linecap="round">
+        <path d="M68 14v13m-19-7 10 9m28-9-10 9m240-15v13m-19-7 10 9m28-9-10 9"/>
+      </g>
+      <g fill="#fff7d8"><circle cx="72" cy="39" r="3"/><circle cx="350" cy="31" r="3"/><path d="M130 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="M286 4l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>
+    </svg>`,
     "eid-fitr": `<svg viewBox="0 0 180 126" role="presentation" aria-hidden="true">
       <defs>
         <linearGradient id="ef-crescent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2ad"/><stop offset=".55" stop-color="#e9b84f"/><stop offset="1" stop-color="#b7792e"/></linearGradient>
