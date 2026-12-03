@@ -1852,8 +1852,9 @@ function renderDailyVisitStats(items) {
   const compactLabels = range > 10;
 
   $("dailyVisitsTotal").textContent = totalVisits.toLocaleString("ar-EG");
-  $("dailyVisitsPeak").textContent = peak.visits
-    ? new Date(String(peak.date || "") + "T12:00:00").toLocaleDateString("ar-EG", { day: "numeric", month: "short", year: "numeric" })
+  const peakDate = new Date(String(peak.date || "") + "T12:00:00");
+  $("dailyVisitsPeak").textContent = peak.visits && !Number.isNaN(peakDate.getTime())
+    ? `${peakDate.toLocaleDateString("ar-EG", { day: "numeric", month: "short" })} ${peakDate.getFullYear().toLocaleString("ar-EG")}`
     : "—";
   $("dailyVisitsAverage").textContent = (totalVisits / Math.max(1, range)).toLocaleString("ar-EG", {
     maximumFractionDigits: 1
