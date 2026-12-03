@@ -1825,7 +1825,7 @@ function formatDailyVisitDate(value, compact = false) {
   if (Number.isNaN(date.getTime())) return "—";
   return date.toLocaleDateString("ar-EG", compact
     ? { day: "numeric" }
-    : { day: "numeric", month: "short", year: "numeric" });
+    : { day: "numeric", month: "short" });
 }
 
 function renderDailyVisitStats(items) {
