@@ -4675,6 +4675,35 @@ html[data-theme="dark"] .social-links>.theme-toggle{
 }
 
 
+
+/* Seasonal category buttons: remove the bulky raised tile, keep icon glass and seasonal accents */
+#categoryTiles .cat,
+html[data-theme="dark"] #categoryTiles .cat{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  padding:2px!important;
+  min-height:76px!important;height:76px!important;
+  gap:4px!important;
+  transform:none!important;
+}
+#categoryTiles .cat::before,#categoryTiles .cat::after{display:none!important;content:none!important}
+#categoryTiles .cat-icon,#categoryTiles .cat>span:not(.cat-icon){
+  width:48px!important;height:48px!important;min-height:48px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,.13)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  box-shadow:0 2px 7px rgba(20,50,85,.12),inset 0 1px 0 rgba(255,255,255,.6)!important;
+  font-size:29px!important;line-height:1!important;
+}
+#categoryTiles .cat b{color:#17324b!important;font-size:12px!important;font-weight:800!important;text-shadow:0 1px 2px rgba(255,255,255,.8)!important}
+html[data-theme="dark"] #categoryTiles .cat b{color:#f4f8ff!important;text-shadow:0 1px 3px rgba(0,0,0,.95)!important}
+html[data-theme="dark"] #categoryTiles .cat-icon,html[data-theme="dark"] #categoryTiles .cat>span:not(.cat-icon){background:rgba(220,240,255,.09)!important;border-color:rgba(210,235,255,.72)!important}
+@media(max-width:520px){#categoryTiles .cat{height:76px!important;min-height:76px!important;gap:3px!important}#categoryTiles .cat-icon,#categoryTiles .cat>span:not(.cat-icon){width:48px!important;height:48px!important;min-height:48px!important;font-size:29px!important}#categoryTiles .cat b{font-size:10px!important;line-height:1.2!important}}
+
 /* Dark mode contrast: clock and category names stay readable */
 html[data-theme="dark"] .site-rgb-clock-digits,
 html[data-theme="dark"] #siteRgbClockDigits{
@@ -4951,7 +4980,7 @@ html[data-theme="dark"] .product-display-note{
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=revert-category-icons-13").then(() => {
+ import("././app.js?v=category-buttons-flat-seasonal-14").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
