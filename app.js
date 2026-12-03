@@ -1853,7 +1853,7 @@ function renderDailyVisitStats(items) {
 
   $("dailyVisitsTotal").textContent = totalVisits.toLocaleString("ar-EG");
   $("dailyVisitsPeak").textContent = peak.visits
-    ? `${formatDailyVisitDate(peak.date)} · ${peak.visits.toLocaleString("ar-EG")}`
+    ? new Date(String(peak.date || "") + "T12:00:00").toLocaleDateString("ar-EG", { day: "numeric", month: "short", year: "numeric" })
     : "—";
   $("dailyVisitsAverage").textContent = (totalVisits / Math.max(1, range)).toLocaleString("ar-EG", {
     maximumFractionDigits: 1
