@@ -1697,20 +1697,30 @@ const SUPABASE_REST_URL = "https://heswhtppyiboxbccgoag.supabase.co/rest/v1";
 const SUPABASE_PUBLIC_KEY = "sb_publishable_yFWjEhFpJXvXzQpBNkGX3Q_i1EdFM3o";
 
 async function callStatsRpc(functionName, payload = {}) {
-  const response = await fetch(`${SUPABASE_REST_URL}/rpc/${functionName}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_PUBLIC_KEY,
-      "Authorization": `Bearer ${SUPABASE_PUBLIC_KEY}`
-    },
-    body: JSON.stringify(payload)
-  });
-  const result = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(result?.message || result?.hint || `فشل طلب الإحصائيات (${response.status})`);
-  return result;
+  // Prevent stalled network requests from leaving the admin panel loading forever.
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 9000);
+  try {
+    const response = await fetch(`${SUPABASE_REST_URL}/rpc/${functionName}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLIC_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLIC_KEY}`
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(result?.message || result?.hint || `فشل طلب الإحصائيات (${response.status})`);
+    return result;
+  } catch (err) {
+    if (err.name === "AbortError") throw new Error(`انتهت مهلة الاتصال بـ Supabase عند طلب ${functionName} (9 ثوانٍ)`);
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
-
 // Country-only analytics: the geolocation provider sees the visitor IP to
 // resolve the country; only country code/name and aggregate counts reach Supabase.
 const COUNTRY_CACHE_KEY = "khashabita-country-cache-v2";
