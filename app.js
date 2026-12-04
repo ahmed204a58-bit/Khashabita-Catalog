@@ -1922,7 +1922,8 @@ async function loadAdminStats() {
   status.textContent = "جاري تحديث الإحصائيات...";
   try {
     const stats = await callStatsRpc("get_khashabita_stats");
-    const views = Array.isArray(stats.product_views) ? stats.product_views : [];
+    const productViewStats = await callStatsRpc("get_product_view_stats");
+    const views = Array.isArray(productViewStats) ? productViewStats : [];
     const clicks = Array.isArray(stats.whatsapp_clicks) ? stats.whatsapp_clicks : [];
     const totalViews = views.reduce((sum, item) => sum + Number(item.count || 0), 0);
     const totalClicks = clicks.reduce((sum, item) => sum + Number(item.count || 0), 0);
