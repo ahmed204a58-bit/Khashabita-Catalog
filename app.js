@@ -1922,14 +1922,27 @@ async function loadAdminStats() {
   status.textContent = "جاري تحديث الإحصائيات...";
   try {
     const stats = await callStatsRpc("get_khashabita_stats");
-    const productViewStats = await callStatsRpc("get_product_view_stats");
-    const views = Array.isArray(productViewStats) ? productViewStats : [];
     const clicks = Array.isArray(stats.whatsapp_clicks) ? stats.whatsapp_clicks : [];
-    const totalViews = views.reduce((sum, item) => sum + Number(item.count || 0), 0);
     const totalClicks = clicks.reduce((sum, item) => sum + Number(item.count || 0), 0);
+
+    // Populate the core dashboard first, so an optional product-views RPC
+    // failure cannot leave every statistic stuck at its loading placeholder.
     $("statVisits").textContent = Number(stats.visits || 0).toLocaleString("ar-EG");
     $("statProducts").textContent = products.length.toLocaleString("ar-EG");
     $("statWhatsapp").textContent = totalClicks.toLocaleString("ar-EG");
+
+    let views = Array.isArray(stats.product_views) ? stats.product_views : [];
+    let productViewsReady = false;
+    try {
+      const productViewStats = await callStatsRpc("get_product_view_stats");
+      if (Array.isArray(productViewStats)) {
+        views = productViewStats;
+        productViewsReady = true;
+      }
+    } catch (productViewsError) {
+      console.warn("Product view analytics (run supabase/product_views_analytics.sql):", productViewsError);
+    }
+    const totalViews = views.reduce((sum, item) => sum + Number(item.count || 0), 0);
     $("statViews").textContent = totalViews.toLocaleString("ar-EG");
 
     const renderTop = (items, targetId, emptyText) => {
@@ -1941,7 +1954,9 @@ async function loadAdminStats() {
         return `<div class="stats-list-row"><span>${index+1}. ${safe(name)}</span><b>${Number(item.count||0).toLocaleString("ar-EG")}</b></div>`;
       }).join("") : emptyText;
     };
-    renderTop(views, "topViewedProducts", "لا توجد مشاهدات مسجلة للمنتجات حتى الآن.");
+    renderTop(views, "topViewedProducts", productViewsReady
+      ? "لا توجد مشاهدات مسجلة للمنتجات حتى الآن."
+      : "إحصائيات المشاهدات تحتاج تشغيل ملف product_views_analytics.sql في Supabase.");
     renderTop(clicks, "topWhatsappProducts", "لا توجد ضغطات واتساب مسجلة حتى الآن.");
     await loadDailyVisitStats();
     try {
