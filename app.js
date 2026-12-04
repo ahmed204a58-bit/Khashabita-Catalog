@@ -1919,61 +1919,72 @@ document.addEventListener("click", event => {
 async function loadAdminStats() {
   const status = $("statsStatus");
   if (!status || !isAdmin() || $("analyticsPanel")?.classList.contains("hidden")) return;
+
+  // Render local data immediately; each remote analytics endpoint is isolated
+  // so one missing/broken Supabase RPC cannot freeze the whole dashboard.
+  $("statProducts").textContent = products.length.toLocaleString("ar-EG");
+  $("statVisits").textContent = "—";
+  $("statWhatsapp").textContent = "—";
+  $("statViews").textContent = "—";
+  $("topViewedProducts").textContent = "جاري تحميل الإحصائيات...";
+  $("topWhatsappProducts").textContent = "جاري تحميل الإحصائيات...";
   status.textContent = "جاري تحديث الإحصائيات...";
+
+  const renderTop = (items, targetId, emptyText) => {
+    const target = $(targetId);
+    const top = [...items].sort((a,b) => Number(b.count||0)-Number(a.count||0)).slice(0,5);
+    target.innerHTML = top.length ? top.map((item,index) => {
+      const product = products.find(p => String(p.id) === String(item.product_id));
+      const name = product ? product.name : `منتج محذوف (${item.product_id})`;
+      return `<div class="stats-list-row"><span>${index+1}. ${safe(name)}</span><b>${Number(item.count||0).toLocaleString("ar-EG")}</b></div>`;
+    }).join("") : emptyText;
+  };
+
+  const errors = [];
   try {
     const stats = await callStatsRpc("get_khashabita_stats");
-    const clicks = Array.isArray(stats.whatsapp_clicks) ? stats.whatsapp_clicks : [];
-    const totalClicks = clicks.reduce((sum, item) => sum + Number(item.count || 0), 0);
-
-    // Populate the core dashboard first, so an optional product-views RPC
-    // failure cannot leave every statistic stuck at its loading placeholder.
-    $("statVisits").textContent = Number(stats.visits || 0).toLocaleString("ar-EG");
-    $("statProducts").textContent = products.length.toLocaleString("ar-EG");
-    $("statWhatsapp").textContent = totalClicks.toLocaleString("ar-EG");
-
-    let views = Array.isArray(stats.product_views) ? stats.product_views : [];
-    let productViewsReady = false;
-    try {
-      const productViewStats = await callStatsRpc("get_product_view_stats");
-      if (Array.isArray(productViewStats)) {
-        views = productViewStats;
-        productViewsReady = true;
-      }
-    } catch (productViewsError) {
-      console.warn("Product view analytics (run supabase/product_views_analytics.sql):", productViewsError);
+    if (Array.isArray(stats)) {
+      const row = stats[0] || {};
+      $("statVisits").textContent = Number(row.visits || 0).toLocaleString("ar-EG");
+      const clicks = Array.isArray(row.whatsapp_clicks) ? row.whatsapp_clicks : [];
+      $("statWhatsapp").textContent = clicks.reduce((sum,item)=>sum+Number(item.count||0),0).toLocaleString("ar-EG");
+      renderTop(clicks, "topWhatsappProducts", "لا توجد ضغطات واتساب مسجلة حتى الآن.");
+    } else {
+      $("statVisits").textContent = Number(stats?.visits || 0).toLocaleString("ar-EG");
+      const clicks = Array.isArray(stats?.whatsapp_clicks) ? stats.whatsapp_clicks : [];
+      $("statWhatsapp").textContent = clicks.reduce((sum,item)=>sum+Number(item.count||0),0).toLocaleString("ar-EG");
+      renderTop(clicks, "topWhatsappProducts", "لا توجد ضغطات واتساب مسجلة حتى الآن.");
     }
-    const totalViews = views.reduce((sum, item) => sum + Number(item.count || 0), 0);
-    $("statViews").textContent = totalViews.toLocaleString("ar-EG");
-
-    const renderTop = (items, targetId, emptyText) => {
-      const target = $(targetId);
-      const top = [...items].sort((a,b) => Number(b.count||0)-Number(a.count||0)).slice(0,5);
-      target.innerHTML = top.length ? top.map((item,index) => {
-        const product = products.find(p => p.id === item.product_id);
-        const name = product ? product.name : `منتج محذوف (${item.product_id})`;
-        return `<div class="stats-list-row"><span>${index+1}. ${safe(name)}</span><b>${Number(item.count||0).toLocaleString("ar-EG")}</b></div>`;
-      }).join("") : emptyText;
-    };
-    renderTop(views, "topViewedProducts", productViewsReady
-      ? "لا توجد مشاهدات مسجلة للمنتجات حتى الآن."
-      : "إحصائيات المشاهدات تحتاج تشغيل ملف product_views_analytics.sql في Supabase.");
-    renderTop(clicks, "topWhatsappProducts", "لا توجد ضغطات واتساب مسجلة حتى الآن.");
-    await loadDailyVisitStats();
-    try {
-      const countries = await callStatsRpc("get_country_visit_stats");
-      renderCountryStats(countries);
-    } catch (countryError) {
-      console.warn("Country analytics:", countryError);
-      const countryTarget = $("countryStats");
-      if (countryTarget) countryTarget.innerHTML = '<div class="country-stats-empty">شغّل ملف supabase/country_analytics.sql مرة واحدة لتفعيل إحصائيات الدول.</div>';
-    }
-    status.textContent = "تم تحديث الإحصائيات بنجاح.";
   } catch (err) {
-    console.error("Admin analytics:", err);
-    status.textContent = "تعذر تحميل الإحصائيات. تأكد من تشغيل كود SQL الخاص بالإحصائيات في Supabase.";
+    errors.push("إجمالي الزيارات وضغطات واتساب: " + (err.message || err));
+    $("topWhatsappProducts").textContent = "تعذر تحميل ضغطات واتساب. راجع إعدادات Supabase.";
   }
-}
 
+  try {
+    const productViewStats = await callStatsRpc("get_product_view_stats");
+    const views = Array.isArray(productViewStats) ? productViewStats : [];
+    $("statViews").textContent = views.reduce((sum,item)=>sum+Number(item.count||0),0).toLocaleString("ar-EG");
+    renderTop(views, "topViewedProducts", "لا توجد مشاهدات مسجلة للمنتجات حتى الآن.");
+  } catch (err) {
+    errors.push("مشاهدات المنتجات: " + (err.message || err));
+    $("topViewedProducts").textContent = "تعذر تحميل مشاهدات المنتجات. شغّل ملف product_views_analytics.sql في Supabase.";
+  }
+
+  // Independent sections always attempt to load, even if the main stats RPC fails.
+  await loadDailyVisitStats();
+  try {
+    const countries = await callStatsRpc("get_country_visit_stats");
+    renderCountryStats(countries);
+  } catch (err) {
+    errors.push("إحصائيات الدول: " + (err.message || err));
+    const countryTarget = $("countryStats");
+    if (countryTarget) countryTarget.innerHTML = '<div class="country-stats-empty">تعذر تحميل إحصائيات الدول. راجع إعدادات Supabase.</div>';
+  }
+
+  status.textContent = errors.length
+    ? "تم تحميل بعض الإحصائيات، لكن توجد مشكلة في اتصال Supabase: " + errors.join(" | ")
+    : "تم تحديث الإحصائيات بنجاح.";
+}
 $("refreshStats")?.addEventListener("click", loadAdminStats);
 
 // ===== تنظيم أقسام لوحة الإدارة =====
