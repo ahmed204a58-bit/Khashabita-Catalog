@@ -4792,6 +4792,89 @@ html[data-theme="dark"] .product-display-note{
 }
 
 
+
+/* KHASHABITA APP-STYLE TRIAL inspired by the supplied Bonian dashboard */
+:root{
+ --navy:#163b70;--blue:#3478ee;--cyan:#62bce9;--muted:#74839a;
+ color:#18375f;background:#f3f7ff;
+}
+body{
+ background:linear-gradient(155deg,#edf4ff 0%,#f8fbff 48%,#e8f1ff 100%)!important;
+ color:#18375f!important;
+}
+.hero{
+ background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(231,241,255,.94))!important;
+ color:#18375f!important;border:1px solid rgba(255,255,255,.95)!important;
+ border-radius:0 0 30px 30px!important;
+ box-shadow:0 12px 35px rgba(65,105,160,.13)!important;
+}
+.hero:before,.hero:after{opacity:.08!important;background:#6ea9f6!important}
+.brand h1{color:#173c70!important;text-shadow:none!important}
+.brand p{color:#617b9d!important}
+.tag{background:linear-gradient(120deg,#4e8cf5,#2865dc)!important;box-shadow:0 5px 13px #3478ee30!important;border-radius:18px!important}
+.laser-art{filter:drop-shadow(0 8px 15px #6d9dd344)!important}
+.top-actions button{
+ background:rgba(255,255,255,.82)!important;color:#214b80!important;
+ border:1px solid #dce8fa!important;border-radius:16px!important;
+ box-shadow:0 5px 14px rgba(52,100,160,.12)!important
+}
+.searchbar .inner{
+ background:rgba(255,255,255,.86)!important;border:1px solid #e0eafa!important;
+ border-radius:24px!important;box-shadow:0 10px 26px rgba(70,105,160,.13)!important;
+ backdrop-filter:blur(14px)
+}
+.searchbar button,.home-button,.toolbar button,.btn{
+ background:linear-gradient(120deg,#4b8af2,#2d67df)!important;color:#fff!important;
+ border:0!important;border-radius:16px!important;box-shadow:0 5px 12px rgba(55,105,210,.18)!important
+}
+main{padding-top:14px!important}
+.section-title{color:#183b70!important;font-weight:800!important}
+#categoryTiles .cat,.categories .cat{
+ background:rgba(255,255,255,.78)!important;color:#234b7b!important;
+ border:1px solid rgba(218,232,250,.95)!important;border-radius:20px!important;
+ box-shadow:0 8px 18px rgba(63,105,160,.10)!important;
+}
+#categoryTiles .cat b,.categories .cat b{color:#234b7b!important;text-shadow:none!important}
+#categoryTiles .cat-icon,#categoryTiles .cat>span:not(.cat-icon),.categories .cat span{
+ background:linear-gradient(145deg,#f8fbff,#e5efff)!important;
+ border:1px solid #e1ecfb!important;border-radius:15px!important;
+ box-shadow:0 5px 13px rgba(74,112,165,.13),inset 0 1px 0 #fff!important
+}
+#categoryTiles .cat.active,.categories .cat.active{
+ outline:3px solid #6ba2f8!important;outline-offset:1px!important
+}
+.card,.panel,.offer-card,.product-card{
+ background:rgba(255,255,255,.88)!important;border:1px solid #e1ebf8!important;
+ border-radius:23px!important;box-shadow:0 9px 23px rgba(58,98,155,.11)!important;
+}
+.photo{background:linear-gradient(145deg,#f0f6ff,#e4efff)!important}
+.content h3{color:#1b3d6c!important}
+.price{color:#3679e7!important}
+.wa{background:linear-gradient(120deg,#28b77c,#159568)!important;border-radius:15px!important;box-shadow:0 5px 12px #15956825!important}
+input,select,textarea{
+ border:1px solid #dce8f7!important;border-radius:15px!important;
+ background:rgba(255,255,255,.9)!important;color:#1b3d6c!important
+}
+.panel{padding:20px!important}
+button,.btn,.cat,.card{transition:box-shadow .2s ease,transform .2s ease!important}
+button:active,.btn:active{transform:scale(.98)!important}
+html[data-theme="dark"] body{background:linear-gradient(155deg,#101c30,#172b46 55%,#10213a)!important}
+html[data-theme="dark"] .hero{background:linear-gradient(145deg,#1d304a,#172941)!important;color:#f2f7ff!important}
+html[data-theme="dark"] .brand h1,html[data-theme="dark"] .brand p{color:#f2f7ff!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .offer-card,html[data-theme="dark"] .product-card{background:rgba(29,47,72,.94)!important;border-color:#344d6c!important}
+html[data-theme="dark"] #categoryTiles .cat,html[data-theme="dark"] .categories .cat{background:rgba(29,47,72,.8)!important;border-color:#344d6c!important}
+html[data-theme="dark"] #categoryTiles .cat b,html[data-theme="dark"] .categories .cat b{color:#eaf3ff!important}
+@media(max-width:600px){
+ .hero{min-height:250px!important;padding:18px 12px 22px!important}
+ .hero-inner{grid-template-columns:90px 1fr 85px!important;gap:8px!important}
+ .portrait{height:155px!important}.portrait img{max-height:155px!important}
+ .brand img{max-height:100px!important}.laser-art{font-size:55px!important}
+ .brand h1{font-size:23px!important}.brand p{font-size:12px!important}
+ .tag{padding:7px 12px!important;font-size:15px!important}
+ .grid{gap:12px!important}
+ .card,.panel{border-radius:20px!important}
+}
+
 </style>
 </head>
 <body>
