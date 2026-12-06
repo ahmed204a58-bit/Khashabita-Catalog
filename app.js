@@ -1644,15 +1644,20 @@ $("productBack").addEventListener("click",()=>{
  showCatalogPage();
 });
 $("products").addEventListener("click",e=>{
- const toggle=e.target.closest("[data-toggle-card-details]");
+ const toggle=e.target.closest("button[data-toggle-card-details]");
  if(!toggle)return;
- const card=toggle.closest(".card");
- const details=card?.querySelector(".catalog-card-details");
+ // Keep this action confined to the exact product article tapped.
+ e.preventDefault();
+ e.stopPropagation();
+ const card=toggle.closest("article.card");
+ if(!card)return;
+ const details=card.querySelector(":scope > .content > .catalog-card-details");
  if(!details)return;
- details.hidden=!details.hidden;
- details.style.setProperty("display",details.hidden?"none":"block","important");
- toggle.setAttribute("aria-expanded",String(!details.hidden));
- toggle.textContent=details.hidden?"عرض التفاصيل":"إخفاء التفاصيل";
+ const shouldOpen=details.hidden || getComputedStyle(details).display==="none";
+ details.hidden=!shouldOpen;
+ details.style.setProperty("display",shouldOpen?"block":"none","important");
+ toggle.setAttribute("aria-expanded",String(shouldOpen));
+ toggle.textContent=shouldOpen?"إخفاء التفاصيل":"عرض التفاصيل";
 });
 function handleProductOpen(e){
  const button=e.target.closest("[data-open]");
