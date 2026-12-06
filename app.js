@@ -1292,12 +1292,15 @@ const cats=[...new Set(["هدايا مخصصة","شبكة وخطوبة","أدو�
        ${imgs.length>1?`<span class="image-count">▧ ${imgs.length} صور</span>`:""}
      </button>
      <div class="content">
-       <span class="product-category">${safe(p.category||"منتج خشبي")}</span>${availabilityBadgeMarkup(p)}
-       <h3>${safe(p.name)}</h3>
-       <div class="muted">${p.dimensions?safe(p.dimensions)+" · ":""}${safe(p.material||"خشب MDF")}</div>
-       ${priceMarkup(p)}
-       <div class="card-actions"><button class="light" data-open="${safe(p.id)}">تفاصيل المنتج</button>${orderButtonMarkup(p,"اطلب على واتساب","btn wa",true)}</div>
-     </div></article>`;
+               <h3>${safe(p.name)}</h3>
+        ${priceMarkup(p)}
+        <div class="card-actions catalog-card-actions"><button type="button" class="light catalog-details-toggle" data-toggle-card-details aria-expanded="false">عرض التفاصيل</button>${orderButtonMarkup(p,"اطلب على واتساب","btn wa",true)}</div>
+        <div class="catalog-card-details" hidden>
+          <span class="product-category">${safe(p.category||"منتج خشبي")}</span>${availabilityBadgeMarkup(p)}
+          ${p.dimensions?`<p class="muted">📐 المقاس: ${safe(p.dimensions)}</p>`:""}
+          <p class="muted">🪵 الخامة: ${safe(p.material||"خشب MDF")}</p>
+          <p class="catalog-card-description">${safe(p.description||"منتج مصنوع بعناية في خشابيتا CNC.")}</p>
+        </div></div></article>`;
  }).join(""):'<div class="empty"><span class="empty-icon">⌕</span><b>لا توجد منتجات مطابقة</b><p>جرّب البحث بكلمة تانية أو اختار قسم مختلف.</p></div>';
  renderOffers();
  $("adminList").innerHTML=products.length?products.map(p=>`<div class="adminrow"><span><b>${safe(p.name)}</b><br><small class="muted">${safe(p.sku)} · ${availabilityLabel(p)} · ${isOfferProduct(p)?`عرض بسعر ${money(p.offerPrice)} بدل ${money(p.price)}`:money(p.price)}</small></span><span class="actions"><button class="light" data-edit="${safe(p.id)}">تعديل</button><button class="danger" data-delete="${safe(p.id)}">حذف</button></span></div>`).join(""):'<p class="muted">لا توجد منتجات بعد.</p>';
@@ -1639,6 +1642,16 @@ $("productBack").addEventListener("click",()=>{
  $("availabilityFilter").value="";
  render();
  showCatalogPage();
+});
+$("products").addEventListener("click",e=>{
+ const toggle=e.target.closest("[data-toggle-card-details]");
+ if(!toggle)return;
+ const card=toggle.closest(".card");
+ const details=card?.querySelector(".catalog-card-details");
+ if(!details)return;
+ details.hidden=!details.hidden;
+ toggle.setAttribute("aria-expanded",String(!details.hidden));
+ toggle.textContent=details.hidden?"عرض التفاصيل":"إخفاء التفاصيل";
 });
 function handleProductOpen(e){
  const button=e.target.closest("[data-open]");
