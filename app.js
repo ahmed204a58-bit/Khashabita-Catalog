@@ -1295,7 +1295,7 @@ const cats=[...new Set(["هدايا مخصصة","شبكة وخطوبة","أدو�
                <h3>${safe(p.name)}</h3>
         ${priceMarkup(p)}
         <div class="card-actions catalog-card-actions"><button type="button" class="light catalog-details-toggle" data-toggle-card-details aria-expanded="false">عرض التفاصيل</button>${orderButtonMarkup(p,"اطلب على واتساب","btn wa",true)}</div>
-        <div class="catalog-card-details" hidden>
+        <div class="catalog-card-details" hidden style="display:none!important">
           <span class="product-category">${safe(p.category||"منتج خشبي")}</span>${availabilityBadgeMarkup(p)}
           ${p.dimensions?`<p class="muted">📐 المقاس: ${safe(p.dimensions)}</p>`:""}
           <p class="muted">🪵 الخامة: ${safe(p.material||"خشب MDF")}</p>
@@ -1650,6 +1650,7 @@ $("products").addEventListener("click",e=>{
  const details=card?.querySelector(".catalog-card-details");
  if(!details)return;
  details.hidden=!details.hidden;
+ details.style.setProperty("display",details.hidden?"none":"block","important");
  toggle.setAttribute("aria-expanded",String(!details.hidden));
  toggle.textContent=details.hidden?"عرض التفاصيل":"إخفاء التفاصيل";
 });
