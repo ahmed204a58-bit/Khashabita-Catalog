@@ -4809,12 +4809,28 @@ html[data-theme="dark"] .product-display-note{
 @keyframes khWelcomeFade{from{opacity:0}to{opacity:1}}@keyframes khWelcomeOut{to{opacity:0;visibility:hidden}}\n@keyframes khWelcomeCardIn{0%{opacity:0;transform:translateY(45px) scale(.78) rotateX(12deg);filter:blur(12px)}65%{opacity:1;transform:translateY(-5px) scale(1.025);filter:blur(0)}100%{transform:translateY(0) scale(1)}}\n@keyframes khWelcomeLogoIn{0%{opacity:0;transform:scale(.2) rotate(-25deg);filter:blur(10px)}65%{opacity:1;transform:scale(1.18) rotate(6deg)}100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 14px rgba(90,190,255,.7))}}\n@keyframes khWelcomeLogoGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(90,190,255,.45))}50%{filter:drop-shadow(0 0 22px rgba(255,255,255,.9)) drop-shadow(0 0 32px rgba(40,160,255,.7)}}\n@keyframes khWelcomeTextIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}\n@keyframes khWelcomeShine{0%,55%{left:-35%}80%,100%{left:130%}}
 @media(prefers-reduced-motion:reduce){#khWelcomeOverlay,.kh-welcome-glass,.kh-welcome-mark,.kh-welcome-glass h2,.kh-welcome-glass p,.kh-welcome-enter{animation:none!important}.kh-welcome-enter{transition:none}}
 
+
+/* Welcome animation upgrade: falling gift boxes + airplane greeting */
+#khWelcomeOverlay{background:radial-gradient(ellipse at 50% 28%,rgba(15,90,190,.2),rgba(2,12,30,.86))!important}
+.kh-gift-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.kh-falling-gift{position:absolute;top:-100px;font-size:clamp(30px,6vw,58px);filter:drop-shadow(0 8px 10px #0006);animation:khGiftFall linear forwards;will-change:transform}
+@keyframes khGiftFall{0%{transform:translate3d(0,-8vh,0) rotate(-18deg);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:0}}
+.kh-welcome-glass{z-index:3!important;animation:khWelcomePlaneArrival 1.4s cubic-bezier(.2,.8,.2,1) both!important}
+.kh-welcome-mark{display:none!important}
+.kh-welcome-glass:before{content:"✈️ 🎁";display:block;font-size:clamp(38px,8vw,62px);margin:0 auto 8px;animation:khPlaneBob 2.5s ease-in-out infinite;filter:drop-shadow(0 8px 10px #001b4c66)}
+@keyframes khWelcomePlaneArrival{0%{opacity:0;transform:translate(-120vw,-12vh) rotate(-7deg);filter:blur(5px)}68%{opacity:1;transform:translate(12px,0) rotate(1deg);filter:blur(0)}82%{transform:translate(-8px,0) rotate(-.5deg)}100%{opacity:1;transform:translate(0,0) rotate(0)}}
+@keyframes khPlaneBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.kh-welcome-glass h2{animation:khWelcomeTextIn .7s 1s both!important}
+.kh-welcome-glass p{animation:khWelcomeTextIn .7s 1.15s both!important}
+.kh-welcome-enter{animation:khWelcomeTextIn .7s 1.3s both!important}
+.kh-welcome-hint{animation:khWelcomeTextIn .7s 1.4s both}
+@media(prefers-reduced-motion:reduce){.kh-falling-gift,.kh-welcome-glass,.kh-welcome-glass:before{animation:none!important}}
 </style>
 </head>
 <body>
 
 <div id="khWelcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="khWelcomeTitle">
- <canvas id="khWelcomeFireworks" aria-hidden="true"></canvas>
+ <canvas id="khWelcomeFireworks" aria-hidden="true"></canvas>\n <div class="kh-gift-rain" id="khGiftRain" aria-hidden="true"></div>
  <div class="kh-welcome-glass">
   <button type="button" class="kh-welcome-close" id="khWelcomeClose" aria-label="إغلاق رسالة الترحيب">×</button>
   <div class="kh-welcome-mark" aria-hidden="true">🎆✨</div>
@@ -5117,4 +5133,8 @@ html[data-theme="dark"] .product-display-note{
 })();
 </script>
 
+
+<script>
+(()=>{const rain=document.getElementById('khGiftRain');if(!rain||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const gifts=['🎁','🎀','🧸','🪀','🧩','🚂','🎈'];let count=0;const drop=()=>{if(!document.getElementById('khWelcomeOverlay')||count>30)return;const el=document.createElement('span');el.className='kh-falling-gift';el.textContent=gifts[Math.floor(Math.random()*gifts.length)];el.style.left=Math.random()*96+'%';el.style.setProperty('--drift',(Math.random()*180-90)+'px');el.style.setProperty('--spin',(Math.random()*540-270)+'deg');el.style.animationDuration=(4.5+Math.random()*3.5)+'s';rain.appendChild(el);count++;el.addEventListener('animationend',()=>{el.remove();count--;});};for(let n=0;n<12;n++)setTimeout(drop,n*180);const timer=setInterval(drop,480);const overlay=document.getElementById('khWelcomeOverlay');const observer=new MutationObserver(()=>{if(!document.getElementById('khWelcomeOverlay')){clearInterval(timer);observer.disconnect();}});observer.observe(document.body,{childList:true});})();
+</script>
 </body></html>
