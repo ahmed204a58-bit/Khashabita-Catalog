@@ -4812,14 +4812,14 @@ html[data-theme="dark"] .product-display-note{
 
 /* Welcome animation upgrade: falling gift boxes + airplane greeting */
 #khWelcomeOverlay{background:radial-gradient(ellipse at 50% 28%,rgba(15,90,190,.2),rgba(2,12,30,.86))!important}
-.kh-gift-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.kh-falling-gift{position:absolute;top:-100px;font-size:clamp(30px,6vw,58px);filter:drop-shadow(0 8px 10px #0006);animation:khGiftFall linear forwards;will-change:transform}
-@keyframes khGiftFall{0%{transform:translate3d(0,-8vh,0) rotate(-18deg);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:0}}
-.kh-welcome-glass{z-index:3!important;animation:khWelcomePlaneArrival 1.4s cubic-bezier(.2,.8,.2,1) both!important}
+.kh-gift-rain{display:none!important}
+.kh-falling-gift{display:none!important}
+8%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:0}}
+.kh-welcome-glass{animation:khWelcomeCardIn .7s ease both!important}
 .kh-welcome-mark{display:none!important}
-.kh-welcome-glass:before{content:"✈️ 🎁";display:block;font-size:clamp(38px,8vw,62px);margin:0 auto 8px;animation:khPlaneBob 2.5s ease-in-out infinite;filter:drop-shadow(0 8px 10px #001b4c66)}
-@keyframes khWelcomePlaneArrival{0%{opacity:0;transform:translate(-120vw,-12vh) rotate(-7deg);filter:blur(5px)}68%{opacity:1;transform:translate(12px,0) rotate(1deg);filter:blur(0)}82%{transform:translate(-8px,0) rotate(-.5deg)}100%{opacity:1;transform:translate(0,0) rotate(0)}}
-@keyframes khPlaneBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.kh-welcome-glass:before{content:none!important;display:none!important}
+68%{opacity:1;transform:translate(12px,0) rotate(1deg);filter:blur(0)}82%{transform:translate(-8px,0) rotate(-.5deg)}100%{opacity:1;transform:translate(0,0) rotate(0)}}
+50%{transform:translateY(-8px) rotate(2deg)}}
 .kh-welcome-glass h2{animation:khWelcomeTextIn .7s 1s both!important}
 .kh-welcome-glass p{animation:khWelcomeTextIn .7s 1.15s both!important}
 .kh-welcome-enter{animation:khWelcomeTextIn .7s 1.3s both!important}
@@ -4840,7 +4840,7 @@ html[data-theme="dark"] .product-display-note{
 <body>
 
 <div id="khWelcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="khWelcomeTitle">
- <canvas id="khWelcomeFireworks" aria-hidden="true"></canvas>\n <div class="kh-gift-rain" id="khGiftRain" aria-hidden="true"></div>
+ <canvas id="khWelcomeFireworks" aria-hidden="true"></canvas>
  <div class="kh-welcome-glass">
   <button type="button" class="kh-welcome-close" id="khWelcomeClose" aria-label="إغلاق رسالة الترحيب">×</button>
   <div class="kh-welcome-mark" aria-hidden="true">🎆✨</div>
