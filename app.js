@@ -1926,10 +1926,24 @@ document.querySelectorAll("[data-daily-visits-range]").forEach(button => {
   });
 });
 
+let productViewRefreshTimer = null;
 function trackProductView(productId) {
   if (!productId) return;
   callStatsRpc("track_product_view", { p_product_id: String(productId) })
-    .catch(err => console.warn("Product view tracking:", err));
+    .then(() => {
+      // Keep the admin analytics panel in sync when the owner is browsing products.
+      if (isAdmin() && !$("analyticsPanel")?.classList.contains("hidden")) {
+        clearTimeout(productViewRefreshTimer);
+        productViewRefreshTimer = setTimeout(() => loadAdminStats(), 900);
+      }
+    })
+    .catch(err => {
+      console.warn("Product view tracking:", err);
+      const status = $("statsStatus");
+      if (status && isAdmin() && !$("analyticsPanel")?.classList.contains("hidden")) {
+        status.textContent = "تعذر تسجيل مشاهدة المنتج في Supabase: " + (err.message || err);
+      }
+    });
 }
 
 document.addEventListener("click", event => {
