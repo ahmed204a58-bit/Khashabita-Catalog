@@ -2028,7 +2028,21 @@ async function loadAdminStats() {
 $("refreshStats")?.addEventListener("click", loadAdminStats);
 
 // ===== تنظيم أقسام لوحة الإدارة =====
+let adminStatsAutoRefreshTimer = null;
+function stopAdminStatsAutoRefresh() {
+  if (adminStatsAutoRefreshTimer) clearInterval(adminStatsAutoRefreshTimer);
+  adminStatsAutoRefreshTimer = null;
+}
+function startAdminStatsAutoRefresh() {
+  stopAdminStatsAutoRefresh();
+  // Refresh every 15 seconds so views/clicks from other visitors appear automatically.
+  adminStatsAutoRefreshTimer = setInterval(() => {
+    if (isAdmin() && !$("analyticsPanel")?.classList.contains("hidden")) loadAdminStats();
+    else stopAdminStatsAutoRefresh();
+  }, 15000);
+}
 function closeAdminSections() {
+  stopAdminStatsAutoRefresh();
   ["analyticsPanel", "seasonAdminPanel"].forEach(id => $(id)?.classList.add("hidden"));
   document.querySelectorAll("[data-admin-section]").forEach(button => {
     button.setAttribute("aria-expanded", "false");
@@ -2049,7 +2063,10 @@ document.querySelectorAll("[data-admin-section]").forEach(button => {
     target.classList.remove("hidden");
     button.setAttribute("aria-expanded", "true");
     button.classList.add("active");
-    if (targetId === "analyticsPanel") loadAdminStats();
+    if (targetId === "analyticsPanel") {
+      loadAdminStats();
+      startAdminStatsAutoRefresh();
+    }
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
