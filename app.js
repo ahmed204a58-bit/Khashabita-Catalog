@@ -2035,11 +2035,11 @@ function stopAdminStatsAutoRefresh() {
 }
 function startAdminStatsAutoRefresh() {
   stopAdminStatsAutoRefresh();
-  // Refresh every 15 seconds so views/clicks from other visitors appear automatically.
+  // Refresh frequently so new views/clicks from any visitor appear while the panel is open.
   adminStatsAutoRefreshTimer = setInterval(() => {
     if (isAdmin() && !$("analyticsPanel")?.classList.contains("hidden")) loadAdminStats();
     else stopAdminStatsAutoRefresh();
-  }, 15000);
+  }, 5000);
 }
 function closeAdminSections() {
   stopAdminStatsAutoRefresh();
