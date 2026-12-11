@@ -1725,6 +1725,7 @@ async function callStatsRpc(functionName, payload = {}) {
         "Authorization": `Bearer ${SUPABASE_PUBLIC_KEY}`
       },
       body: JSON.stringify(payload),
+      cache: "no-store",
       signal: controller.signal
     });
     const result = await response.json().catch(() => null);
@@ -1928,24 +1929,22 @@ document.querySelectorAll("[data-daily-visits-range]").forEach(button => {
 
 let productViewRefreshTimer = null;
 function trackProductView(productId) {
-  if (!productId) return;
-  callStatsRpc("track_product_view", { p_product_id: String(productId) })
-    .then(() => {
-      // Keep the admin analytics panel in sync when the owner is browsing products.
+  const id = String(productId || "").trim();
+  if (!id) return;
+  callStatsRpc("track_product_view", { p_product_id: id })
+    .then(recordedCount => {
+      console.info("Khashabita product view recorded:", id, recordedCount);
       if (isAdmin() && !$("analyticsPanel")?.classList.contains("hidden")) {
         clearTimeout(productViewRefreshTimer);
-        productViewRefreshTimer = setTimeout(() => loadAdminStats(), 900);
+        productViewRefreshTimer = setTimeout(() => loadAdminStats(), 700);
       }
     })
     .catch(err => {
-      console.warn("Product view tracking:", err);
+      console.error("Product view tracking failed:", id, err);
       const status = $("statsStatus");
-      if (status && isAdmin() && !$("analyticsPanel")?.classList.contains("hidden")) {
-        status.textContent = "تعذر تسجيل مشاهدة المنتج في Supabase: " + (err.message || err);
-      }
+      if (status && isAdmin()) status.textContent = "فشل تسجيل مشاهدة المنتج (" + id + "): " + (err.message || err);
     });
 }
-
 document.addEventListener("click", event => {
   const link = event.target.closest("[data-track-whatsapp]");
   if (!link) return;
