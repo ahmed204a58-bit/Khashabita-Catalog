@@ -1973,12 +1973,11 @@ async function loadAdminStats() {
     const target = $(targetId);
     if (!target) return;
     // Show the complete live catalog, including products with zero or one view/click.
-    const counts = new Map((Array.isArray(items) ? items : []).map(item => [String(item.product_id), Math.max(0, Number(item.count || 0))]));
-    const rows = products.map(product => ({
-      id: String(product.id),
-      name: String(product.name || "منتج بدون اسم"),
-      count: counts.get(String(product.id)) || 0
-    })).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name, "ar"));
+    const counts = new Map((Array.isArray(items) ? items : []).map(item => [String(item.product_id), {count:Math.max(0,Number(item.count||0)), date:item.updated_at || item.last_view_at || item.created_at || ""}]));
+    const rows = products.map(product => {
+      const stat = counts.get(String(product.id)) || {count:0,date:""};
+      return {id:String(product.id),name:String(product.name||"منتج بدون اسم"),count:stat.count,date:stat.date};
+    }).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,"ar"));
     // Preserve analytics records for products removed from the catalog, too.
     (Array.isArray(items) ? items : []).forEach(item => {
       const id = String(item.product_id || "");
@@ -1988,10 +1987,23 @@ async function loadAdminStats() {
     });
     const listId = targetId + "-items";
     const limit = 12;
-    const chip = (item,index) => `<div class="stats-product-chip"><span class="stats-product-name">${index+1}. ${safe(item.name)}</span><strong>${item.count.toLocaleString("ar-EG")}</strong></div>`;
-    target.innerHTML = rows.length ? `<div class="stats-product-list" id="${listId}">${rows.slice(0,limit).map(chip).join("")}</div>${rows.length>limit ? `<button type="button" class="light stats-show-more" data-stats-more="${listId}" data-stats-total="${rows.length}">عرض المزيد (${rows.length-limit})</button>` : ""}` : emptyText;
+    const sortId = targetId + "-sort";
+    const chip = (item,index) => `<div class="stats-product-chip"><span class="stats-product-name">${index+1}. ${safe(item.name)}</span><strong class="stats-count">المشاهدات: ${item.count.toLocaleString("ar-EG")}</strong></div>`;
+    const sortBar = `<div class="stats-sort-bar"><label for="${sortId}">ترتيب حسب</label><select id="${sortId}" class="stats-sort-select"><option value="views-desc">الأكثر إلى الأقل</option><option value="views-asc">الأقل إلى الأكثر</option><option value="date-desc">الأحدث تحديثًا</option></select></div>`;
+    target.innerHTML = rows.length ? `${sortBar}<div class="stats-product-list" id="${listId}">${rows.slice(0,limit).map(chip).join("")}</div>${rows.length>limit ? `<button type="button" class="light stats-show-more" data-stats-more="${listId}" data-stats-total="${rows.length}">عرض المزيد (${rows.length-limit})</button>` : ""}` : emptyText;
     const more = target.querySelector("[data-stats-more]");
     if (more) more._statsRows = rows;
+    const select = target.querySelector("#"+sortId);
+    if (select) select._statsRows = rows;
+    if (select) select.addEventListener("change", () => {
+      const sorted = [...rows];
+      if(select.value==="views-asc") sorted.sort((a,b)=>a.count-b.count || a.name.localeCompare(b.name,"ar"));
+      else if(select.value==="date-desc") sorted.sort((a,b)=>String(b.date).localeCompare(String(a.date)) || b.count-a.count);
+      else sorted.sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,"ar"));
+      const list=target.querySelector("#"+listId);
+      list.innerHTML=sorted.slice(0,limit).map(chip).join("");
+      if(more){more._statsRows=sorted;more.textContent="عرض المزيد ("+(sorted.length-limit)+")";more.hidden=sorted.length<=limit;}
+    });
     target.classList.add("stats-list-all-products");
   };
 
