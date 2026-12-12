@@ -5074,7 +5074,7 @@ html[data-theme="dark"] .product-display-note{
  <div id="productPageContent"></div>
 </section>
 <footer>خشابيتا CNC © 2026</footer><script type="module">
- import("././app.js?v=stats-refresh-20261212").then(() => {
+ import("././app.js?v=stats-list-fix-20261212b").then(() => {
   window.__KHASHABITA_RUNTIME__ = window.__KHASHABITA_RUNTIME__ || {};
   window.__KHASHABITA_RUNTIME__.moduleImported = true;
  }).catch(error => {
@@ -5183,3 +5183,18 @@ html[data-theme="dark"] .product-display-note{
 
 
 </body></html>
+<style id="kh-analytics-list-final-fix">
+#topViewedProducts .stats-sort-bar{display:flex!important;align-items:center!important;gap:10px!important;margin:12px 0 16px!important;padding:12px!important;background:#eef5fc!important;border:1px solid #d7e4f2!important;border-radius:14px!important}
+#topViewedProducts .stats-sort-bar label{font-size:13px!important;font-weight:700!important;color:#294b70!important;white-space:nowrap!important}
+#topViewedProducts .stats-sort-select{min-height:42px!important;border:1px solid #cbd9e8!important;border-radius:10px!important;background:#fff!important;padding:8px 12px!important;font-weight:600!important}
+#topViewedProducts .stats-product-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:12px 0!important}
+#topViewedProducts .stats-product-chip{display:grid!important;grid-template-columns:34px minmax(0,1fr) 92px!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;max-width:none!important;flex:none!important;padding:12px!important;background:#fff!important;border:1px solid #d5e2ef!important;border-radius:13px!important;box-shadow:0 3px 9px rgba(18,52,86,.07)!important;direction:rtl!important;text-align:right!important;box-sizing:border-box!important}
+#topViewedProducts .stats-row-index{display:flex!important;align-items:center!important;justify-content:center!important;width:30px!important;height:30px!important;border-radius:9px!important;background:#e7effa!important;color:#173e70!important;font-size:13px!important;font-weight:800!important}
+#topViewedProducts .stats-product-name{display:block!important;min-width:0!important;margin:0!important;font-size:13px!important;font-weight:700!important;line-height:1.7!important;color:#243d59!important;overflow-wrap:anywhere!important;word-break:normal!important}
+#topViewedProducts .stats-count-wrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;width:92px!important;padding:7px 5px!important;border-radius:10px!important;background:#eaf3ff!important;border:1px solid #d6e6fa!important;box-sizing:border-box!important}
+#topViewedProducts .stats-count-wrap small{font-size:10px!important;color:#5d7694!important;white-space:nowrap!important}
+#topViewedProducts .stats-count{font-size:17px!important;font-weight:800!important;color:#0b3c78!important;line-height:1.2!important}
+#topViewedProducts .stats-show-more{display:block!important;margin:14px auto 6px!important;padding:10px 20px!important;border-radius:11px!important;font-weight:700!important}
+@media(max-width:620px){#topViewedProducts .stats-product-list{grid-template-columns:minmax(0,1fr)!important}#topViewedProducts .stats-product-chip{grid-template-columns:30px minmax(0,1fr) 82px!important;gap:8px!important;padding:10px!important}#topViewedProducts .stats-count-wrap{width:82px!important}#topViewedProducts .stats-product-name{font-size:12px!important}#topViewedProducts .stats-count-wrap small{font-size:9px!important}#topViewedProducts .stats-count{font-size:15px!important}#topViewedProducts .stats-sort-bar{flex-wrap:wrap!important}#topViewedProducts .stats-sort-select{width:100%!important}}
+html[data-theme="dark"] #topViewedProducts .stats-product-chip{background:#15243a!important;border-color:#304660!important}html[data-theme="dark"] #topViewedProducts .stats-product-name{color:#e4eefb!important}html[data-theme="dark"] #topViewedProducts .stats-count-wrap{background:#203b5d!important;border-color:#345477!important}html[data-theme="dark"] #topViewedProducts .stats-count{color:#d9ebff!important}html[data-theme="dark"] #topViewedProducts .stats-row-index{background:#263d5b!important;color:#e2efff!important}
+</style>
