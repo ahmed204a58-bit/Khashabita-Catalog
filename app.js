@@ -1988,7 +1988,7 @@ async function loadAdminStats() {
     const listId = targetId + "-items";
     const limit = 12;
     const sortId = targetId + "-sort";
-    const chip = (item,index) => `<div class="stats-product-chip"><span class="stats-product-name">${index+1}. ${safe(item.name)}</span><strong class="stats-count">المشاهدات: ${item.count.toLocaleString("ar-EG")}</strong></div>`;
+    const chip = (item,index) => `<div class="stats-product-chip"><span class="stats-row-index">${(index+1).toLocaleString("ar-EG")}</span><span class="stats-product-name">${safe(item.name)}</span><span class="stats-count-wrap"><small>عدد المشاهدات</small><strong class="stats-count">${item.count.toLocaleString("ar-EG")}</strong></span></div>`;
     const sortBar = `<div class="stats-sort-bar"><label for="${sortId}">ترتيب حسب</label><select id="${sortId}" class="stats-sort-select"><option value="views-desc">الأكثر إلى الأقل</option><option value="views-asc">الأقل إلى الأكثر</option><option value="date-desc">الأحدث تحديثًا</option></select></div>`;
     target.innerHTML = rows.length ? `${sortBar}<div class="stats-product-list" id="${listId}">${rows.slice(0,limit).map(chip).join("")}</div>${rows.length>limit ? `<button type="button" class="light stats-show-more" data-stats-more="${listId}" data-stats-total="${rows.length}">عرض المزيد (${rows.length-limit})</button>` : ""}` : emptyText;
     const more = target.querySelector("[data-stats-more]");
