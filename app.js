@@ -1986,9 +1986,12 @@ async function loadAdminStats() {
         rows.push({ id, name: `منتج محذوف (${id})`, count: Math.max(0, Number(item.count || 0)) });
       }
     });
-    target.innerHTML = rows.length ? rows.map((item,index) =>
-      `<div class="stats-list-row"><span>${index+1}. ${safe(item.name)}</span><b>${item.count.toLocaleString("ar-EG")}</b></div>`
-    ).join("") : emptyText;
+    const listId = targetId + "-items";
+    const limit = 12;
+    const chip = (item,index) => `<div class="stats-product-chip"><span class="stats-product-name">${index+1}. ${safe(item.name)}</span><strong>${item.count.toLocaleString("ar-EG")}</strong></div>`;
+    target.innerHTML = rows.length ? `<div class="stats-product-list" id="${listId}">${rows.slice(0,limit).map(chip).join("")}</div>${rows.length>limit ? `<button type="button" class="light stats-show-more" data-stats-more="${listId}" data-stats-total="${rows.length}">عرض المزيد (${rows.length-limit})</button>` : ""}` : emptyText;
+    const more = target.querySelector("[data-stats-more]");
+    if (more) more._statsRows = rows;
     target.classList.add("stats-list-all-products");
   };
 
@@ -2051,7 +2054,7 @@ function startAdminStatsAutoRefresh() {
   adminStatsAutoRefreshTimer = setInterval(() => {
     if (isAdmin() && !$("analyticsPanel")?.classList.contains("hidden")) loadAdminStats();
     else stopAdminStatsAutoRefresh();
-  }, 5000);
+  }, 60000);
 }
 function closeAdminSections() {
   stopAdminStatsAutoRefresh();
@@ -2133,3 +2136,17 @@ async function updateVisitorCounter() {
 
 // Permanent site clock: always visible, independent of seasonal banners.
 startNewYearClock(); // permanent site clock
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-stats-more]");
+  if (!button) return;
+  const list = document.getElementById(button.dataset.statsMore);
+  const rows = button._statsRows || [];
+  if (!list) return;
+  const next = Math.min(list.children.length + 12, rows.length);
+  list.insertAdjacentHTML("beforeend", rows.slice(list.children.length,next).map((item,index)=>
+    `<div class="stats-product-chip"><span class="stats-product-name">${index+1}. ${safe(item.name)}</span><strong>${item.count.toLocaleString("ar-EG")}</strong></div>`
+  ).join(""));
+  if (next >= rows.length) button.remove();
+  else button.textContent = `عرض المزيد (${rows.length-next})`;
+});
