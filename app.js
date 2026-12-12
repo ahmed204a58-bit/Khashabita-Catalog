@@ -1971,12 +1971,25 @@ async function loadAdminStats() {
 
   const renderTop = (items, targetId, emptyText) => {
     const target = $(targetId);
-    const top = [...items].sort((a,b) => Number(b.count||0)-Number(a.count||0)).slice(0,5);
-    target.innerHTML = top.length ? top.map((item,index) => {
-      const product = products.find(p => String(p.id) === String(item.product_id));
-      const name = product ? product.name : `منتج محذوف (${item.product_id})`;
-      return `<div class="stats-list-row"><span>${index+1}. ${safe(name)}</span><b>${Number(item.count||0).toLocaleString("ar-EG")}</b></div>`;
-    }).join("") : emptyText;
+    if (!target) return;
+    // Show the complete live catalog, including products with zero or one view/click.
+    const counts = new Map((Array.isArray(items) ? items : []).map(item => [String(item.product_id), Math.max(0, Number(item.count || 0))]));
+    const rows = products.map(product => ({
+      id: String(product.id),
+      name: String(product.name || "منتج بدون اسم"),
+      count: counts.get(String(product.id)) || 0
+    })).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name, "ar"));
+    // Preserve analytics records for products removed from the catalog, too.
+    (Array.isArray(items) ? items : []).forEach(item => {
+      const id = String(item.product_id || "");
+      if (id && !products.some(product => String(product.id) === id)) {
+        rows.push({ id, name: `منتج محذوف (${id})`, count: Math.max(0, Number(item.count || 0)) });
+      }
+    });
+    target.innerHTML = rows.length ? rows.map((item,index) =>
+      `<div class="stats-list-row"><span>${index+1}. ${safe(item.name)}</span><b>${item.count.toLocaleString("ar-EG")}</b></div>`
+    ).join("") : emptyText;
+    target.classList.add("stats-list-all-products");
   };
 
   const errors = [];
